@@ -1,0 +1,2 @@
+Runtime subset of [threejs-vfx](https://github.com/majidmanzarpour/threejs-vfx/tree/3d184edec529e5ad8055d8803967ea1f040aede0/src), MIT (see LICENSE).
+Includes the 100-entry registry and lazy ability modules, settings, shared primitives, stage services and post effects. No character, HDR or UI assets are needed. The Cyclone subset uses scoped randomness, leaf hook imports and overridable profile/particle bindings for paired playback. Grovecall and Thornwake include the missing noiseGLSL declarations for fbm3. The SDK calls the ability constructors directly.

@@ -1,0 +1,29 @@
+body{display:grid;grid-template-rows:auto minmax(325px,1fr) auto auto;min-height:100dvh;height:100dvh}
+a{color:#c3b3fb;text-decoration:none;margin-right:12px}
+.pair{position:relative;min-height:0;background:#141828}
+.pair canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.pair:after{content:'';position:absolute;inset:0 auto 0 50%;width:1px;background:#505365;pointer-events:none}
+.label,.guide{position:absolute;display:flex;align-items:center;gap:10px;left:20px;top:18px;font-size:15px;font-weight:600;pointer-events:none}
+.label b{background:#35394b;color:#dbdeef;padding:4px 8px;border-radius:6px;font-size:12px}
+.label small,.guide{color:#adb1c7;font-size:12px;font-weight:400}
+.secondary{left:calc(50% + 20px)}.secondary b{background:#bda5ff;color:#15101e}
+.guide{top:auto;bottom:14px}
+.transport,.workbench{display:flex;align-items:center;gap:14px;padding:12px 24px;border-top:1px solid #303241;background:#121319}
+#clock{white-space:nowrap;font:12px monospace;color:#cac6da}
+#play{min-width:70px}
+.workbench{padding-block:16px;gap:24px;background:#0e0f15}
+#cycloneControls{display:grid;grid-template-columns:1fr 1fr;flex:1;gap:20px 30px}
+#cycloneControls>div{display:grid;grid-template-columns:1fr auto;gap:9px}
+#cycloneControls label{display:flex;align-items:center;gap:8px;font-size:13px}
+#cycloneControls input[type=checkbox]{accent-color:#bda5ff;margin:0}
+#cycloneControls input[type=range]{grid-column:1/-1}
+output{font:13px monospace;color:#ccb8ff}
+pre{margin:0;min-width:32%;padding:10px 18px;background:#171821;color:#d2c6fc;font:12px/1.45 monospace;border:1px solid #303140;border-radius:10px;overflow:auto}
+@media(max-width:740px){.workbench{display:grid;padding:12px;grid-template-columns:1fr}.label small,.guide{display:none}.label{font-size:12px}.transport{padding:8px;gap:5px}#cycloneControls{gap:12px}header{flex-wrap:wrap;height:auto;padding:8px}}
+.workbench pre{height:128px;min-height:128px}
+.solo:after{display:none}
+body:has(.solo) .workbench pre{height:164px;font-size:12px;min-width:48%}
+body:has(.solo) #cycloneControls{gap:14px 22px}
+body:has(.solo) input{accent-color:#ff9761}
+@media(max-width:900px){body:has(.solo) .workbench{display:grid;grid-template-columns:1fr}}
+body:has(.solo) .workbench pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
