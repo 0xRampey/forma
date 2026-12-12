@@ -72,3 +72,21 @@ To extend the renderer, use `fx.object(factory).follow('cast.impact')`. Return a
 ## Credits
 
 The [Three.js VFX runtime](src/three-vfx/vendor/README.md) is adapted under its [MIT license](src/three-vfx/vendor/LICENSE). The chain reuses Soul Tether's geometry builder and Ghost Iron material. The crystal geometry comes from the same upstream project. Keep the notices with redistributed copies. This working repository has no project-wide license selected yet.
+
+## Cinematic effects
+
+Open [Cinema](cinema.html) to replay six original anime effects, scrub the timeline and copy a sequence. Each cue contains a start time, effect name, duration in seconds and optional settings. The clock maps playback seconds to scene seconds. Repeat a scene time to freeze the background while effects keep running.
+
+```js
+import { cinemaStage, sequence } from 'vfx-sdk'
+
+const stage = cinemaStage(document.querySelector('canvas'))
+const shot = sequence({
+  duration: 3,
+  clock: [[0,0], [1,1], [1.2,1], [3,2.8]],
+  cues: [[1,'impactFrame',.08], [1.08,'lightning',.55], [1.1,'shockwave',.8]]
+})
+stage.sample(shot, 1.23, true)
+```
+
+Call sample with elapsed seconds on each animation frame. The third argument softens flashes and disables camera shake and chromatic separation. Pass a custom `background(ctx, sceneTime)` to `cinemaStage(canvas, {background})` to draw your own 1600 × 900 Canvas2D plate. This module uses Three.js for keyframe interpolation and the final WebGL grading pass. It runs independently of the 3D spell stage. See [the six recipes](src/cinema/recipes.js).

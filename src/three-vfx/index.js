@@ -1,3 +1,4 @@
+export {sequence,cinemaStage} from '../cinema/index.js'
 import {threeVfx} from './provider.js'
 export {spellStage} from './spell-stage.js'
 export {ABILITIES,SCHOOLS} from './spells.js'
