@@ -14,7 +14,7 @@ header,.bottom{position:absolute;left:5.7vw;right:5.7vw;color:#fff9ed}
 header{height:90px;top:0;border-bottom:1px solid #fff6}
 .brand{font-size:24px;letter-spacing:-1px;gap:12px}
 nav{gap:32px;font:15px Arial,sans-serif}
-#pause{border:1px solid #fffa;border-radius:50%;height:36px;width:36px;font-size:15px}
+#pause{border:1px solid #fffa;border-radius:20px;height:36px;padding:0 12px;font-size:13px}
 #pause:hover{background:#fff3;text-decoration:none}
 .intro{position:absolute;top:23%;left:5.7vw;pointer-events:none}
 h1,h2,p{margin:0;font-weight:400}
@@ -40,7 +40,7 @@ dialog button{float:right;font:16px Arial}
 dialog h2{clear:both;padding-top:26px;font-size:42px}
 @media(max-aspect-ratio: 1/1){.intro{top:16%}h1{font-size:min(14vw,11vh)}}
 @media(max-width:720px){
-header{height:72px}.brand{font-size:21px;gap:6px}.brand svg{width:29px}nav{font-size:13px;gap:15px}#pause{width:32px;height:32px}
+header{height:72px}.brand{font-size:21px;gap:6px}.brand svg{width:29px}nav{font-size:13px;gap:15px}#pause{height:32px;padding:0 8px}
 .hero{height:86svh;min-height:550px}.intro{top:17%}h1{font-size:min(15vw,10vh)}.intro p{font-size:15px;margin-top:14px}
 .bottom{font-size:10px;letter-spacing:.6px}.bottom a{gap:6px}main{padding-top:39px}.row{flex-wrap:wrap;gap:7px}time{width:100%}small{font-size:10px}
 }
@@ -50,14 +50,14 @@ header{height:72px}.brand{font-size:21px;gap:6px}.brand svg{width:29px}nav{font-
 <section class="hero">
 <canvas aria-label="Illustrated sunset over the Golden Gate Bridge"></canvas>
 <header><a class="brand" href="#top"><svg width="38" height="32" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 21H38M6 26H34M13 31H27M10 20a10 10 0 0 1 20 0M20 0v6M6 5l5 5M34 5l-5 5M1 13l6 2M39 13l-6 2"/></svg>Fieldnotes</a>
-<nav><a href="#writing">Writing</a><button id="about">About</button><button id="pause" aria-label="Pause scene">Ⅱ</button></nav></header>
+<nav><a href="#writing">Writing</a><button id="about">About</button><button id="pause" aria-label="Pause scene">Pause</button></nav></header>
 <div class="intro"><h1>West of <i>here.</i></h1><p>A notebook about making things<br>and making a home in San Francisco.</p></div>
-<div class="bottom"><a href="#writing"><b>↓</b> Read the journal</a><span>Golden Gate &nbsp; / &nbsp; 37°49′ N</span></div></section>
+<div class="bottom"><a href="#writing">Read the journal</a><span>Golden Gate &nbsp; / &nbsp; 37°49′ N</span></div></section>
 <main id="writing"><div class="sectionTitle"><h2>Recent writing</h2><small>01 — 03</small></div>
-<button class="row"><time>Oct 18</time><span>The hour the city turns pink</span>↗</button>
-<a class="row" href="ink.html"><time>Sep 24</time><span>The weight of words</span>↗</a>
-<button class="row"><time>Aug 06</time><span>Learning to draw with numbers</span>↗</button>
+<button class="row"><time>Oct 18</time><span>The hour the city turns pink</span></button>
+<a class="row" href="ink.html"><time>Sep 24</time><span>The weight of words</span></a>
+<button class="row"><time>Aug 06</time><span>Learning to draw with numbers</span></button>
 </main>
-<footer><span>Fieldnotes &nbsp; / &nbsp; San Francisco</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>Fieldnotes &nbsp; / &nbsp; San Francisco</span><a href="#top">Back to top</a></footer>
 <dialog><button id="close">Close ×</button><h2></h2><p></p><p></p></dialog>
 <script type="module" src="../src/sunset.js"></script></body></html>

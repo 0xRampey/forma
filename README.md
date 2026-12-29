@@ -7,7 +7,7 @@ Build extraordinary real-time visuals with math, shaders and physics in a few li
 <a href="https://0xrampey.github.io/forma/studies.html#sun"><img width="49%" src="docs/motion/sun.webp" alt="Sun"></a><a href="https://0xrampey.github.io/forma/studies.html#metal"><img width="49%" src="docs/motion/metal.webp" alt="Liquid metal"></a>
 <a href="https://0xrampey.github.io/forma/studies.html#black-hole"><img width="49%" src="docs/motion/black-hole.webp" alt="Black hole"></a><a href="https://0xrampey.github.io/forma/studies.html#jupiter"><img width="49%" src="docs/motion/jupiter.webp" alt="Jupiter"></a>
 
-[Live showcase ↗](https://0xrampey.github.io/forma/) · [Interactive widget](https://0xrampey.github.io/forma/?view=widget) · [Gallery](https://0xrampey.github.io/forma/#gallery) · [Read the guide](docs/guide.md)
+[Live showcase ↗](https://0xrampey.github.io/forma/) · [Three.js demo](https://0xrampey.github.io/forma/?view=widget) · [Gallery](https://0xrampey.github.io/forma/#gallery) · [Read the guide](docs/guide.md)
 
 <details>
 <summary>120 FPS videos</summary>

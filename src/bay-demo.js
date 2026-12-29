@@ -42,7 +42,7 @@ for(const canvas of canvases){
   }
   canvas.onpointerleave=()=>target=0
 }
-function label(){$('#play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 $('#play').onclick=()=>{playing=!playing;label()}
 reduced.onchange=()=>{playing=!reduced.matches;label()}
 $('#detail').onclick=()=>{

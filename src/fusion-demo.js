@@ -42,7 +42,7 @@ function move(e){
 }
 canvas.onpointermove=canvas.onpointerdown=canvas.onpointerup=move
 canvas.onpointerleave=canvas.onpointercancel=()=>active=false
-function label(){$('#play').textContent=playing?'Ⅱ   Pause':'▶   Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 label()
 $('#play').onclick=()=>{playing=!playing;label()}
 let last=0,time=2
@@ -53,7 +53,7 @@ $('#mode').onclick=async()=>{
   effect.dispose()
   effect=next
   effect.update(time)
-  $('#mode').textContent=['Glass + Ferro ↻','Sun only ↻','Glass ↻'][mode]
+  $('#mode').textContent=['Glass + Ferro','Sun only','Glass'][mode]
 }
 function frame(now){
   const dt=playing?Math.min(.06,(now-last)/1000):0

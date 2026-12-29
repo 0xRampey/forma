@@ -34,7 +34,7 @@ canvas.onpointerup=e=>e.pointerType==='touch'?release():move(e)
 function release(){magnet.set(0,0,0)}
 $('#strength').onblur=release
 canvas.onpointerleave=canvas.onpointercancel=release
-function label(){$('#play').textContent=playing?'Ⅱ   Pause':'▶   Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 label()
 $('#play').onclick=()=>{playing=!playing;label()}
 effect.update(2)

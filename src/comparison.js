@@ -74,7 +74,7 @@ function compare(mode){
   select.value=mode?shared.motion:shared.material
   display().catch(error)
 }
-function label(){$('#play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 function tick(now){
   if(playing&&!document.hidden)draw(Math.min(.06,(now-previous)/1000))
   previous=now

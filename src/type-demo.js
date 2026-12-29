@@ -53,7 +53,7 @@ canvas.onpointermove=canvas.onpointerdown=move
 canvas.onpointerup=e=>e.pointerType==='touch'?release():move(e)
 function release(){magnet.z=0}
 canvas.onpointerleave=canvas.onpointercancel=release
-function label(){$('#play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 label()
 $('#play').onclick=()=>{playing=!playing;label()}
 function frame(now){

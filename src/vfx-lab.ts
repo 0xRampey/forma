@@ -201,7 +201,7 @@ function draw(){
       input.oninput=()=>{fire[key]=Number(input.value);label.querySelector('output')!.value=fire[key].toFixed(2)+'×';changed()};
       field.append(label);
     }
-    field.insertAdjacentHTML('beforeend','<p>Play to simulate changes. ↺ resets the gas.</p>');
+    field.insertAdjacentHTML('beforeend','<p>Play to simulate changes. Restart resets the gas.</p>');
     controls.append(field);
   }
   if(l.kind!=='volume'){

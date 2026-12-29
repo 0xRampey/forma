@@ -46,7 +46,7 @@ canvas.onpointermove=e=>{
   if(drag){turn+=e.movementX*.009;tilt+=e.movementY*.009}
 }
 canvas.onpointerleave=()=>target.z=0
-function label(){$('#play').textContent=playing?'Ⅱ Pause':'▶ Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 label()
 $('#play').onclick=()=>{playing=!playing;label()}
 function frame(now){

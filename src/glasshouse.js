@@ -65,7 +65,7 @@ canvas.onpointermove=e=>{
   paint(0)
 }
 $('input').oninput=e=>{$('output').textContent=e.target.value+'%';paint(0)}
-function label(){$('button').textContent=running?'Ⅱ Pause':'▶ Play'}
+function label(){$('button').textContent=running?'Pause':'Play'}
 $('button').onclick=()=>{running=!running;label()}
 label()
 effect.object.rotation.x=.55

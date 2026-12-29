@@ -36,7 +36,8 @@ function select(mode){
   for(const canvas of document.querySelectorAll('[data-study]'))canvas.hidden=canvas.dataset.study!==mode
   $('#gesture').textContent=mode==='metal'?'Move to attract':'Move to tilt'
   $('#preview').hidden=$('#intro').hidden=widget
-  $('#editor').hidden=$('#stage').hidden=$('#guide').hidden=!widget
+  $('#editor').hidden=$('#stage').hidden=!widget
+  $('#guide').hidden=!widget||$('#base').getAttribute('aria-pressed')==='true'
   if(widget)import('./forma.js').catch(error=>{
     $('#hint').textContent='Could not load the widget. Reload with WebGL 2 enabled.'
     console.error(error)

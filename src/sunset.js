@@ -17,7 +17,7 @@ function frame(now){
 }
 function sync(){
   cancelAnimationFrame(raf);last=0
-  $('#pause').textContent=playing?'Ⅱ':'▶'
+  $('#pause').textContent=playing?'Pause':'Play'
   $('#pause').setAttribute('aria-label',playing?'Pause scene':'Play scene')
   if(playing&&visible)raf=requestAnimationFrame(frame)
 }

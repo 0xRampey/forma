@@ -1,15 +1,12 @@
 import * as T from 'three'
-import { fx } from 'forma'
-import {player} from './forma-player.js'
-import playerSource from './forma-player.js?raw'
+import {fx} from 'forma'
+import {arcPlayer} from './arc-player.js'
+import playerSource from './arc-player.js?raw'
+import {arcRecipe} from './arc-recipe.js'
+
 const $=s=>document.querySelector(s)
-const modes=['glass','sun','magnetic']
-const studies=[
-  ['Ferro','Liquid metal',[false,false,true]],
-  ['Prism','Refractive lettering',[true,false,false]],
-  ['Fusion','Magnetic solar glass',[true,true,true]]
-]
-const flags=[false,false,true]
+const state={gravity:true,drag:true,cooling:true}
+let recipe=arcRecipe(fx,state)
 let toast
 function message(text){
   clearTimeout(toast)
@@ -17,79 +14,59 @@ function message(text){
   $('output').textContent=text
   toast=setTimeout(()=>$('output').hidden=true,2400)
 }
-// One recipe, two interpreters. The studio supplies the SDK, the code
-// panel supplies a formatter for the same calls and options.
-function make([glass,sun,magnetic],api=fx){
-  return (magnet,source)=>{
-    const radius=glass ? .63 : 1.08
-    const body=api.ferrofluid(magnetic?{magnet}:{speed:.45})
-    const core=api.compose(api.star({radius,spin:.12}),api.plasma({radius,...(magnetic?{magnet,spin:0}:{})}))
-    const view=texture=>api.compose(api.lens({source:texture,radius:1.21,bend:.17,...(magnetic?{surface:body}:{})}))
-    if(!glass)return sun?core:api.compose(body)
-    return sun?api.through(core,view):view(source)
-  }
-}
-function recipe(state){
-  const indent=s=>'  '+s.replaceAll('\n','\n  ')
-  const format={
-    compose:(...layers)=>'fx.compose(\n'+layers.map(indent).join(',\n')+'\n)',
-    through:(input,filter)=>'fx.through(\n'+indent(input)+',\n'+indent('source => '+filter('source'))+'\n)'
-  }
-  for(const key of ['ferrofluid','star','plasma','lens']){
-    format[key]=options=>{
-      const props=Object.entries(options).map(([k,v])=>k===v?k:k+': '+v)
-      const args=key==='lens'?'\n'+indent(props.join(',\n'))+'\n':' '+props.join(', ')+' '
-      return 'fx.'+key+'({'+args+'})'
-    }
-  }
-  return make(state,format)('magnet','source')
-}
-const studio=await player(T,$('#stage canvas'),make(flags),fps=>$('#fps').textContent=fps+' FPS')
+const studio=await arcPlayer(T,$('#stage canvas'),recipe.mount,fps=>$('#fps').textContent=fps+' FPS')
 function display(){
-  Array.from($('.gallery').children).forEach((button,i)=>{
-    button.setAttribute('aria-pressed',String(flags.every((v,j)=>studies[i][2][j]===v)))
-  })
-  modes.forEach((key,i)=>$('#'+key).setAttribute('aria-pressed',String(flags[i])))
-  $('#recipe').innerHTML=recipe(flags).replace(/fx\.\w+/g,'<b>$&</b>').replace(/\d+\.\d+/g,'<span>$&</span>')
-  $('#hint').textContent=flags[2]?'Move to attract · Hold to intensify':'Enable magnetism to steer the field'
-  $('#pause').textContent=studio.playing?'Ⅱ Pause':'▶ Play'
-  if(!studio.playing)$('#fps').textContent='Paused'
+  for(const key in state)$('#'+key).setAttribute('aria-pressed',String(state[key]))
+  $('#recipe').innerHTML=recipe.code.replace(/fx\.\w+|\.\w+(?=\()/g,'<b>$&</b>').replace(/\b\d+(?:\.\d+)?\b/g,'<span>$&</span>')
+  $('#pause').textContent=studio.playing?'Pause':'Play'
+  $('#fps').textContent=studio.playing?'Live':'Paused'
 }
-async function change(){
-  display()
-  await studio.replace(make(flags))
+function enable(value){
+  studio.setEnabled(value)
+  $('#base').setAttribute('aria-pressed',String(!value))
+  $('#enhanced').setAttribute('aria-pressed',String(value))
+  $('#hint').textContent=value?'Move to rotate the group':'Three.js electrodes only'
+  $('#code').hidden=!value
+  $('#bare').hidden=value
+  $('#downloads').classList.toggle('inactive',!value)
+  $('#guide').hidden=!value
+  for(const key in state)$('#'+key).disabled=!value
+  $('#editor p').textContent=value
+    ? 'Mount an arc on a Three.js group. Change how its sparks fall, slow down and cool.'
+    : 'Two electrodes share a Three.js group. Rotate them to see the geometry.'
 }
-modes.forEach((key,i)=>$('#'+key).onclick=()=>{flags[i]=!flags[i];change()})
+for(const key in state){
+  $('#'+key).onclick=async()=>{
+    state[key]=!state[key]
+    recipe=arcRecipe(fx,state)
+    enable(true)
+    display()
+    await studio.replace(recipe.mount)
+  }
+}
+$('#base').onclick=()=>enable(false)
+$('#enhanced').onclick=()=>enable(true)
 $('#pause').onclick=()=>{studio.toggle();display()}
+$('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=async()=>{
   if(document.fullscreenElement)await document.exitFullscreen()
-  else if($('#stage').requestFullscreen)await $('#stage').requestFullscreen()
-  else message('Fullscreen is unavailable in this browser')
-}
-for(const [title,description,settings] of studies){
-  const button=document.createElement('button')
-  button.textContent=title
-  button.title=description
-  button.onclick=()=>{
-    flags.splice(0,3,...settings)
-    change()
-  }
-  $('.gallery').append(button)
+  else await $('#stage').requestFullscreen()
 }
 display()
 function setup(){
-  return `import { fx } from 'forma'
+  return `import * as THREE from 'three'
+import { fx } from 'forma'
 
-// Use an existing Three.js scene, camera and renderer.
-const magnet = {x: 0.36, y: 0.15, z: 0}
-${flags[0]&&!flags[1]?'// Supply a viewport-sized Three.js texture named source.\n':''}const plan = ${recipe(flags)}
-const effect = await plan.mount(scene, {renderer, camera})
+// Use your existing Three.js scene or any Object3D.
+const rig = new THREE.Group()
+scene.add(rig)
 
-// In the render loop, before renderer.render(scene, camera)
-// Update magnet.x and magnet.y from the pointer in [-1, 1].
-effect.update(deltaSeconds)
+${recipe.code}
 
-// When removing the composition, call effect.dispose()
+// In your existing frame loop, before renderer.render(scene, camera)
+arc.update(dt)
+
+// Call arc.dispose() when removing the effect.
 `
 }
 function show(text){$('dialog pre').textContent=text;$('dialog').showModal()}
@@ -97,17 +74,17 @@ async function copy(text){
   try{await navigator.clipboard.writeText(text);message('Copied to clipboard')}
   catch{show(text);window.getSelection().selectAllChildren($('dialog pre'))}
 }
-$('#copy').onclick=()=>copy(recipe(flags))
+$('#copy').onclick=()=>copy(recipe.code)
 $('#setup').onclick=()=>show(setup())
 $('#close').onclick=()=>$('dialog').close()
 $('#agent').onclick=$('#prompt').onclick=()=>copy('Adapt this local forma recipe to my page. Use Three.js 0.186.1. Preserve the host render loop, resize with the container, respect reduced motion and release resources on unmount. Use the local SDK package.\n\n'+setup())
 let runtime
 async function standalone(){
-  const plan=recipe(flags)
+  const codeSample=recipe.code
   runtime??=await fetch('./forma-runtime.txt').then(r=>{if(!r.ok)throw Error('Runtime unavailable');return r.text()})
   if(!runtime.includes('FormaRuntime'))throw Error('Invalid runtime')
   const code=runtime+'\n;'+playerSource.replace('export async function','async function')+
-    '\nconst {fx}=FormaRuntime;\nplayer(FormaRuntime,document.querySelector("canvas"),(magnet,source)=>'+plan+');'
+    '\nconst {fx}=FormaRuntime;\narcPlayer(FormaRuntime,document.querySelector("canvas"),async rig=>{\n'+codeSample+'\nreturn arc\n});'
   return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma</title><style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:100svh;touch-action:none}</style><canvas></canvas><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'
 }
 async function exportHTML(download){

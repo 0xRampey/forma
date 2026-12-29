@@ -20,9 +20,9 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
+Open `/materials.html` on the Vite server to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-Visit `/forma.html?view=widget` on that server, or select **Interactive widget** on the homepage. Turn on **Glass**, add **Sun** and move the pointer to steer the magnetic field. **Download HTML** saves the selected effect with its runtime for offline use.
+Visit `/forma.html?view=widget` on that server, or select **Three.js demo** on the homepage. Compare the bare electrodes with the arc mounted in the same Three.js group. Pause and toggle gravity, drag and cooling to isolate each change at the same instant. **Download HTML** saves the scene and current recipe for offline use.
 
 ## See what's possible
 
@@ -39,7 +39,7 @@ Open these paths on the running development server.
 | Prism | Refract text through a moving lens | `/prism.html` |
 | Living Silk | Look through the folds of a continuous ribbon | `/components.html?recipe=silk` |
 | Mandelbrot Universe | Zoom into a fractal boundary | `/mandelbrot.html` |
-| Fusion | Route one composition through another | `/fusion.html` |
+| Solar glass | Route one composition through another | `/fusion.html` |
 
 ## Install the local SDK
 
@@ -629,7 +629,7 @@ const effect = await fx.compose(ripple({depth: 0.08})).mount(scene)
 - Geometry factories must return a fresh Three.js BufferGeometry per mount with three-component positions. The SDK computes missing normals and disposes the geometry on removal. Dense meshes make smoother folds. Mesh materials receive local XY, UV, view-space shading directions and a silhouette-facing factor in place of glyph edge distance.
 - Factory parameters are finite numbers. Capture materials, textures and live input objects in closures. Use peer dependencies on Three.js and the SDK when distributing a package.
 
-The [Fusion recipe](../src/fusion-demo.js) uses the composition API. The [planet renderer](../src/three-vfx/planets.js) uses the geometry and scalar field APIs. Run `npm test`, then `npm run build:three` and `node tools/check-three.mjs` to verify the browser examples against the standalone build.
+The [solar glass recipe](../src/fusion-demo.js) uses the composition API. The [planet renderer](../src/three-vfx/planets.js) uses the geometry and scalar field APIs. Run `npm test`, then `npm run build:three` and `node tools/check-three.mjs` to verify the browser examples against the standalone build.
 
 ### Share a live input between a mesh and a page
 

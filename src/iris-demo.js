@@ -29,8 +29,8 @@ let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 let automatic=playing,held=false,last=0,time=0,open=.82
 flower.update(1,open)
 function labels(){
-  $('#play').textContent=playing?'Ⅱ Pause':'▶ Play'
-  $('#auto').textContent=automatic?'Auto ✓':'Auto ↻'
+  $('#play').textContent=playing?'Pause':'Play'
+  $('#auto').textContent=automatic?'Auto on':'Auto off'
 }
 labels()
 $('#play').onclick=()=>{playing=!playing;labels()}

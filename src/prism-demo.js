@@ -51,7 +51,7 @@ function move(e){
   active=true
 }
 canvas.onpointerdown=canvas.onpointermove=move
-function label(){$('#play').textContent=playing?'Ⅱ   Pause':'▶   Play'}
+function label(){$('#play').textContent=playing?'Pause':'Play'}
 label()
 $('#play').onclick=()=>{playing=!playing;label()}
 effect.update(1)

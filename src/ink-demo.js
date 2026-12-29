@@ -93,7 +93,7 @@ function reset(){
 function label(){
   toggle.ariaPressed=String(enabled)
   toggle.textContent=enabled?'Motion on':'Motion off'
-  document.querySelector('#hint').textContent=enabled?'Sweep across the headline ↗':'The weight of words.'
+  document.querySelector('#hint').textContent=enabled?'Sweep across the headline':'The weight of words.'
 }
 function intro(){auto=performance.now();wake()}
 toggle.onclick=()=>{enabled=!enabled;reset();label();if(enabled)intro()}

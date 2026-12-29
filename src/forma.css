@@ -15,12 +15,10 @@ nav{margin-left:auto;gap:3vw;color:#ccc}
 .pill,.primary{border-radius:30px;padding:12px 20px;border:1px solid #454545}
 .primary{background:#fff;border:0;color:#000;font-weight:600;padding:16px 23px}
 .primary:hover{background:#ddd;color:#000}
-.primary span{margin-left:12px}
 #studio{display:grid;grid-template-columns:40% 60%;align-items:center}
 #intro,#editor{grid-area:1/1;z-index:1;padding:48px 0}
 small,#fps,#hint,.bar,.meter{font:11px ui-monospace,Menlo,monospace;color:var(--muted)}
 small{display:flex;align-items:center;gap:11px;letter-spacing:1.6px;text-transform:uppercase}
-i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--hot);box-shadow:0 0 13px #ff631180}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:500;letter-spacing:-.07em}
 h1{font-size:clamp(56px,6.1vw,101px);line-height:.98;margin:30px 0 24px;white-space:nowrap}
@@ -35,14 +33,13 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #preview .bar,.meter{position:absolute;right:0;gap:20px;z-index:1;min-height:40px;padding:0 12px;background:#000a;border-radius:24px;color:#ccc}
 #preview .bar{bottom:14px}
 #gesture{color:#999}
-#full,#expand{font:22px Arial}
+#full,#expand{display:grid;place-items:center;width:32px;height:36px}
 .selector{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr) 1.14fr;gap:12px}
 .selector button{display:flex;align-items:center;justify-content:center;gap:4%;font-size:clamp(14px,1.15vw,18px);background:black;border:1px solid #2b2b2b;border-radius:14px;color:#aaa;min-height:clamp(76px,6.5vw,104px)}
 .selector button:hover{border-color:#747474;color:#fff}
 .selector [aria-pressed=true]{border-color:#fff;color:#fff}
 .selector img{width:37%;aspect-ratio:1;height:auto;max-width:85px;object-fit:cover}
 .selector svg{margin-right:6px}
-#editor h1{font-size:clamp(36px,4vw,68px);margin:18px 0}
 #editor .actions{margin-top:18px;font-size:13px;gap:18px}
 #editor .primary{padding:14px 16px}
 .gallery,.switches,#filters{gap:5px}
@@ -53,7 +50,30 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 .code{margin-top:15px}
 .code .bar{padding:13px 18px;border-bottom:1px solid var(--line);justify-content:space-between}
 pre{margin:0;font:13px/1.65 ui-monospace,Menlo,monospace;padding:18px;overflow:auto;color:#ddd}
-#recipe{height:clamp(156px,24vh,270px)}
+#recipe,#bare pre{font-size:clamp(11px,1vw,14px);line-height:1.52;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px}
+#editor{min-width:0;padding:30px 0}
+#editor h1{font-size:clamp(32px,3.8vw,60px);margin:14px 0}
+#editor p{font-size:16px;max-width:28em;line-height:1.45}
+#bare p{padding:2px 16px 16px;color:#bbb}
+.gallery{margin-top:15px}
+.gallery button{border-color:#333}
+.gallery button[aria-pressed=true]{color:#111;background:#fff}
+#hint{background:#000b;padding:5px 8px}
+#stage{overflow:hidden}
+#stage canvas{mask-image:linear-gradient(to right,transparent,black 12%,black 88%,transparent)}
+#stage:fullscreen canvas{mask:none}
+#editor .code{min-height:264px}
+.loop{border-top:1px solid var(--line);padding:11px 14px;font-size:12px;color:#aaa;display:flex;justify-content:space-between}
+.loop code{color:#ff9965}
+#downloads.inactive{visibility:hidden}
+#editor:has(#bare:not([hidden])) .gallery button{color:#777;background:#111;border-color:#222}
+@media(min-width:801px) and (max-width:1050px){
+  #studio:has(#stage:not([hidden])){grid-template-columns:46% 54%}
+  #editor .actions{font-size:12px;gap:10px}
+  #editor .primary{padding:12px 10px}
+}
+
+
 pre b{color:#ff9965;font-weight:400}pre span{color:#b0d9ff}
 .meter{top:5%}
 .controls{position:absolute;left:50%;transform:translateX(-50%);bottom:4%;text-align:center;white-space:nowrap}
@@ -67,7 +87,8 @@ h3{font-size:22px;font-weight:500;letter-spacing:-.04em}
 #catalog img{display:block;width:100%;height:auto}
 #catalog span,.links a{display:flex;justify-content:space-between;align-items:center}
 #catalog span{padding:16px 20px;letter-spacing:-.02em;font-size:17px}
-#catalog span:after,.links a:after{content:'↗';color:#888}
+#catalog span:after,.links a:after{content:"";width:14px;height:14px;background:#888;mask:url("./external.svg") center/contain no-repeat}
+#catalog a:hover span:after,.links a:hover:after{background:var(--hot)}
 .links,.guide{gap:28px}
 .links h3{margin-bottom:20px}
 .links a{font-size:15px;color:#bbb;border-bottom:1px solid var(--line);padding:13px 0}
@@ -103,7 +124,17 @@ output{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background
   #preview,#stage{grid-area:auto;height:clamp(310px,74vw,460px)}
   #preview .bar{bottom:0;right:50%;transform:translateX(50%);white-space:nowrap}
   #stage{height:clamp(360px,88vw,490px)}
-  #stage + #editor{grid-row:3}
+  #stage + #editor{padding:24px 0 0}
+  #editor p{margin:0}
+  #editor .gallery{margin-top:12px}
+  #editor .code{min-height:0}
+  #downloads.inactive{display:none}
+  #stage + #editor{grid-row:2}
+  #stage:not([hidden])~.selector{grid-row:3;margin-top:32px}
+  #stage{height:clamp(300px,77vw,460px)}
+  #recipe{font-size:clamp(10px,2.95vw,13px)}
+  #editor .code .bar{padding:10px 14px}
+  #editor .gallery button{padding:9px 14px}
   #intro:not([hidden])~.selector{grid-row:3}
   .selector{grid-row:2;margin-top:14px;grid-template-columns:repeat(4,1fr)}
   .selector button{flex-direction:column;gap:0;padding:2px 0 10px;border-radius:10px;font-size:clamp(10px,3.15vw,12px)}
