@@ -4,9 +4,17 @@
 
 Build extraordinary real-time visuals with math, shaders and physics in a few lines of code. Built for humans and agents.
 
-[![The Sun, liquid metal, a black hole and Jupiter rendered with Forma](docs/showcase.jpg)](https://0xrampey.github.io/forma/films.html)
+<a href="https://0xrampey.github.io/forma/studies.html#sun"><img width="49%" src="docs/motion/sun.webp" alt="Sun"></a><a href="https://0xrampey.github.io/forma/studies.html#metal"><img width="49%" src="docs/motion/metal.webp" alt="Liquid metal"></a>
+<a href="https://0xrampey.github.io/forma/studies.html#black-hole"><img width="49%" src="docs/motion/black-hole.webp" alt="Black hole"></a><a href="https://0xrampey.github.io/forma/studies.html#jupiter"><img width="49%" src="docs/motion/jupiter.webp" alt="Jupiter"></a>
 
-[Try the live studio ↗](https://0xrampey.github.io/forma/) · [Watch the films](https://0xrampey.github.io/forma/films.html) · [Explore the gallery](https://0xrampey.github.io/forma/components.html) · [Read the guide](docs/guide.md)
+[Try the live studio ↗](https://0xrampey.github.io/forma/) · [Interactive scenes](https://0xrampey.github.io/forma/studies.html) · [Read the guide](docs/guide.md)
+
+<details>
+<summary>120 FPS videos</summary>
+
+[Sun](docs/motion/sun.mp4) · [Liquid metal](docs/motion/metal.mp4) · [Black hole](docs/motion/black-hole.mp4) · [Jupiter](docs/motion/jupiter.mp4)
+
+</details>
 
 ## Add a Sun to your Three.js scene
 

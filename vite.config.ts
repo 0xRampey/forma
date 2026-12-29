@@ -2,7 +2,7 @@ import {formaExport} from './tools/forma-export.js'
 import {defineConfig} from 'vite'
 
 const pages = [
-  'films','components','glasshouse','bay','sunset','ink','iris','silk','type','forma',
+  'films','studies','components','glasshouse','bay','sunset','ink','iris','silk','type','forma',
   'fusion','prism','ferro','supernova','mandelbulb','mandelbrot','phenomena',
   'elements','fire','bloom','reaction','tide','flow','cinema','index','vfx-lab'
 ]
