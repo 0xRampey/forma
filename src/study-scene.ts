@@ -29,12 +29,19 @@ export async function mountStudy(canvas:HTMLCanvasElement,name:Study,settings:Se
       instance.update(dt<0&&name==='disruption'?encounterSeconds+dt:dt)
       previous=t
       if(name==='disruption'&&flow){
-        // Track the actual breakup even when controls change its timing.
-        const track=Math.min(1,Math.max(0,(flow.shed-.56)*.75+flow.sinceRupture*.245))
-        const u=track*track*(3-2*track)
-        camera.position.z=Math.max(7.2,12.7/camera.aspect)*(1.-.29*u)
-        instance.object.rotation.set(.42-y*.27+.048*Math.sin(.7*t),x*.25-.62*flow.shed-.06*Math.sin(.59*t),-.26+.35*u,'ZXY')
-        instance.object.position.set(1.55*(1-u),-.26*(1-u),0)
+        // Tilt up to see material wrap around the shadow, then follow the disk as it cools.
+        const shed=flow.shed
+        const approach=shed*shed*(3-2*shed)
+        const track=Math.min(1,Math.max(0,(shed-.56)*.75+flow.sinceRupture*.245))
+        const center=track*track*(3-2*track)
+        const coast=1-Math.exp(-flow.sinceRupture*.31)
+        camera.position.z=Math.max(7.25,12.95/camera.aspect)*(1-.13*center-.23*coast)
+        instance.object.rotation.set(
+          .18-y*.15+.68*approach-.42*center-.25*coast,
+          x*.28-1.2*shed,
+          -.34+.055*approach+.33*center+.25*coast,'ZXY'
+        )
+        instance.object.position.set((1.91-.74*shed)*(1-center),(-.57+.85*shed)*(1-center),0)
       }else if(name==='tidal'){
         camera.position.z=Math.max(7,11.4/camera.aspect)*(1+(settings.tidal.distance-4)*.11)
         instance.object.rotation.set(.54-y*.4,x*.5,-.205,'ZXY')

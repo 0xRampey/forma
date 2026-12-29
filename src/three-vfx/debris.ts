@@ -13,7 +13,7 @@ export function debris(flow:TidalFlow,options:{color?:T.ColorRepresentation;stre
   const position=attr('position',3),tangent=attr('tangentV',3),flowData=attr('flowData',4)
   const indices=new T.BufferAttribute(new Uint16Array(rows*cols*6),1)
   geometry.setIndex(indices)
-  const uniforms={scale:{value:800},shadow:{value:flow.well.radius},clock:{value:0},power:{value:1},tint:{value:new T.Color(options.color??'#ff5819')}}
+  const uniforms={scale:{value:800},shadow:{value:flow.well.radius},clock:{value:0},power:{value:1},tint:{value:new T.Color(options.color??'#ffaa60')}}
   const material=new T.ShaderMaterial({
     uniforms,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
     vertexShader:`
@@ -29,8 +29,8 @@ export function debris(flow:TidalFlow,options:{color?:T.ColorRepresentation;stre
         vec3 p=(modelViewMatrix*vec4(position,1.)).xyz;
         vec3 n=normalize(cross(p,mat3(modelViewMatrix)*tangentV)+vec3(.0000001));
         float broad=step(.78,seed);
-        float w=mix(.011+seed*.05,.12+seed*.14,broad);
-        float flutter=sin(3.5*clock+position.z*3.+position.x*5.+seed*9.)*.012;
+        float w=mix(.009+seed*.033,.12+seed*.16,broad);
+        float flutter=sin(3.5*clock+position.z*3.+position.x*5.+seed*9.)*.01;
         p+=n*(data.x*w+flutter);
         gl_Position=projectionMatrix*vec4(p,1.);
       }`,
@@ -42,19 +42,24 @@ export function debris(flow:TidalFlow,options:{color?:T.ColorRepresentation;stre
       void main(){
         float seed=data.y;
         float broad=step(.78,seed);
-        float n=snoise(local*3.+vec3(seed*4.,-clock*.86,clock*.23));
+        float n=snoise(local*3.+vec3(seed*4.-clock*.95,-clock*.46,clock*.1));
         float fine=snoise(local*14.+n*1.3+clock*.33);
-        float edge=max(0.,1.-abs(data.x+.22*n));
-        float fog=pow(edge,2.)*max(0.,.73+.46*n+.33*fine);
+        float edge=max(0.,1.-abs(data.x+.22*n))*(1.-smoothstep(.7,1.,abs(data.x)));
+        float clouds=snoise(local*vec3(2.,6.,3.)+vec3(-1.53*clock,0.,-.69*clock));
+        float fog=pow(edge,2.)*max(0.,.72+.56*n+.33*fine+.39*clouds);
         float hot=smoothstep(0.,1.,data.w*1.2+.2*n);
-        vec3 c=mix(tint,vec3(1.,.66,.4),hot);
-        float glow=power*mix(.27,.074,broad)*(.72+.5*hot);
-        glow*=smoothstep(.94,1.75,length(local)/shadow);
+        float core=exp(-abs(data.x+.17*(n+.3*fine))*12.);
+        fog+=core*max(0.,fine+.2)*1.2;
+        vec3 c=mix(tint,vec3(1.,.72,.52),hot);
+        float glow=power*mix(.17,.061,broad)*(.91+.18*hot);
+        float d=length(local)/shadow;
+        glow*=smoothstep(.99,1.63,d)*(.64+1.04*smoothstep(1.64,3.2,d));
         gl_FragColor=vec4(c*data.z*fog*glow,1.);
       }`
   })
   material.forceSinglePass=true
   const mesh=new T.Mesh(geometry,material)
+  mesh.frustumCulled=false
   const group=new T.Group()
   group.add(mesh)
   // Render parcels even as their connecting strips split apart.
@@ -84,9 +89,9 @@ export function debris(flow:TidalFlow,options:{color?:T.ColorRepresentation;stre
         float r=length(gl_PointCoord-.5)*2.;
         if(r>=1.)discard;
         float fog=pow(1.-r*r,4.);
-        float core=exp(-r*r*60.)*step(.88,seed)*.24;
-        vec3 color=mix(tint*vec3(1.,2.,1.),vec3(1.,.68,.21),heat);
-        gl_FragColor=vec4(color*intensity*power*(fog*.089+core),1.);
+        float core=exp(-r*r*60.)*step(.94,seed)*.084;
+        vec3 color=mix(tint*vec3(1.,.49,.083),vec3(1.,.68,.21),heat);
+        gl_FragColor=vec4(color*intensity*power*(fog*.012+core),1.);
       }`
   }))
   particles.frustumCulled=false
@@ -107,10 +112,12 @@ export function debris(flow:TidalFlow,options:{color?:T.ColorRepresentation;stre
         const q=i*cols+j,a=q*3,k=q*2
         if(!emission[q])continue
         const prev=j>0&&emission[q-1]?a-3:a,next=j<cols-1&&emission[q+1]?a+3:a
+        // Taper the strip tips to avoid a straight cut across the first ejecta.
+        const light=emission[q]*(flow.tail[i]<0?.1:1)*T.MathUtils.smoothstep(j,0,4)
         for(let side=0;side<2;side++){
           position.setXYZ(k+side,p[a],p[a+1],p[a+2])
           tangent.setXYZ(k+side,p[next]-p[prev],p[next+1]-p[prev+1],p[next+2]-p[prev+2])
-          flowData.setXYZW(k+side,2*side-1,seed[i],emission[q]*(flow.tail[i]<0?.68:1),energy[q])
+          flowData.setXYZW(k+side,2*side-1,seed[i],light,energy[q])
         }
         if(prev!==a&&Math.abs(p[a]-p[prev])+Math.abs(p[a+1]-p[prev+1])+Math.abs(p[a+2]-p[prev+2])<1.){
           const arr=indices.array

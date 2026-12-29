@@ -64,7 +64,8 @@ export class TidalFlow {
     for(let i=0;i<rows;i++){
       this.seed[i]=random(i)
       this.tail[i]=i%4===0?-1:1
-      const a=2.4*i,r=.09+.69*Math.sqrt(random(i+3))
+      // Most strips leave from a narrow neck, with a few near the rim.
+      const a=2.4*i,r=.01+.74*random(i+3)**1.75
       this.offsets[i*2]=r*Math.sin(a)
       this.offsets[i*2+1]=r*Math.cos(a)
     }
@@ -84,25 +85,26 @@ export class TidalFlow {
   private shedColumn(j:number){
     const d=this.core.length(),cx=-this.core.x/d,cz=-this.core.z/d
     const r=this.radius*Math.pow(1-this.release[j],.245)
-    const k=1+.98*this.pull
+    const k=1+.47*this.pull
+    const fracture=smooth(this.release[j],.38,.92)
+    const h=r/Math.sqrt(k)*(.91+.24*fracture)
     for(let i=0;i<rows;i++){
       const q=i*cols+j,a=3*q,sign=this.tail[i],seed=this.seed[i]
       const roll=.36*Math.sin(5*this.clock)+.16*Math.cos(11*this.clock+seed*2)
       const y=this.offsets[2*i]*Math.cos(roll)-this.offsets[2*i+1]*Math.sin(roll)
       const z=this.offsets[2*i]*Math.sin(roll)+this.offsets[2*i+1]*Math.cos(roll)
       const nx=Math.sqrt(1-y*y-z*z)
-      const fracture=smooth(this.release[j],.38,.92)
-      const interior=1-fracture*(.56+.78*random(i+59))
-      const extent=sign*r*nx*(1+(k-1)*(sign>0?.82:.37))*.95*interior
-      const h=r/Math.sqrt(k)*(1+.42*fracture)
-      this.p[a]=this.core.x+cx*extent-cz*z*h
+      const interior=1-fracture*(.44+.39*random(i+59))
+      const extent=sign*r*nx*(1+(k-1)*(sign>0?.82:.37))*.8*interior
+      const drift=sign>0?.056*this.pull*r:0
+      this.p[a]=this.core.x+cx*extent-cz*(z*h+drift)
       this.p[a+1]=y*h
-      this.p[a+2]=this.core.z+cz*extent+cx*z*h
+      this.p[a+2]=this.core.z+cz*extent+cx*(z*h+drift)
       // Tidal expansion and residual stellar rotation set launch velocity.
-      const radial=sign*(.91+.55*seed+this.pull*.64)*(sign>0?1:.5)+fracture*.96
-      const sideways=sign*(.23+seed*.46)+z*.29
+      const radial=sign*(.67+.37*seed+this.pull*.43)*(sign>0?1:.67)+fracture*.56
+      const sideways=sign*(.49+seed*.38)+z*.14
       this.v[a]=this.velocity.x+cx*radial-cz*sideways
-      this.v[a+1]=y*(.32+fracture*1.1)+.14*Math.sin(8*this.clock+6*seed)
+      this.v[a+1]=y*(-.49+fracture*.79)+.11*Math.sin(8*this.clock+6*seed)
       this.v[a+2]=this.velocity.z+cz*radial+cx*sideways
       this.born[q]=this.clock
       this.state[q]=1
@@ -143,8 +145,9 @@ export class TidalFlow {
         }
         const g=this.mu/(r*r*r),omega=Math.sqrt(g)
         const contact=1-smooth(r/R,1.48,2.84)
-        const drag=contact*omega*2.25
-        const dx=omega*(z-.125*x)-v[a],dy=-v[a+1],dz=omega*(-x-.125*z)-v[a+2]
+        // Blend into a spiral with inward speed about a quarter of orbital speed.
+        const drag=contact*omega*2.45
+        const dx=omega*(z-.25*x)-v[a],dy=-v[a+1],dz=omega*(-x-.25*z)-v[a+2]
         let dissipation=drag*(dx*dx+dy*dy+dz*dz)*dt
         // Exchange momentum between different streams in the same cell.
         // Convert relative kinetic energy lost in the collision to heat.
@@ -211,7 +214,7 @@ export class TidalFlow {
     this.mass=Math.max(0,1-this.loss-this.stripping*f)
     this.sinceRupture=this.brokenAt<0?0:Math.max(0,(end-this.brokenAt)/rate)
     this.strain=this.pull
-    this.luminosity=1-Math.exp(-this.heat*.86)
+    this.luminosity=1-Math.exp(-this.heat*1.05)
     this.shock=1-Math.exp(-this.flash*2.7)
     this.shed=1-this.mass
     this.captured=this.dissipated/(rows*cols)
@@ -220,7 +223,7 @@ export class TidalFlow {
         const q=i*cols+j,a=3*q
         const alive=this.state[q]
         const age=end-this.born[q]
-        this.emission[q]=alive?smooth(age,0,.085)*(1-smooth(age,.92,2.25))*
+        this.emission[q]=alive?smooth(age,0,.056)*(1-smooth(age,.53,1.83))*
           (1+smooth(this.release[j],.43,.8)*1.42*(1-smooth(age,.14,.62))):0
         if(alive){
           for(let k=a;k<a+3;k++)this.position[k]=this.p[k]+this.v[k]*f

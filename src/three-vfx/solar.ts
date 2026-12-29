@@ -5,7 +5,7 @@ import {noiseGLSL} from './vendor/shaders/lib/noise.glsl.js'
 
 const sphereVertex=`
 uniform vec3 pull,axis;
-uniform float strain,clock;
+uniform float strain,clock,erosion;
 varying vec3 local,eye;
 void main(){
   local=position;
@@ -14,11 +14,12 @@ void main(){
   vec3 p=position+pull*pow(facing,6.);
   if(strain>0.){
     float u=dot(axis,position);
-    float elongation=1.+strain*(.62+.28*u);
+    // Stretch the near pole and bend its tip along the orbital tangent.
+    float elongation=1.+strain*(.17+.15*u+1.28*pow(max(0.,u),6.)+erosion*(.8+.25*u));
     vec3 radial=position-u*axis;
     float eddies=sin(13.*u-clock*4.+position.y*4.)*.055+sin(23.*position.y+clock*5.+u*5.)*.026;
-    p=radial*(1.+strain*eddies)/sqrt(elongation)+axis*(u*elongation);
-    p+=cross(axis,vec3(0.,1.,0.))*u*u*strain*.18;
+    p=radial*(1.+strain*eddies*.47)/sqrt(1.+strain*(.4+.18*u)+erosion*1.94)+axis*(u*elongation);
+    p+=cross(axis,vec3(0.,1.,0.))*pow(max(0.,u),5.)*strain*.44;
   }
   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`
@@ -30,31 +31,47 @@ uniform vec3 axis;
 void main(){
   vec3 n=normalize(local);
   float mu=max(0.,dot(n,normalize(eye-local)));
-  vec3 field=warpedField(n,clock,turbulence+strain*.2);
+  float side=dot(n,axis);
+  float flow=smoothstep(0.,.56,strain);
+  float front=smoothstep(.03,.93,side);
+  vec3 surfacePoint=n-axis*front*flow*(.57+.045*sin(clock*2.+n.y*4.));
+  vec3 field=warpedField(surfacePoint,clock,turbulence+strain*.2);
   float b=field.y,c=field.z;
   float fragments=1.;
   if(erosion>0.){
-    float lace=.47*field.x+.28*b+.23*c+.16*snoise(n*55.+b*2.);
-    float threshold=abs(dot(n,axis))*.56+.89*lace;
-    fragments=1.-smoothstep(.75-1.1*erosion,1.0-1.1*erosion,threshold);
+    float lace=.57*field.x+.33*b+.23*c;
+    float threshold=abs(side)*.5+.6*lace;
+    fragments=1.-smoothstep(.41-.91*erosion,1.06-.78*erosion,threshold)*smoothstep(0.,.14,erosion);
     fragments*=1.-smoothstep(.82,1.,erosion);
-    if(fragments<.07)discard;
   }
   float filaments=exp(-abs(c+.25*b)*10.);
   float grain=snoise(n*116.+b*3.);
   float heat=stellarHeat(field);
-  float rim=pow(1.-mu,3.);
+  float rim=pow(1.-mu,3.)*(1.-smoothstep(.15,.7,side)*smoothstep(.0,.34,strain));
   float light=(.09+heat*(1.+filaments*2.4)+grain*.044)*(1.+rim*5.);
   vec3 col=tint*light+vec3(1.,.48,.065)*pow(light,2.)*.36;
   col+=vec3(2.,.54,.025)*rim*(1.3+c);
-  col*=1.+strain*(.62+.66*sin(c*4.));
-  col+=vec3(1.,.22,.04)*strain*pow(heat,2.)*2.;
+  if(strain>0.){
+    float ragged=side+.16*b+.085*c+.08*field.x;
+    float melt=flow*smoothstep(.04,.88,ragged);
+    float activeZone=pow(max(.0,.86+.7*b+.32*c),3.);
+    vec3 amber=tint*vec3(1.23,2.75,1.3);
+    vec3 centre=amber*(.17+heat*1.69+abs(c)*.26+filaments*.17+grain*.024);
+    centre+=vec3(1.,.55,.12)*pow(heat*1.7,2.)+vec3(1.,.29,.05)*(.6+b)*rim;
+    col=mix(col,centre,.49*flow+.51*melt);
+    col+=melt*vec3(1.,.47,.19)*(.27+activeZone*1.04);
+    fragments*=1.-smoothstep(.34,1.02,ragged)*smoothstep(.01,.28,strain);
+    // Feather the leading edge into the plume without erasing the far limb.
+    fragments*=1.-smoothstep(-.09,.53,side)*flow*smoothstep(.58,.94,1.-mu);
+    fragments*=1.-smoothstep(.0,.64,erosion)*smoothstep(.21,.89,1.-mu);
+    col+=vec3(1.,.51,.13)*erosion*(.26+2.2*heat);
+  }
   gl_FragColor=vec4(col,fragments);
 }`
 const atmosphere=noiseGLSL+`
 varying vec3 local,eye;
 uniform vec3 tint;
-uniform float clock,erosion;
+uniform float clock,erosion,strain;
 void main(){
   vec3 ray=normalize(local-eye);
   vec3 p=eye-ray*dot(eye,ray);
@@ -64,7 +81,10 @@ void main(){
   float streamer=snoise(n*73.+plume*2.-clock*.1);
   float fog=exp(-h*(8.-3.*plume))*(.35+.22*plume+.09*streamer);
   float edge=exp(-h*52.)*(1.5+plume+streamer*.36);
-  gl_FragColor=vec4((1.-smoothstep(0.,.39,erosion))*(tint*fog+vec3(1.,.28,.025)*edge)*(1.-smoothstep(.48,.78,h)),1.);
+  float dissolve=smoothstep(.0,.23,strain);
+  vec3 glow=tint*fog+vec3(1.,.28,.025)*edge;
+  glow=mix(glow,tint*exp(-h*5.)*(.32+.27*plume),dissolve);
+  gl_FragColor=vec4(glow*(1.-erosion)*(1.-smoothstep(.48,.78,h)),1.);
 }`
 
 // Project a strip onto the view-facing perpendicular of each 3D arch.
@@ -133,7 +153,7 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
     const strip=add(new T.PlaneGeometry(1,1,100,1),loopVertex,loopFragment,{...glow,side:T.DoubleSide})
     strip.material.forceSinglePass=true
   }else{
-    add(new T.SphereGeometry(1,128,80),sphereVertex,photosphere,flow?{transparent:true,depthWrite:true}:{})
+    add(new T.SphereGeometry(1,128,80),sphereVertex,photosphere,flow?{transparent:true,depthWrite:false}:{})
     add(new T.SphereGeometry(1,96,64),sphereVertex,atmosphere,{...glow,side:T.BackSide}).scale.setScalar(1.8)
   }
   return {group,uniforms,base:0,update(center:import('three').Vector3,t:number,fade:number){
@@ -148,8 +168,8 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
     group.rotation.y=t*(o.spin??.025)
     if(flow){
       group.visible=flow.mass>0
-      group.scale.multiplyScalar(Math.pow(flow.mass,.3))
-      uniforms.erosion.value=1-T.MathUtils.smoothstep(flow.mass,0,.47)
+      group.scale.multiplyScalar(Math.pow(flow.mass,.46))
+      uniforms.erosion.value=1-T.MathUtils.smoothstep(flow.mass,0,.4)
       uniforms.axis.value.copy(flow.axis).applyAxisAngle(up,-group.rotation.y)
       uniforms.strain.value=flow.strain
     }

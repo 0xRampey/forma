@@ -43,9 +43,9 @@ vec3 disk(vec3 rhat,float u,float order){
   float orbit=clock*1.47/pow(r,1.5);
   float a=angle+orbit+2.3*r;
   vec3 c=vec3(cos(a),sin(a),r);
-  float n=fbm3(c*vec3(3.,3.,17.));
-  float detail=snoise(c*vec3(11.,11.,56.)+n*1.12);
-  float fibres=sin(r*181.+n*4.+detail*.6);
+  float n=fbm3(c*vec3(2.4,2.4,10.));
+  float detail=snoise(c*vec3(7.,7.,34.)+n*1.12);
+  float fibres=sin(r*102.+n*4.+detail*.6);
   float density=pow(max(.02,.76+.77*n+.38*detail+.14*fibres),2.);
   float inner=exp(-abs(r-1.28)*7.);
   vec3 tangent=vec3(rhat.z,0.,-rhat.x);
@@ -53,12 +53,13 @@ vec3 disk(vec3 rhat,float u,float order){
   float v=clamp(dot(tangent,eye)*beta,-.65,.65)*doppler;
   float beam=pow(sqrt(1.-beta*beta*doppler*doppler)/(1.-v),2.6);
   float impact=pow(max(0.,dot(rhat,hotspot)),7.)*shock;
-  vec3 cold=vec3(.47,.29,.72);
-  vec3 warm=mix(cold,tint,clamp(heat+.25+impact,0.,1.));
-  vec3 hot=vec3(1.,.66,.32)+max(v,0.)*vec3(.04,.27,1.15);
+  // False color separates the cooler disk from newly deposited material.
+  vec3 cold=vec3(.25,.44,.95);
+  vec3 warm=mix(cold,tint,clamp(heat+.06+impact,0.,1.));
+  vec3 hot=mix(vec3(.41,.77,1.),vec3(1.,.69,.32),smoothstep(.065,.73,heat+.36*impact))+max(v,0.)*vec3(.04,.27,1.15);
   vec3 gas=mix(warm,hot,clamp(inner*.58+impact*.8+heat*.16+v*.6,0.,1.));
   float emissivity=(.13+density+inner*.76)*boundary*exp(-1.28*(r-1.28));
-  return gas*emissivity*beam*(.72+heat*1.1+impact*.64)*order;
+  return gas*emissivity*beam*(.84+heat*.77+impact*.41)*order;
 }
 void main(){
   float b=length(offset);
@@ -69,15 +70,19 @@ void main(){
   vec3 hit=eye*cos(phi)+dir*sin(phi);
   vec3 color=disk(hit,inverseRadius(b,phi),1.);
   if(b<1.6&&b>.98)color+=disk(-hit,inverseRadius(b,phi+3.14159265),.73);
-  color*=smoothstep(.27,.43,b);
+  color*=smoothstep(.27,.48,b);
   float ring=abs(b-1.);
-  float halo=(exp(-ring*11.)*.31+exp(-ring*2.4)*.115)*smoothstep(.92,1.04,b);
+  float halo=(exp(-ring*12.)*.23+exp(-ring*2.8)*.155)*smoothstep(.81,1.09,b);
   float aa=max(.0075,fwidth(b));
-  float line=exp(-ring*1.3/aa)*min(1.,.013/aa);
+  float line=exp(-ring*1.33/aa)*min(1.,.013/aa);
   float boost=1.+.51*doppler*dot(vec3(dir.z,0.,-dir.x),eye);
-  vec3 fire=mix(vec3(.58,.31,.88),vec3(1.,.38,.098),clamp(heat*1.6+.22,0.,1.));
-  color+=boost*(fire*halo+vec3(1.,.72,.54)*line*1.5)*(.92+heat*1.33);
+  vec3 fire=mix(vec3(.25,.55,1.),vec3(1.,.38,.098),clamp(heat*1.36+.06,0.,1.));
+  color+=boost*(fire*halo+mix(vec3(.65,.84,1.),vec3(1.,.79,.51),heat)*line*1.45)*(.92+heat*1.33);
   color+=.17*fire*length(color)*exp(-ring);
+  // Broaden only at the point of impact. Keep the silhouette visible.
+  vec3 projected=hotspot-eye*dot(hotspot,eye);
+  float plume=length(offset-1.37*projected);
+  color+=vec3(1.,.34,.1)*shock*exp(-plume*3.2)*smoothstep(.94,1.24,b)*.76;
   gl_FragColor=vec4(1.-exp(-color*power*vec3(1.,.88,.82)),1.);
 }`
 
@@ -129,7 +134,7 @@ export function spacetime(o:{stars?:number},well:Well){
         bend=mix(bend,.7698/b,smoothstep(3.,4.5,b));
         vec3 ray=-eye*cos(bend)-normalize(offset)*sin(bend);
         float fade=(1.-smoothstep(.008,.048,length(fwidth(ray))))*smoothstep(1.08,1.42,b);
-        vec3 col=vec3(.59,.68,1.)*sky(ray,98.)+vec3(1.,.78,.59)*sky(ray,62.);
+        vec3 col=vec3(.59,.68,1.)*sky(ray,155.)+vec3(1.,.78,.59)*sky(ray,99.);
         gl_FragColor=vec4(col*stars*fade,1.);
       }`
   })
