@@ -4,7 +4,7 @@ import {phenomenon,phenomena} from 'forma/phenomena'
 
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true})
-renderer.setClearColor(0x030409)
+renderer.setClearColor(0x000000)
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.05,100)
 const orbit=new OrbitControls(camera,canvas)
 orbit.enablePan=false

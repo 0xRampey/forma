@@ -8,7 +8,7 @@ export async function mountStudy(canvas,name){
     return mountHole(canvas)
   }
   const scene=new Scene(),camera=new PerspectiveCamera(38,1.5,.1,50)
-  camera.position.z=name==='metal'?5.4:4.25
+  const distance=name==='metal'?5.4:4.25
   const renderer=new WebGLRenderer({canvas,antialias:true})
   const magnet=new Vector3()
   let plan
@@ -32,6 +32,7 @@ export async function mountStudy(canvas,name){
     resize(w,h){
       renderer.setSize(w,h,false)
       camera.aspect=w/h
+      camera.position.z=distance*Math.max(1,1.12/camera.aspect)
       camera.updateProjectionMatrix()
     },
     draw(t,x=0,y=0,active=false){

@@ -18,5 +18,5 @@ export async function mountHole(canvas){
   }
   draw(0)
   await scene.whenReadyAsync()
-  return {draw,resize(w,h){engine.setSize(w,h)},dispose(){hole.dispose();scene.dispose();engine.dispose()}}
+  return {draw,resize(w,h){camera.radius=6*Math.max(1,1.45*h/w);engine.setSize(w,h)},dispose(){hole.dispose();scene.dispose();engine.dispose()}}
 }

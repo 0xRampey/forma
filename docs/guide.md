@@ -22,7 +22,7 @@ npm run dev
 
 Open the local URL printed by Vite to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-Visit `/forma.html` on that server. Turn on **Glass**, add **Sun** and move the pointer to steer the magnetic field. **Download HTML** saves the selected effect with its runtime for offline use.
+Visit `/forma.html?view=widget` on that server, or select **Interactive widget** on the homepage. Turn on **Glass**, add **Sun** and move the pointer to steer the magnetic field. **Download HTML** saves the selected effect with its runtime for offline use.
 
 ## See what's possible
 

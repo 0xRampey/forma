@@ -1,36 +1,89 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Explore live graphics built with Forma. Combine math, shaders and physics, then copy a recipe or download a standalone HTML file.">
 <script>if(new URLSearchParams(location.search).has('recipe'))location.replace('components.html'+location.search+location.hash)</script>
-<title>Forma — Composable visuals for the web</title>
+<title>Forma — Creative graphics SDK for the web</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../src/forma.css">
-</head><body>
-<header><a class="brand" href="#studio"><svg viewBox="-24 -24 48 48" width="38" height="38" aria-hidden="true"><g fill="currentColor"><ellipse id="petal" rx="6" ry="23"/><use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(144)"/></g></svg>Forma</a>
-<nav><a href="#studio">Studio</a><a href="studies.html">Live studies ↗</a><a href="components.html">Gallery ↗</a><a href="type.html">Type ↗</a><a href="silk.html">Silk ↗</a><a href="iris.html">Iris ↗</a><a href="#guide">Developers</a></nav>
-<button class="primary" id="save">Download HTML &nbsp; ↓</button></header>
-<main id="studio">
-<section class="intro">
-<small><i></i> Creative graphics SDK</small>
-<h1>Compose the<br><em>impossible.</em></h1>
-<p>Combine materials, light and motion in real time. Take the code straight into your Three.js scene.</p>
-<div class="code"><div class="bar"><span>recipe.js</span><button id="copy">⧉ &nbsp; Copy code</button></div><pre id="recipe"></pre></div>
-<div class="actions"><button id="agent">Copy for agent ↗</button><button id="html">Copy HTML</button></div>
-</section>
-<section id="stage" aria-label="Interactive material preview">
-<div class="meter"><span id="fps">Live</span><button id="pause">Ⅱ Pause</button><button id="full" aria-label="Fullscreen">⛶</button></div>
-<canvas aria-label="Move to steer the magnetic field. Hold for stronger attraction."></canvas>
-<div class="controls">
-<div id="hint">Move to attract · Hold to intensify</div>
-<div class="switches"><button id="glass">Glass</button><button id="sun">Sun</button><button id="magnetic">Magnetism</button></div>
-</div>
-</section></main>
-<section id="studies"><small>01 / Material studies</small><h2>See what changes.</h2>
-<p>Pick a study to load its recipe above, or open the full experiment.</p>
-<div class="gallery"></div></section>
-<section id="guide"><small>02 / Developers</small><h2>Make it yours.</h2>
-<div class="guide"><article><h3>One HTML file</h3><p>Download the current composition with its renderer and pointer controls included. Open it offline in a WebGL 2 browser.</p><button id="export">Download HTML ↓</button></article>
-<article><h3>Existing Three.js scene</h3><p>Copy the recipe and mount it with your camera and renderer. The local SDK exports <code>fx</code> from <code>forma</code>.</p><button id="setup">View integration code ↗</button></article>
-<article><h3>Working with an agent</h3><p>Copy the recipe, integration steps and a prompt to adapt this effect to your project. Install the SDK from the repository.</p><button id="prompt">Copy for agent ↗</button></article></div>
-</section>
-<footer><a href="https://github.com/0xRampey/forma">Forma on GitHub ↗</a> <a href="studies.html">Motion studies ↗</a></footer>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg viewBox="-24 -24 48 48" width="36" height="36" aria-hidden="true"><g fill="currentColor"><ellipse id="petal" rx="6" ry="23"/><use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(144)"/></g></svg>Forma</a>
+  <nav><a href="#gallery">Gallery</a><a href="#experiments">Examples</a><a href="https://github.com/0xRampey/forma/blob/main/docs/guide.md">Docs ↗</a></nav>
+  <a class="pill" href="https://github.com/0xRampey/forma">GitHub ↗</a>
+</header>
+<main>
+  <section id="studio" aria-label="Live showcase">
+    <div id="intro">
+      <small><i></i> Creative graphics SDK</small>
+      <h1>Compose the<br><em>impossible.</em></h1>
+      <p>Build real-time visuals for the web with math, shaders and physics. Combine them in a few lines of code.</p>
+      <div class="actions"><button class="primary" id="try">Try the widget <span>↗</span></button><a href="#gallery">Explore effects ↓</a></div>
+    </div>
+    <div id="preview">
+      <canvas data-study="sun" aria-label="Sun"></canvas>
+      <canvas data-study="metal" aria-label="Liquid metal" hidden></canvas>
+      <canvas data-study="black-hole" aria-label="Black hole" hidden></canvas>
+      <canvas data-study="jupiter" aria-label="Jupiter" hidden></canvas>
+      <div class="bar"><span id="gesture">Move to tilt</span><button id="motion">Pause motion</button><button id="expand" aria-label="Fullscreen" title="Fullscreen">⛶</button></div>
+    </div>
+    <div id="stage" hidden>
+      <div class="meter"><span id="fps">Live</span><button id="pause">Pause</button><button id="full" aria-label="Fullscreen">⛶</button></div>
+      <canvas aria-label="Move to steer the magnetic field. Hold for stronger attraction."></canvas>
+      <div class="controls">
+        <div id="hint"></div>
+        <div class="switches"><button id="glass">Glass</button><button id="sun">Sun</button><button id="magnetic">Magnetism</button></div>
+      </div>
+    </div>
+    <div id="editor" hidden>
+      <small><i></i> Interactive widget</small>
+      <h1>Mix materials.</h1>
+      <div class="gallery" role="group" aria-label="Widget presets"></div>
+      <div class="code"><div class="bar"><span>recipe.js</span><button id="copy">Copy code</button></div><pre id="recipe"></pre></div>
+      <div class="actions"><button id="save" class="primary">Download HTML ↓</button><button id="html">Copy HTML</button><button id="agent">Copy for agent</button></div>
+    </div>
+    <div class="selector" role="group" aria-label="Select a flagship or the interactive widget">
+      <button data-mode="sun" aria-pressed="true"><img alt="" src="/catalog/sun-mini.webp">Sun</button>
+      <button data-mode="metal"><img alt="" src="/catalog/metal-mini.webp">Liquid metal</button>
+      <button data-mode="black-hole"><img alt="" src="/catalog/black-hole-mini.webp">Black hole</button>
+      <button data-mode="jupiter"><img alt="" src="/catalog/jupiter-mini.webp">Jupiter</button>
+      <button data-mode="widget"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h26M3 16h26M3 23h26"/><g fill="black"><circle cx="10" cy="9" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="14" cy="23" r="3"/></g></svg><span>Interactive widget</span></button>
+    </div>
+  </section>
+  <section id="guide" hidden>
+    <h2>Use this recipe</h2>
+    <div class="guide">
+      <article><h3>One HTML file</h3><p>Download the current widget with its renderer and pointer controls. Open it offline in a WebGL 2 browser.</p><button id="export">Download HTML ↓</button></article>
+      <article><h3>Existing Three.js scene</h3><p>Mount this recipe with your own camera and renderer. Use the local SDK package from the repository.</p><button id="setup">View integration code ↗</button></article>
+      <article><h3>Working with an agent</h3><p>Copy the recipe, integration steps and a prompt to adapt this effect to your project.</p><button id="prompt">Copy for agent ↗</button></article>
+    </div>
+  </section>
+  <section id="gallery">
+    <div class="heading"><h2>Effect gallery</h2><div id="filters" role="group" aria-label="Filter effects"></div></div>
+    <div id="catalog"></div>
+  </section>
+  <section id="experiments">
+    <h2>More examples</h2>
+    <div class="links">
+      <article><h3>Math &amp; physics</h3>
+        <a href="supernova.html">Supernova</a><a href="phenomena.html#lens">Gravitational lens</a><a href="phenomena.html#sun">Solar surface</a><a href="phenomena.html#binary">Binary stars</a><a href="phenomena.html#waves">Waves</a><a href="phenomena.html#lorenz">Lorenz attractor</a><a href="phenomena.html#reaction">Reaction diffusion</a><a href="mandelbrot.html">Mandelbrot</a><a href="mandelbulb.html">Mandelbulb</a>
+      </article>
+      <article><h3>Materials &amp; motion</h3>
+        <a href="studies.html">Four flagships</a><a href="materials.html">Material comparison</a><a href="ferro.html">Ferro</a><a href="prism.html">Prism</a><a href="fusion.html">Fusion</a><a href="type.html">Magnetic type</a><a href="silk.html">Silk</a><a href="iris.html">Iris</a><a href="glasshouse.html">Glasshouse</a>
+      </article>
+      <article><h3>Elements &amp; effects</h3>
+        <a href="elements.html">Lightning</a><a href="elements.html#ice">Ice</a><a href="fire.html">Fire</a><a href="vfx-lab.html?firestorm">Fire tornado</a><a href="vfx-lab.html?eclipse">Black hole</a><a href="cinema.html">Cinema</a><a href="vfx-lab.html?spell=glacier&amp;remix=astral">100 spells</a><a href="vfx-lab.html">Effect composer</a>
+      </article>
+      <article><h3>Scenes &amp; flow</h3>
+        <a href="bay.html">Golden Gate</a><a href="sunset.html">West of here</a><a href="ink.html">The weight of words</a><a href="bloom.html">Deep bloom</a><a href="reaction.html">Metamorphosis</a><a href="tide.html">Tidal garden</a><a href="flow.html">Shared flow</a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><a href="#">↑ Back to top</a><a href="https://github.com/0xRampey/forma">Forma on GitHub ↗</a></footer>
 <dialog><button id="close">Close ×</button><pre></pre></dialog><output role="status" hidden></output>
-<script type="module" src="../src/forma.js"></script></body></html>
+<script type="module" src="../src/home.js"></script>
+</body></html>

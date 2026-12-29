@@ -1,7 +1,7 @@
 // Kept self-contained so the offline HTML can use exactly the studio player.
 export async function player(T,canvas,compose,report=()=>{}){
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
-  renderer.setClearColor(0x090612,0)
+  renderer.setClearColor(0x000000,0)
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,50)
   const magnet=new T.Vector3(.36,.15,0),target=magnet.clone()
   const pattern=document.createElement('canvas')
@@ -15,7 +15,7 @@ export async function player(T,canvas,compose,report=()=>{}){
     renderer.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt(1700000/(w*h))))
     renderer.setSize(w,h,false)
     camera.aspect=w/h
-    camera.position.z=Math.max(h<570?8.75:8.05,6.3/camera.aspect)
+    camera.position.z=Math.max(h<450?8.85:7.55,6.3/camera.aspect)
     camera.setViewOffset(w,h,0,.043*h,w,h)
     camera.updateProjectionMatrix()
     source.dispose()
@@ -23,9 +23,9 @@ export async function player(T,canvas,compose,report=()=>{}){
     const ctx=pattern.getContext('2d')
     ctx.scale(2,2)
     const grad=ctx.createLinearGradient(0,0,w,h)
-    grad.addColorStop(0,'#fff');grad.addColorStop(.5,'#d8cafe');grad.addColorStop(1,'#9984fa')
+    grad.addColorStop(0,'#080808');grad.addColorStop(.5,'#272727');grad.addColorStop(1,'#050505')
     ctx.fillStyle=grad;ctx.fillRect(0,0,w,h)
-    ctx.fillStyle='#281454';ctx.textAlign='center';ctx.textBaseline='middle'
+    ctx.fillStyle='#fafafa';ctx.textAlign='center';ctx.textBaseline='middle'
     ctx.font=Math.min(w*.16,h*.15)+'px Times New Roman'
     ctx.fillText('Forma',w/2,h*.457)
     source.needsUpdate=true

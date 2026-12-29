@@ -1,6 +1,6 @@
 import {mountStudy} from './study-scene.js'
 
-const pause=document.querySelector('#pause')
+const pause=document.querySelector('#motion, #pause')
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const visible=new Set()
 let frame=0
@@ -28,27 +28,27 @@ document.addEventListener('visibilitychange',()=>{
   for(const study of visible)study.last=0
   request()
 })
-for(const canvas of document.querySelectorAll('canvas')){
+for(const canvas of document.querySelectorAll('canvas[data-study], figure canvas')){
   const study={time:1.2,x:0,y:0,tx:0,ty:0,active:false,last:0}
   function resize(){
     if(!study.scene)return
-    const w=Math.min(1080,Math.round(canvas.clientWidth*devicePixelRatio))
-    if(w>0)study.scene.resize(w,Math.round(w/1.5))
+    const w=Math.min(1600,Math.round(canvas.clientWidth*devicePixelRatio))
+    if(w>0)study.scene.resize(w,Math.round(w*canvas.clientHeight/canvas.clientWidth))
     request()
   }
   new ResizeObserver(resize).observe(canvas)
   new IntersectionObserver(async ([entry])=>{
     study.last=0
-    if(!entry.isIntersecting){visible.delete(study);return}
+    if(!entry.isIntersecting||canvas.hidden){visible.delete(study);return}
     visible.add(study)
     if(!study.loading){
       study.loading=true
       try{
-        study.scene=await mountStudy(canvas,canvas.id)
+        study.scene=await mountStudy(canvas,canvas.dataset.study||canvas.id)
         resize()
         canvas.dataset.ready='true'
       }catch(error){
-        canvas.replaceWith('Unable to start WebGL. Open the individual example below.')
+        canvas.setAttribute('data-failed','true')
         visible.delete(study)
         console.error(error)
       }

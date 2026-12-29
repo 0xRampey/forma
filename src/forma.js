@@ -5,9 +5,9 @@ import playerSource from './forma-player.js?raw'
 const $=s=>document.querySelector(s)
 const modes=['glass','sun','magnetic']
 const studies=[
-  ['Ferro','Liquid metal','ferro',[false,false,true]],
-  ['Prism','Refractive lettering','prism',[true,false,false]],
-  ['Fusion','Magnetic solar glass','fusion',[true,true,true]]
+  ['Ferro','Liquid metal',[false,false,true]],
+  ['Prism','Refractive lettering',[true,false,false]],
+  ['Fusion','Magnetic solar glass',[true,true,true]]
 ]
 const flags=[false,false,true]
 let toast
@@ -44,15 +44,17 @@ function recipe(state){
   }
   return make(state,format)('magnet','source')
 }
-const studio=await player(T,$('canvas'),make(flags),fps=>$('#fps').textContent=fps+' FPS')
+const studio=await player(T,$('#stage canvas'),make(flags),fps=>$('#fps').textContent=fps+' FPS')
 function display(){
+  Array.from($('.gallery').children).forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(flags.every((v,j)=>studies[i][2][j]===v)))
+  })
   modes.forEach((key,i)=>$('#'+key).setAttribute('aria-pressed',String(flags[i])))
   $('#recipe').innerHTML=recipe(flags).replace(/fx\.\w+/g,'<b>$&</b>').replace(/\d+\.\d+/g,'<span>$&</span>')
   $('#hint').textContent=flags[2]?'Move to attract · Hold to intensify':'Enable magnetism to steer the field'
   $('#pause').textContent=studio.playing?'Ⅱ Pause':'▶ Play'
   if(!studio.playing)$('#fps').textContent='Paused'
 }
-display()
 async function change(){
   display()
   await studio.replace(make(flags))
@@ -64,16 +66,17 @@ $('#full').onclick=async()=>{
   else if($('#stage').requestFullscreen)await $('#stage').requestFullscreen()
   else message('Fullscreen is unavailable in this browser')
 }
-for(const [title,description,page,settings] of studies){
-  const card=document.createElement('article')
-  card.innerHTML='<button aria-label="Load '+title+'"><img loading="lazy" alt="'+title+'" src="forma/'+page+'.jpg"></button><h3><a href="'+page+'.html">Full demo ↗</a>'+title+'</h3><p>'+description+'</p>'
-  card.querySelector('button').onclick=()=>{
+for(const [title,description,settings] of studies){
+  const button=document.createElement('button')
+  button.textContent=title
+  button.title=description
+  button.onclick=()=>{
     flags.splice(0,3,...settings)
     change()
-    window.scrollTo(0,0)
   }
-  $('.gallery').append(card)
+  $('.gallery').append(button)
 }
+display()
 function setup(){
   return `import { fx } from 'forma'
 
@@ -105,7 +108,7 @@ async function standalone(){
   if(!runtime.includes('FormaRuntime'))throw Error('Invalid runtime')
   const code=runtime+'\n;'+playerSource.replace('export async function','async function')+
     '\nconst {fx}=FormaRuntime;\nplayer(FormaRuntime,document.querySelector("canvas"),(magnet,source)=>'+plan+');'
-  return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma</title><style>body{margin:0;background:radial-gradient(ellipse at 55% 42%,#efe9ff 4%,#d9cefa 52%,#b6a4ee)}canvas{display:block;width:100vw;height:100svh;touch-action:none}</style><canvas></canvas><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'
+  return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma</title><style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:100svh;touch-action:none}</style><canvas></canvas><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'
 }
 async function exportHTML(download){
   try{

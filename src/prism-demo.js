@@ -22,11 +22,11 @@ function resize(){
   art.width=w*d;art.height=h*d
   ctx.scale(d,d)
   const gradient=ctx.createLinearGradient(0,0,w,h)
-  gradient.addColorStop(0,'#faf8f2');gradient.addColorStop(.5,'#efeff8');gradient.addColorStop(1,'#dbdafa')
+  gradient.addColorStop(0,'#000000');gradient.addColorStop(.5,'#101010');gradient.addColorStop(1,'#000000')
   ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h)
   const size=Math.min(w*.32,h*.53)
   ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.fillStyle='#17151b'
+  ctx.fillStyle='#fafafa'
   ctx.font='12px monospace';ctx.letterSpacing='1.4px'
   ctx.fillText('MATERIAL STUDY   /   02',w*.5,h*.204)
   ctx.font=size+'px Times New Roman';ctx.letterSpacing=-size*.048+'px'

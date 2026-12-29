@@ -7,7 +7,7 @@ Build extraordinary real-time visuals with math, shaders and physics in a few li
 <a href="https://0xrampey.github.io/forma/studies.html#sun"><img width="49%" src="docs/motion/sun.webp" alt="Sun"></a><a href="https://0xrampey.github.io/forma/studies.html#metal"><img width="49%" src="docs/motion/metal.webp" alt="Liquid metal"></a>
 <a href="https://0xrampey.github.io/forma/studies.html#black-hole"><img width="49%" src="docs/motion/black-hole.webp" alt="Black hole"></a><a href="https://0xrampey.github.io/forma/studies.html#jupiter"><img width="49%" src="docs/motion/jupiter.webp" alt="Jupiter"></a>
 
-[Try the live studio ↗](https://0xrampey.github.io/forma/) · [Interactive scenes](https://0xrampey.github.io/forma/studies.html) · [Read the guide](docs/guide.md)
+[Live showcase ↗](https://0xrampey.github.io/forma/) · [Interactive widget](https://0xrampey.github.io/forma/?view=widget) · [Gallery](https://0xrampey.github.io/forma/#gallery) · [Read the guide](docs/guide.md)
 
 <details>
 <summary>120 FPS videos</summary>
@@ -31,7 +31,7 @@ Call `sun.update(deltaSeconds)` each frame and `sun.dispose()` when you're done.
 
 ## Get started
 
-Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html` to remix an effect or download it as standalone HTML.
+Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html?view=widget` to remix an effect or download it as standalone HTML.
 
 For your own project, run `npm run build:three && npm pack ./dist-three` here. Copy the archive into your project and install it locally. The npm registry name `forma` belongs to another project.
 

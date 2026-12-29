@@ -25,7 +25,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: |
-          cp dist/index.html dist/materials.html
           cp dist/forma.html dist/index.html
           cp LICENSE dist/
       - uses: actions/upload-pages-artifact@v3

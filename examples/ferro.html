@@ -1,20 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><title>Ferro — Forma</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#191918;font:16px Arial,sans-serif;--pad:5vw}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#000000;color:#f8f8f8;font:16px Arial,sans-serif;--pad:5vw}
 main{height:100svh;min-height:490px;position:relative;overflow:hidden}
 header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:2}
-header{top:0;height:12%;border-bottom:1px solid #19191833}footer{bottom:0;height:11%;border-top:1px solid #19191833}
+header{top:0;height:12%;border-bottom:1px solid #f8f8f833}footer{bottom:0;height:11%;border-top:1px solid #f8f8f833}
 strong{letter-spacing:-1px;font-size:21px;display:flex;align-items:center;gap:9px}
 i{display:inline-block;width:26px;height:23px;transform:skew(-19deg);background:repeating-linear-gradient(90deg,#fb481b 0 6px,transparent 6px 9px)}
 small,label,button{font:11px monospace;text-transform:uppercase;letter-spacing:1.2px}
 button{background:none;border:none;cursor:pointer;color:inherit;padding:12px 0}button:hover{color:#ef491c}
 article{position:absolute;top:48%;left:var(--pad);transform:translateY(-45%);pointer-events:none}
 h1{font:normal 15vw/.95 'Times New Roman',serif;margin:2vh 0 3vh -.05em;letter-spacing:-.085em}span{color:#fc4b19}
-p{font-size:clamp(15px,1.35vw,22px);line-height:1.48;letter-spacing:-.025em;margin:0;color:#474745}
+p{font-size:clamp(15px,1.35vw,22px);line-height:1.48;letter-spacing:-.025em;margin:0;color:#bbbbbb}
 canvas{position:absolute;width:66%;height:100%;left:34%;top:0;touch-action:none;cursor:crosshair}
 #shadow{position:absolute;left:54%;width:26%;bottom:15%;height:4%;background:radial-gradient(ellipse,#24233655,transparent 70%);filter:blur(7px)}
 label{display:flex;align-items:center;gap:18px}input{accent-color:#fb481b;width:15vw}
-dialog{max-width:94vw;background:#191918;color:white;border:0;padding:25px}pre{overflow:auto;font-size:13px;line-height:1.6}dialog::backdrop{background:#13131277}
+dialog{max-width:94vw;background:#111;color:white;border:0;padding:25px}pre{overflow:auto;font-size:13px;line-height:1.6}dialog::backdrop{background:#13131277}
 @media(max-aspect-ratio:1/1){header{height:9%}article{top:13%;transform:none}h1{font-size:23vw;margin:1vh 0}p{font-size:14px}canvas{width:100%;left:0;top:32%;height:58%}#shadow{left:30%;width:40%;bottom:12%}footer{height:9%}footer small{display:none}input{width:24vw}}
 </style></head><body><main>
 <header><strong><i></i>Forma</strong><button id="source">View code &nbsp; ↗</button></header>

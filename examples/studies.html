@@ -24,10 +24,11 @@ canvas{touch-action:pan-y;cursor:crosshair;display:block;width:100%;height:auto;
 figcaption{border-top:1px solid #333;padding-top:16px;font-size:20px;letter-spacing:-.04em}
 figcaption a{font-size:14px;letter-spacing:0}
 @media(max-width:700px){main{grid-template-columns:1fr}nav{gap:14px}h1{margin-top:40px}}
+canvas[data-failed]{display:none}figure:has([data-failed]):before{content:"WebGL unavailable"}
 </style>
 </head>
 <body>
-<header><a class="brand" href="forma.html">Forma</a><nav><a href="forma.html">Studio</a><a href="components.html">Gallery</a><a href="https://github.com/0xRampey/forma">GitHub ↗</a></nav></header>
+<header><a class="brand" href="forma.html">Forma</a><nav><a href="forma.html?view=widget">Widget</a><a href="components.html">Gallery</a><a href="https://github.com/0xRampey/forma">GitHub ↗</a></nav></header>
 <h1>Motion <em>studies</em></h1>
 <p>Move over a scene to tilt it or pull the liquid metal.</p>
 <button id="pause">Pause motion</button>
