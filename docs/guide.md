@@ -22,7 +22,13 @@ npm run dev
 
 Open `/materials.html` on the Vite server to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-Visit `/forma.html?view=widget` on that server, or select **Three.js demo** on the homepage. Compare the bare electrodes with the arc mounted in the same Three.js group. Pause and toggle gravity, drag and cooling to isolate each change at the same instant. **Download HTML** saves the scene and current recipe for offline use.
+The homepage has five live widgets. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
+
+[Try the Sun with solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). A particle layer attached to a star with `.emitFrom('sun')` samples the same procedural heat field as the surface at the time of emission. Hotter regions launch brighter, faster particles. Surface turbulence also drives the spread of both plasma loops. This is a visual model. Width scales the default trail width, opacity ranges from 0 to 1, and curl adds an angle of `curl * age²` radians around the emitter's Y axis.
+
+The SDK and showcase use TypeScript. Vite transforms source modules during development. The production build checks types and ships JavaScript to the browser. The offline HTML exports include compiled JavaScript and GLSL.
+
+Visit `/forma.html?view=arc-forge` on that server, or select **Arc Forge** on the homepage. Compare the bare electrodes with the arc mounted in the same Three.js group. Pause and toggle gravity, drag and cooling to isolate each change at the same instant. **Download HTML** saves the scene and current recipe for offline use.
 
 ## See what's possible
 
@@ -164,18 +170,18 @@ Give each shared object an ID. References resolve independently of declaration o
 | `fx.volume` | Samples noise inside a sphere for a translucent cloud. |
 | `fx.shatter` | Releases a burst of fragments. Chain and crystal also accept `.shatter({at: 3})`. |
 
-To extend the renderer, use `fx.object(factory).follow('cast.impact')`. Return a fresh Three.js Object3D or an object with `object`, `update({time,fade,cast})` and `dispose()`. The factory owns its resources. See [the shader canvas](../src/three-vfx/surfaces.js), [the orbit factory](../src/three-vfx/orbit.js) and [the component recipes](../src/three-vfx/recipes.js).
+To extend the renderer, use `fx.object(factory).follow('cast.impact')`. Return a fresh Three.js Object3D or an object with `object`, `update({time,fade,cast})` and `dispose()`. The factory owns its resources. See [the shader canvas](../src/three-vfx/surfaces.ts), [the orbit factory](../src/three-vfx/orbit.ts) and [the component recipes](../src/three-vfx/recipes.ts).
 
 ### Scope
 
 - The Three.js stage supports one clock or one registry spell per composition and one active stage per document. The registry shares uniforms and settings. Use `stage.set(...)` to swap effects.
 - A spell exposes `cast`, `cast.origin` and `cast.impact`. The 100 registry entries use lazy-loaded classes. The lab uses a procedural environment.
-- The Cyclone profile and fire tornado use a dedicated Three.js stage in [lab.js](../src/three-vfx/lab.js). Their tube recipes use that stage's create/render API. The [Babylon composer](../VFX.md) has its own layer format. Recipes are backend-specific.
+- The Cyclone profile and fire tornado use a dedicated Three.js stage in [lab.ts](../src/three-vfx/lab.ts). Their tube recipes use that stage's create/render API. The [Babylon composer](../VFX.md) has its own layer format. Recipes are backend-specific.
 - Run `npm test` for unit checks and `npm run build` for a static site in dist. Serve dist at the origin root. The browser needs WebGL 2. Babylon volume fire requires WebGPU.
 
 ## Credits
 
-The [Three.js VFX runtime](../src/three-vfx/vendor/README.md) is adapted under its [MIT license](../src/three-vfx/vendor/LICENSE). The chain reuses Soul Tether's geometry builder and Ghost Iron material. The crystal geometry and Glacial Crown materials come from the same upstream project. [Winter’s eye and Glacial crown](../src/three-vfx/recipes.js) show how to reuse them along different paths. For glacial crystals, `duration` staggers the starts, `rise` controls each freeze, and `.shatter({at})` uses seconds since the layer’s delay elapsed. Adjust `facets`, `taper`, `bend`, `width` and vertical `lift` for shape and orientation, or `color`, `core` and `glow` for shading. Keep the notices with redistributed copies. Forma uses the MIT license.
+The [Three.js VFX runtime](../src/three-vfx/vendor/README.md) is adapted under its [MIT license](../src/three-vfx/vendor/LICENSE). The chain reuses Soul Tether's geometry builder and Ghost Iron material. The crystal geometry and Glacial Crown materials come from the same upstream project. [Winter’s eye and Glacial crown](../src/three-vfx/recipes.ts) show how to reuse them along different paths. For glacial crystals, `duration` staggers the starts, `rise` controls each freeze, and `.shatter({at})` uses seconds since the layer’s delay elapsed. Adjust `facets`, `taper`, `bend`, `width` and vertical `lift` for shape and orientation, or `color`, `core` and `glow` for shading. Keep the notices with redistributed copies. Forma uses the MIT license.
 
 ## Cinematic effects
 
@@ -193,11 +199,11 @@ const shot = sequence({
 stage.sample(shot, 1.23, true)
 ```
 
-Call sample with elapsed seconds on each animation frame. The third argument softens flashes and disables camera shake and chromatic separation. Pass a custom `background(ctx, sceneTime)` to `cinemaStage(canvas, {background})` to draw your own 1600 × 900 Canvas2D plate. This module uses Three.js for keyframe interpolation and the final WebGL grading pass. It runs independently of the 3D spell stage. See [the six recipes](../src/cinema/recipes.js).
+Call sample with elapsed seconds on each animation frame. The third argument softens flashes and disables camera shake and chromatic separation. Pass a custom `background(ctx, sceneTime)` to `cinemaStage(canvas, {background})` to draw your own 1600 × 900 Canvas2D plate. This module uses Three.js for keyframe interpolation and the final WebGL grading pass. It runs independently of the 3D spell stage. See [the six recipes](../src/cinema/recipes.ts).
 
 ### Absolute Zero
 
-Open `/?recipe=zero` to orbit the drop or copy [the full composition](../src/three-vfx/recipes.js).
+Open `/?recipe=zero` to orbit the drop or copy [the full composition](../src/three-vfx/recipes.ts).
 Use `fx.orb({id:'drop'}).material('liquidGlass').freeze({at:2,duration:1}).shatter({at:4})`
 for a translucent shell with simulated highlights and animated triangular faces.
 Attach `fx.crystal().material('glacial').growInside('drop')` for radial growth.
@@ -222,7 +228,7 @@ the effect separately and measures browser frame intervals for the specified sec
 
 ### Living Silk and Moon jelly
 
-Open `/?recipe=silk` or `/?recipe=jelly` for the [copyable recipes](../src/three-vfx/recipes.js).
+Open `/?recipe=silk` or `/?recipe=jelly` for the [copyable recipes](../src/three-vfx/recipes.ts).
 `fx.ribbon` folds a strip around a trefoil. Use integer `twist` for a closed seam.
 `fx.bell` contracts and lifts its anchor. Use `fx.streamers({attachRim:true}).follow('bell')`
 to follow the scalloped rim with the inherited radius. Leave out `attachRim` for
@@ -332,7 +338,7 @@ Pass the same heat node as `field: heat` to a disk and tracers. Each step edits 
 local float named `value`. The scalar graph supplies `q` (local coordinates),
 `clock` (seconds) and `cloud` (the host's noise or particle seed). Steps run in
 order. Use trusted GLSL only. This does not parse, sandbox or combine entire
-shader programs. See the [working recipe](../src/three-vfx/recipes.js).
+shader programs. See the [working recipe](../src/three-vfx/recipes.ts).
 
 Open `/?recipe=caldera` for two particle populations over a procedural volcano.
 The ash plume combines instanced camera-facing sheets with an animated field.
@@ -366,10 +372,10 @@ effect.update(deltaSeconds)
 // On unmount, call effect.dispose()
 ```
 
-The optional entry bundles [three-fluid-fx](https://github.com/artcodev/three-fluid-fx) 0.1.0 (MIT). Use a Three.js WebGLRenderer with WebGL 2 and floating-point render targets. The field occupies a local XY plane two units high and twice the configured aspect wide. Splat coordinates run from 0 to 1 with the origin at bottom left. The last two arguments add horizontal and vertical velocity. The solver transports smoke density and the embers sample its velocity. Both are passive, with no force back onto the field. Custom layers receive the same velocity and density uniform objects. Keep those references because their textures swap each step. See [the implementation](../src/three-vfx/fluid.js) and [the demo recipe](../src/flow-recipe.js).
+The optional entry bundles [three-fluid-fx](https://github.com/artcodev/three-fluid-fx) 0.1.0 (MIT). Use a Three.js WebGLRenderer with WebGL 2 and floating-point render targets. The field occupies a local XY plane two units high and twice the configured aspect wide. Splat coordinates run from 0 to 1 with the origin at bottom left. The last two arguments add horizontal and vertical velocity. The solver transports smoke density and the embers sample its velocity. Both are passive, with no force back onto the field. Custom layers receive the same velocity and density uniform objects. Keep those references because their textures swap each step. See [the implementation](../src/three-vfx/fluid.ts) and [the demo recipe](../src/flow-recipe.ts).
 
 [Tidal garden](../examples/tide.html) uses the same solver with four different responses.
-The [recipe](../src/tide-recipe.js) sends one moving impulse source into the water.
+The [recipe](../src/tide-recipe.ts) sends one moving impulse source into the water.
 Rooted fronds bend along the local current, bubbles rise while drifting with it,
 mist follows the density field and light shafts warp with velocity. The last
 effect is stylized. No optical simulation or two-way plant forces are involved.
@@ -384,7 +390,7 @@ pearl and Molten basalt. The materials share the same concentrations and
 interpret them as raised tissue or recessed fissures. The field runs in UV
 space. The basalt appearance is artistic, with no heat or fracture solver.
 
-The [copyable recipe](../src/reaction-recipe.js) uses the optional
+The [copyable recipe](../src/reaction-recipe.ts) uses the optional
 `forma/reaction` entry. Supply a Three.js WebGLRenderer with floating-point
 render targets. Call `effect.update(deltaSeconds)` before drawing, use
 `skin.seed(u,v)` to inject a spot on the next step and call `effect.dispose()`
@@ -629,7 +635,7 @@ const effect = await fx.compose(ripple({depth: 0.08})).mount(scene)
 - Geometry factories must return a fresh Three.js BufferGeometry per mount with three-component positions. The SDK computes missing normals and disposes the geometry on removal. Dense meshes make smoother folds. Mesh materials receive local XY, UV, view-space shading directions and a silhouette-facing factor in place of glyph edge distance.
 - Factory parameters are finite numbers. Capture materials, textures and live input objects in closures. Use peer dependencies on Three.js and the SDK when distributing a package.
 
-The [solar glass recipe](../src/fusion-demo.js) uses the composition API. The [planet renderer](../src/three-vfx/planets.js) uses the geometry and scalar field APIs. Run `npm test`, then `npm run build:three` and `node tools/check-three.mjs` to verify the browser examples against the standalone build.
+The [solar glass recipe](../src/fusion-demo.ts) uses the composition API. The [planet renderer](../src/three-vfx/planets.ts) uses the geometry and scalar field APIs. Run `npm test`, then `npm run build:three` and `node tools/check-three.mjs` to verify the browser examples against the standalone build.
 
 ### Share a live input between a mesh and a page
 

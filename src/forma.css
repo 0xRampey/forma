@@ -139,8 +139,8 @@ output{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background
   .selector{grid-row:2;margin-top:14px;grid-template-columns:repeat(4,1fr)}
   .selector button{flex-direction:column;gap:0;padding:2px 0 10px;border-radius:10px;font-size:clamp(10px,3.15vw,12px)}
   .selector img{width:56px}
-  [data-mode=widget]{grid-column:1/-1}
-  .selector [data-mode=widget]{flex-direction:row;gap:10px;min-height:44px;padding:0;font-size:14px}
+  [data-mode=arc-forge]{grid-column:1/-1}
+  .selector [data-mode=arc-forge]{flex-direction:row;gap:10px;min-height:44px;padding:0;font-size:14px}
   #guide,#gallery,#experiments{padding-top:32px;margin-top:40px}
   .heading{align-items:start;flex-direction:column;gap:18px}
   #filters{gap:2px;flex-wrap:wrap}
@@ -159,4 +159,47 @@ output{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background
   .links{grid-template-columns:1fr}
   #editor .actions{gap:10px;font-size:12px}
   #editor .primary{padding:12px}
+}
+
+#parameters{width:100%;max-width:430px;margin:25px 0 0;border-top:1px solid #292929;padding-top:16px}
+.panel-title{display:flex;align-items:baseline;gap:19px;margin-bottom:16px}
+.panel-title strong{margin-right:auto;font-size:18px;letter-spacing:-.04em;font-weight:500}
+.panel-title button,#copy-dialog,#close{font-size:13px;color:#bbb}
+.panel-title button:hover,#copy-dialog:hover,#close:hover{color:white}
+#ranges{display:grid;gap:10px}
+#ranges label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;color:#ccc;line-height:1.3;text-align:left}
+#ranges output{position:static;transform:none;z-index:auto;background:none;padding:0;font:12px ui-monospace,monospace;color:#fff}
+#ranges input{grid-column:1/-1;width:100%;margin:0;appearance:none;background:linear-gradient(to right,#ddd var(--fill),#333 var(--fill)) center/100% 2px no-repeat;cursor:pointer;height:23px}
+#ranges input::-webkit-slider-thumb{appearance:none;border-radius:50%;width:11px;height:11px;background:#fff}
+#ranges input::-moz-range-thumb{border:none;border-radius:50%;width:11px;height:11px;background:#fff}
+#ranges input:hover::-webkit-slider-thumb{background:var(--hot)}
+#close{float:right}
+dialog pre{max-width:78vw;padding:20px 0 0}
+#intro h1{font-size:clamp(49px,5.1vw,86px);margin:20px 0}
+#intro p{font-size:clamp(15px,1.19vw,19px)}
+#intro .actions{margin-top:22px}
+#intro{padding:36px 0}
+#editor #parameters{margin-top:12px;padding-top:10px}
+#editor .panel-title strong{display:none}
+#editor .panel-title:before{content:"Spark physics";margin-right:auto;font-size:14px}
+#editor .panel-title{margin-bottom:10px}
+#editor #ranges{grid-template-columns:repeat(2,1fr);column-gap:22px;row-gap:4px}
+#editor h1{margin:10px 0}
+#editor .gallery{margin-top:7px}
+#editor .gallery button{padding:6px 13px}
+@media(min-width:801px){
+  #intro{padding-right:18px}
+  #stage{height:clamp(490px,50vw,760px)}
+}
+@media(max-width:800px){
+  #intro{display:contents}
+  #intro[hidden]{display:none!important}
+  #intro small,#intro h1,#intro p{display:none}
+  #preview{grid-row:1}
+  #parameters{grid-row:2;margin:6px auto 10px;max-width:none}
+  #intro:not([hidden])~.selector{grid-row:3}
+  #intro .actions{display:none}
+  #editor #parameters{margin-top:15px}
+  #editor #ranges label{font-size:12px}
+  #editor #ranges{column-gap:16px}
 }

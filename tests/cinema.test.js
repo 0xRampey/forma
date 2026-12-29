@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest'
-import {sequence} from '../src/cinema/index.js'
-import {shots} from '../src/cinema/recipes.js'
+import {sequence} from '../src/cinema/index.ts'
+import {shots} from '../src/cinema/recipes.ts'
 
 it('samples the same world time when scrubbing into a hold',()=>{
   const shot=sequence(shots.stop.recipe)

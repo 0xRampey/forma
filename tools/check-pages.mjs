@@ -9,6 +9,7 @@ try {
   const errors=[]
   page.on('response',response=>{if(response.status()>=400)errors.push(response.url())})
   page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,240))})
   let requests=0
   page.on('request',r=>{if(r.url().endsWith('.mp4'))requests++})
   await page.goto(root+'studies.html')
@@ -35,7 +36,11 @@ try {
   assert.equal(requests,0)
   assert.deepEqual(errors,[])
   console.log('Four live canvases responded without video downloads')
-  await page.goto(root)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto(root+'?view=sun&wind=0.75')
+  await page.waitForSelector('[data-study=sun][data-ready]')
+  assert.equal(await page.inputValue('#ranges input[name=wind]'),'0.75')
+  await page.click('#reset')
   await page.waitForSelector('[data-mode=sun]')
   assert.equal(await page.locator('#catalog a').count(),23)
   for(const mode of ['sun','metal','black-hole','jupiter']){
@@ -43,11 +48,35 @@ try {
     const canvas=await page.waitForSelector('[data-study="'+mode+'"][data-ready]')
     assert.equal(await page.locator('canvas:visible').count(),1)
     assert.ok((await canvas.screenshot()).length>5000,mode+' on homepage')
+    const inputs=await page.locator('#ranges input').all()
+    assert.equal(inputs.length,mode==='sun'?4:3)
+    for(const slider of inputs){
+      const key=await slider.getAttribute('name')
+      const original=await slider.inputValue()
+      const end=await slider.getAttribute('max')
+      const before=await canvas.screenshot()
+      await slider.fill(end===original?await slider.getAttribute('min'):end)
+      await page.waitForTimeout(120)
+      assert.ok(!before.equals(await canvas.screenshot()),mode+' '+key+' had no effect')
+      assert.equal(new URL(page.url()).searchParams.get(key),await slider.inputValue())
+      await page.click('#reset')
+      assert.equal(await slider.inputValue(),original)
+    }
+    await page.click('#source')
+    assert.match(await page.locator('dialog pre').innerText(),/fx\.compose/)
+    await page.click('#close')
   }
-  await page.click('[data-mode=widget]')
+  await page.click('[data-mode=arc-forge]')
   await page.waitForSelector('#recipe b')
   assert.equal(await page.locator('#stage canvas').count(),1)
   assert.ok(!/[\p{Extended_Pictographic}↗▶Ⅱ]/u.test(await page.locator('body').innerText()))
+  for(const slider of await page.locator('#ranges input').all()){
+    const before=await page.locator('#recipe').innerText()
+    await slider.fill(await slider.getAttribute('max'))
+    assert.notEqual(await page.locator('#recipe').innerText(),before)
+    await page.click('#reset')
+    assert.equal(await page.locator('#recipe').innerText(),before)
+  }
   await page.click('#base')
   await page.waitForSelector('#bare')
   assert.equal(await page.isVisible('#code'),false)
@@ -57,13 +86,13 @@ try {
   assert.match(recipe,/\.gravity\(0\)/)
   assert.match(recipe,/\.mount\(rig\)/)
   await page.click('[data-mode=metal]')
-  await page.click('[data-mode=widget]')
+  await page.click('[data-mode=arc-forge]')
   assert.equal(await page.locator('#recipe').innerText(),recipe)
   await page.click('#setup')
   assert.match(await page.locator('dialog pre').innerText(),/from 'forma'/)
   await page.click('#close')
   await page.setViewportSize({width:390,height:844})
-  for(const mode of ['widget','sun']){
+  for(const mode of ['arc-forge','sun']){
     await page.click('[data-mode="'+mode+'"]')
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
@@ -74,6 +103,7 @@ try {
   assert.equal(requests,0)
   assert.deepEqual(errors,[])
   console.log('Homepage, widget state, mobile, gallery filters and thumbnails passed')
+  await page.emulateMedia({reducedMotion:'no-preference'})
   await page.setViewportSize({width:1260,height:840})
   for(const path of ['components.html?recipe=solar','components.html?recipe=lightning','components.html?recipe=frost','components.html?recipe=fire','type.html','silk.html','materials.html','prism.html']){
     await page.goto(root+path)

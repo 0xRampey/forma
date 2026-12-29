@@ -4,10 +4,10 @@
 
 Build extraordinary real-time visuals with math, shaders and physics in a few lines of code. Built for humans and agents.
 
-<a href="https://0xrampey.github.io/forma/studies.html#sun"><img width="49%" src="docs/motion/sun.webp" alt="Sun"></a><a href="https://0xrampey.github.io/forma/studies.html#metal"><img width="49%" src="docs/motion/metal.webp" alt="Liquid metal"></a>
-<a href="https://0xrampey.github.io/forma/studies.html#black-hole"><img width="49%" src="docs/motion/black-hole.webp" alt="Black hole"></a><a href="https://0xrampey.github.io/forma/studies.html#jupiter"><img width="49%" src="docs/motion/jupiter.webp" alt="Jupiter"></a>
+<a href="https://0xrampey.github.io/forma/?view=sun"><img width="49%" src="docs/motion/sun.webp" alt="Sun"></a><a href="https://0xrampey.github.io/forma/?view=metal"><img width="49%" src="docs/motion/metal.webp" alt="Liquid metal"></a>
+<a href="https://0xrampey.github.io/forma/?view=black-hole"><img width="49%" src="docs/motion/black-hole.webp" alt="Black hole"></a><a href="https://0xrampey.github.io/forma/?view=jupiter"><img width="49%" src="docs/motion/jupiter.webp" alt="Jupiter"></a>
 
-[Live showcase ↗](https://0xrampey.github.io/forma/) · [Three.js demo](https://0xrampey.github.io/forma/?view=widget) · [Gallery](https://0xrampey.github.io/forma/#gallery) · [Read the guide](docs/guide.md)
+[Live showcase ↗](https://0xrampey.github.io/forma/) · [Arc Forge](https://0xrampey.github.io/forma/?view=arc-forge) · [Gallery](https://0xrampey.github.io/forma/#gallery) · [Read the guide](docs/guide.md)
 
 <details>
 <summary>120 FPS videos</summary>
@@ -22,16 +22,20 @@ Build extraordinary real-time visuals with math, shaders and physics in a few li
 import { fx } from 'forma'
 
 const sun = await fx.compose(
-  fx.star({ radius: 1, spin: 0.12 }),
-  fx.plasma({ radius: 1 })
+  fx.star({ id: 'sun', radius: 1, spin: 0.12 }),
+  fx.plasma().follow('sun'),
+  fx.particles({ width: 0.3, curl: 0.2 })
+    .emitFrom('sun').velocity(0.8).gravity(0)
 ).mount(scene)
 ```
+
+[Try solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). The same heat pattern lights the star and drives the particles.
 
 Call `sun.update(deltaSeconds)` each frame and `sun.dispose()` when you're done.
 
 ## Get started
 
-Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html?view=widget` to remix an effect or download it as standalone HTML.
+Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html?view=arc-forge` to remix an effect or download it as standalone HTML.
 
 For your own project, run `npm run build:three && npm pack ./dist-three` here. Copy the archive into your project and install it locally. The npm registry name `forma` belongs to another project.
 

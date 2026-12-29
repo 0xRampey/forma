@@ -17,7 +17,7 @@ try{
     p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   }
   await page.goto(process.argv[2]??'http://127.0.0.1:5189/forma.html')
-  await page.click('[data-mode=widget]')
+  await page.click('[data-mode=arc-forge]')
   await page.waitForSelector('#recipe b')
   const seen=new Set()
   const frames=new Set()

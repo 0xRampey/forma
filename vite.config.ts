@@ -12,7 +12,7 @@ export default defineConfig(({mode}) => ({
   base: './',
   publicDir: path('./public'),
   server: {fs:{allow:[path('./')]}},
-  resolve: {alias:[{find:/^forma$/,replacement:path('./src/three-vfx/three.js')}]},
+  resolve: {alias:[{find:/^forma$/,replacement:path('./src/three-vfx/three.ts')}]},
   plugins:[formaExport()],
   build:{
     outDir:path('./dist'),emptyOutDir:true,target:'es2022',

@@ -1,3 +1,4 @@
+import ts from 'typescript'
 import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -10,7 +11,7 @@ const dir = resolve('release', name+'-'+version)
 mkdirSync(dir,{recursive:true})
 const archive = execFileSync('npm',['pack','./dist-three','--silent','--pack-destination',dir],{encoding:'utf8'}).trim()
 const runtime = read('dist/forma-runtime.txt')
-const player = read('src/forma-player.js').replace('export async function','async function')
+const player = ts.transpileModule(read('src/forma-player.ts'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replace('export async function','async function')
 const html = `<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

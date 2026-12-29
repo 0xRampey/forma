@@ -1,11 +1,15 @@
 import { fx, type Composition } from './fx';
 
-export const presets:Record<string,Composition>={
-  'Black hole':fx.compose(
+export function blackHole({tilt=92,dust=1.2,strength=.79}={}){
+  return fx.compose(
     fx.corona({color:'#ff4108',spread:1.2,turbulence:1.06}),
-    fx.disk({color:'#ff873b',tilt:92,rotation:17,dust:1.2,spread:.95,sweep:7,strength:.79}),
-    fx.disk({color:'#9861ff',tilt:94,rotation:17,dust:.48,spread:1.26,sweep:-5,strength:.32,size:1.12}),
-  ),
+    fx.disk({color:'#ff873b',tilt,rotation:17,dust,spread:.95,sweep:7,strength}),
+    fx.disk({color:'#9861ff',tilt:tilt+2,rotation:17,dust:dust*.4,spread:1.26,sweep:-5,strength:strength*32/79,size:1.12}),
+  )
+}
+
+export const presets:Record<string,Composition>={
+  'Black hole':blackHole(),
   // The face-on annuli project a second, curved image of the equatorial
   // disk around the shadow at the lab's home camera angle.
   'Event horizon':fx.compose(

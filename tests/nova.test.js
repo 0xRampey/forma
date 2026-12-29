@@ -1,7 +1,7 @@
 import {it,expect} from 'vitest'
 import {Scene} from 'three'
 import {fx} from 'forma'
-import {novaClock} from '../src/three-vfx/nova.js'
+import {novaClock} from '../src/three-vfx/nova.ts'
 
 it('collapses before the expanding front launches',()=>{
   expect(novaClock(4).radius).toBeLessThan(.06)

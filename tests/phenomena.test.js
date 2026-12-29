@@ -71,7 +71,7 @@ it('preserves distinct nearby centers and releases the orbit texture',async()=>{
   expect(scene.children.length).toBe(0)
 })
 
-import {bulbDistance} from '../src/three-vfx/mandelbulb.js'
+import {bulbDistance} from '../src/three-vfx/mandelbulb.ts'
 it('keeps the guided camera outside the estimated surface',()=>{
   for(let i=0;i<=1000;i++){
     const f=i/1000,a=.33+2.8*f,b=.21+.47*Math.sin(2*Math.PI*f),r=3.65-2.58*Math.sin(Math.PI*f)

@@ -21,12 +21,16 @@
       <small>Creative graphics SDK</small>
       <h1>Compose the<br><em>impossible.</em></h1>
       <p>Build real-time visuals for the web with math, shaders and physics. Combine them in a few lines of code.</p>
-      <div class="actions"><button class="primary" id="try">Try it in Three.js</button><a href="#gallery">Explore effects</a></div>
+      <div id="parameters">
+        <div class="panel-title"><strong id="scene-name">Sun</strong><button id="reset">Reset</button><button id="source">View code</button></div>
+        <div id="ranges"></div>
+      </div>
+      <div class="actions"><button class="primary" id="try">Try Arc Forge</button><a href="#gallery">Explore effects</a></div>
     </div>
     <div id="preview">
       <canvas data-study="sun" aria-label="Sun"></canvas>
-      <canvas data-study="metal" aria-label="Liquid metal" hidden></canvas>
-      <canvas data-study="black-hole" aria-label="Black hole" hidden></canvas>
+      <canvas data-study="metal" aria-label="Liquid Metal" hidden></canvas>
+      <canvas data-study="black-hole" aria-label="Black Hole" hidden></canvas>
       <canvas data-study="jupiter" aria-label="Jupiter" hidden></canvas>
       <div class="bar"><span id="gesture">Move to tilt</span><button id="motion">Pause motion</button><button id="expand" aria-label="Fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
     </div>
@@ -42,8 +46,8 @@
       </div>
     </div>
     <div id="editor" hidden>
-      <small>Forma for Three.js</small>
-      <h1>Compose motion.</h1>
+      <small>Three.js integration</small>
+      <h1>Arc Forge</h1>
       <p>Mount an arc on a Three.js group. Change how its sparks fall, slow down and cool.</p>
       <div class="gallery" role="group" aria-label="Spark physics">
         <button id="gravity" aria-pressed="true">Gravity</button>
@@ -56,12 +60,12 @@ rig.add(leftElectrode, rightElectrode)
 scene.add(rig)</pre><p>Rotate the electrodes. Select <strong>With Forma</strong> to add the discharge to this group using the same camera and renderer.</p></div>
       <div id="downloads" class="actions"><button id="save" class="primary">Download HTML</button><button id="html">Copy HTML</button><button id="agent">Copy for agent</button></div>
     </div>
-    <div class="selector" role="group" aria-label="Select a flagship or the Three.js demo">
+    <div class="selector" role="group" aria-label="Select a flagship or Arc Forge">
       <button data-mode="sun" aria-pressed="true"><img alt="" src="/catalog/sun-mini.webp">Sun</button>
-      <button data-mode="metal"><img alt="" src="/catalog/metal-mini.webp">Liquid metal</button>
-      <button data-mode="black-hole"><img alt="" src="/catalog/black-hole-mini.webp">Black hole</button>
+      <button data-mode="metal"><img alt="" src="/catalog/metal-mini.webp">Liquid Metal</button>
+      <button data-mode="black-hole"><img alt="" src="/catalog/black-hole-mini.webp">Black Hole</button>
       <button data-mode="jupiter"><img alt="" src="/catalog/jupiter-mini.webp">Jupiter</button>
-      <button data-mode="widget"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h26M3 16h26M3 23h26"/><g fill="black"><circle cx="10" cy="9" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="14" cy="23" r="3"/></g></svg><span>Three.js demo</span></button>
+      <button data-mode="arc-forge"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h26M3 16h26M3 23h26"/><g fill="black"><circle cx="10" cy="9" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="14" cy="23" r="3"/></g></svg><span>Arc Forge</span></button>
     </div>
   </section>
   <section id="guide" hidden>
@@ -86,7 +90,7 @@ scene.add(rig)</pre><p>Rotate the electrodes. Select <strong>With Forma</strong>
         <a href="studies.html">Four flagships</a><a href="materials.html">Material comparison</a><a href="ferro.html">Ferro</a><a href="prism.html">Prism</a><a href="fusion.html">Solar glass</a><a href="type.html">Magnetic type</a><a href="silk.html">Silk</a><a href="iris.html">Iris</a><a href="glasshouse.html">Glasshouse</a>
       </article>
       <article><h3>Elements &amp; effects</h3>
-        <a href="elements.html">Lightning</a><a href="elements.html#ice">Ice</a><a href="fire.html">Fire</a><a href="vfx-lab.html?firestorm">Fire tornado</a><a href="vfx-lab.html?eclipse">Black hole</a><a href="cinema.html">Cinema</a><a href="vfx-lab.html?spell=glacier&amp;remix=astral">100 spells</a><a href="vfx-lab.html">Effect composer</a>
+        <a href="elements.html">Lightning</a><a href="elements.html#ice">Ice</a><a href="fire.html">Fire</a><a href="vfx-lab.html?firestorm">Fire tornado</a><a href="vfx-lab.html?eclipse">Black Hole</a><a href="cinema.html">Cinema</a><a href="vfx-lab.html?spell=glacier&amp;remix=astral">100 spells</a><a href="vfx-lab.html">Effect composer</a>
       </article>
       <article><h3>Scenes &amp; flow</h3>
         <a href="bay.html">Golden Gate</a><a href="sunset.html">West of here</a><a href="ink.html">The weight of words</a><a href="bloom.html">Deep bloom</a><a href="reaction.html">Metamorphosis</a><a href="tide.html">Tidal garden</a><a href="flow.html">Shared flow</a>
@@ -95,6 +99,6 @@ scene.add(rig)</pre><p>Rotate the electrodes. Select <strong>With Forma</strong>
   </section>
 </main>
 <footer><a href="#">Back to top</a><a href="https://github.com/0xRampey/forma">Forma on GitHub</a></footer>
-<dialog><button id="close">Close</button><pre></pre></dialog><output role="status" hidden></output>
-<script type="module" src="../src/home.js"></script>
+<dialog><button id="copy-dialog">Copy code</button><button id="close">Close</button><pre></pre></dialog><output role="status" hidden></output>
+<script type="module" src="../src/home.ts"></script>
 </body></html>

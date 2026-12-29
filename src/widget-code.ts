@@ -1,0 +1,59 @@
+import type {Settings,Study} from './widgets'
+
+export function recipeText(name:Study,settings:Settings){
+  if(name==='black-hole'){
+    const {tilt,dust,strength}=settings[name]
+    return `// Forma's Babylon.js adapter, in the source repository
+import { fx } from 'forma/babylon'
+
+const dust = ${dust}
+const tilt = ${tilt}
+const glow = ${strength}
+const hole = fx.compose(
+  fx.corona({color:'#ff4108', spread:1.2, turbulence:1.06}),
+  fx.disk({color:'#ff873b', tilt, rotation:17, dust,
+    spread:.95, sweep:7, strength:glow}),
+  fx.disk({color:'#9861ff', tilt:tilt + 2, rotation:17,
+    dust:dust * .4, spread:1.26, sweep:-5,
+    strength:glow * 32 / 79, size:1.12})
+).mount(scene)`
+  }
+  const header="import { fx } from 'forma'\n\n"
+  const loop='\n\n// In your Three.js render loop, with dt in seconds\neffect.update(dt)'
+  if(name==='sun'){
+    const {spin,height,turbulence,wind}=settings.sun
+    return header+`const turbulence = ${turbulence}
+const spread = .1 + turbulence * .08
+const effect = await fx.compose(
+  fx.star({id:'sun', radius:1, spin:${spin}, turbulence}),
+  fx.plasma({latitude:.35, longitude:-.14,
+    height:${height}, spread}).follow('sun'),
+  fx.plasma({latitude:-.29, longitude:2.93,
+    height:.27, twist:.7, spread}).follow('sun'),
+  fx.particles({count:2048, trail:.21, width:.29,
+    opacity:.36, curl:.21})
+    .emitFrom('sun')
+    .velocity(${wind} * (.45 + .8 * turbulence))
+    .gravity(0).drag(.75).cooling(3400)
+).mount(scene)`+loop
+  }
+  if(name==='metal'){
+    const {strength,speed,peaks}=settings.metal
+    return header+`// Move the pole by updating magnet.x and magnet.y.
+const magnet = {x:.55, y:0, z:.24}
+const effect = await fx.compose(
+  fx.ferrofluid({radius:1, magnet,
+    strength:${strength}, peaks:${peaks}, speed:${speed}})
+).mount(scene)`+loop
+  }
+  const {storm,tilt,speed}=settings.jupiter
+  return header+`const clouds = fx.field.turbulence()
+const lat = fx.field.latitude().add(clouds.mul(.065))
+const field = lat.bands(21)
+  .add(lat.bands(53).mul(.51))
+  .add(clouds.mul(.54))
+const effect = await fx.compose(
+  fx.planet({radius:1, field, tilt:${tilt},
+    storm:${storm}, speed:${speed}})
+).mount(scene)`+loop
+}

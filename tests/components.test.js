@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest'
 import {fx,ABILITIES} from 'forma/stage'
 import {Scene} from 'three'
-import {seal,conduit,garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.js'
+import {seal,conduit,garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.ts'
 
 describe('fx.compose',()=>{
   it('loads all 100 spell classes',async()=>{
@@ -70,7 +70,7 @@ describe('procedural fields',()=>{
 
 describe('planet fields',()=>{
   it('shares nodes and preserves the order of bands and turbulence',async()=>{
-    const {compileField}=await import('../src/three-vfx/scalar.js')
+    const {compileField}=await import('../src/three-vfx/scalar.ts')
     const lat=fx.field.latitude(),cloud=fx.field.turbulence()
     const bent=lat.add(cloud.mul(.05)).bands(22)
     const mottled=lat.bands(22).add(cloud.mul(.05))
@@ -83,7 +83,7 @@ describe('planet fields',()=>{
 
 describe('spark trajectory',()=>{
   it('matches numerical integration with and without air resistance',async()=>{
-    const {travel}=await import('../src/three-vfx/discharge.js')
+    const {travel}=await import('../src/three-vfx/discharge.ts')
     for(const drag of [0,.001,1.5,5]){
       let y=0,v=6
       const dt=.00001
@@ -142,7 +142,7 @@ describe('standalone Three.js',()=>{
 
 describe('composing math with shaders',()=>{
   it('emits a shared chain once and in order',async()=>{
-    const {compileField}=await import('../src/three-vfx/scalar.js')
+    const {compileField}=await import('../src/three-vfx/scalar.ts')
     const v=fx.field.x().pipe(fx.shader('value=sin(value);'),fx.shader('value*=value;'))
     const glsl=compileField(v.add(v))
     expect(glsl.match(/sin\(value\)/g)).toHaveLength(1)
@@ -170,7 +170,7 @@ describe('composing math with shaders',()=>{
 
 describe('tracer presentation',()=>{
   it('interpolates fractional samples and preserves deterministic rewind',async()=>{
-    const {tracers}=await import('../src/three-vfx/gravity.js')
+    const {tracers}=await import('../src/three-vfx/gravity.ts')
     const {Vector3}=await import('three')
     const cloud=tracers({count:4},{center:new Vector3(),radius:1,options:{mu:12}})
     function frame(t){

@@ -43,8 +43,8 @@
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script type="module">
-if (new URLSearchParams(location.search).has('spell')) import('../src/three-vfx/spell-lab.js')
-else if (new URLSearchParams(location.search).has('cyclone') || new URLSearchParams(location.search).has('firestorm')) import('../src/three-vfx/lab.js')
+if (new URLSearchParams(location.search).has('spell')) import('../src/three-vfx/spell-lab.ts')
+else if (new URLSearchParams(location.search).has('cyclone') || new URLSearchParams(location.search).has('firestorm')) import('../src/three-vfx/lab.ts')
 else import('../src/vfx-lab.ts')
 </script>
 </body>

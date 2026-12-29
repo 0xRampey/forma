@@ -61,7 +61,7 @@ export interface Layer {
   follow(id:string):this
   wrap(id:string):this
   orbit(id:string):this
-  spiral(id:string):this
+  spiral(id?:string):this
   connect(from:string,to:string):this
   growFrom(id:string):this
   growInside(id:string):this
@@ -96,7 +96,7 @@ export interface CustomInstance {
   dispose?():void
 }
 type Input=CustomLayer|Binding|Composition|Timeline|Simulation|Layer|readonly Input[]
-type Experimental='lightning'|'ice'|'fire'|'gravity'|'volcano'|'plume'|'horizon'|'disk'|'stream'|'trail'|'earth'|'discharge'|'planet'|'ribbon'|'bell'|'streamers'|'chain'|'crystal'|'growth'|'surface'|'volume'|'shatter'|'filaments'|'path'|'frostField'|'frostVeil'
+type Experimental='lightning'|'ice'|'fire'|'gravity'|'volcano'|'plume'|'horizon'|'disk'|'stream'|'trail'|'earth'|'discharge'|'ribbon'|'bell'|'streamers'|'chain'|'crystal'|'growth'|'surface'|'volume'|'shatter'|'filaments'|'path'|'frostField'|'frostVeil'
 type OpenOptions=Options & Record<string,unknown>
 export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer & {material(value:string|Function):Layer}> &
   Record<'supernova'|'collapsingStar'|'shockwave'|'polarJets'|'ejecta',(options?:Options & {energy?:number;heat?:number;star?:boolean;shock?:boolean;jets?:boolean;debris?:boolean})=>Layer> & {
@@ -111,11 +111,12 @@ export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer &
   timeline(options?:{seconds?:number}):Timeline
   text(text:string,options?:Options & {font?:string;magnet?:Magnet;material?:Material|FinishName}):Styled
   mesh(geometry:Geometry,options?:Options & {magnet?:Magnet;material?:Material|FinishName}):Mesh
-  ferrofluid(options?:Options & {magnet?:Magnet;strength?:number;speed?:number;color?:ColorRepresentation}):Ferro
+  ferrofluid(options?:Options & {magnet?:Magnet;strength?:number;peaks?:number;speed?:number;color?:ColorRepresentation}):Ferro
   lens(options:Options & {source:Texture;surface?:Ferro;dispersion?:number;bend?:number}):Layer
   star(options?:Star):Layer
   plasma(options?:Plasma):Layer
-  particles(options?:OpenOptions):Particles
+  planet(options?:OpenOptions & {tilt?:number;storm?:boolean|number;speed?:number;field?:Field}):Layer
+  particles(options?:OpenOptions & {count?:number;trail?:number;lifetime?:number;speed?:number;heat?:number;drag?:number;gravity?:number;width?:number;opacity?:number;curl?:number}):Particles
   tracers(options?:OpenOptions):Layer & {attractedTo(id:string):Layer}
   noise(scale?:number):Noise
   orb(options?:OpenOptions):Layer & {material(value:Noise|string):Layer}

@@ -37,7 +37,12 @@ fx.compose(volume())
 fx.compose(reaction({},membrane()))
 fx.compose(fluid({},smoke()))
 phenomenon('sun')
+fx.compose(fx.planet({storm:.4,tilt:.2}),fx.ferrofluid({peaks:1.2}),fx.particles({curl:.3,width:.4}))
 if(false){
+  // @ts-expect-error numeric storm control
+  fx.planet({storm:'large'})
+  // @ts-expect-error numeric magnetic peaks
+  fx.ferrofluid({peaks:'high'})
   // @ts-expect-error component parameters are numeric
   halo({gain:'large'})
   // @ts-expect-error numeric parameters only

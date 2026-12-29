@@ -33,7 +33,7 @@ try{
     await page.evaluate(async name=>{
       const canvas=document.createElement('canvas')
       canvas.width=768;canvas.height=512
-      const {mountStudy}=await import('/src/study-scene.js')
+      const {mountStudy}=await import('/src/study-scene.ts')
       const scene=await mountStudy(canvas,name)
       scene.resize(768,512)
       window.frame=i=>{
