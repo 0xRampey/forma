@@ -4,9 +4,9 @@
 
 Build extraordinary real-time visuals with math, shaders and physics in a few lines of code. Built for humans and agents.
 
-[![Solar plasma, liquid metal and refractive typography rendered with Forma](docs/showcase.jpg)](https://0xrampey.github.io/forma/)
+[![The Sun, liquid metal, a black hole and Jupiter rendered with Forma](docs/showcase.jpg)](https://0xrampey.github.io/forma/films.html)
 
-[Try the live studio ↗](https://0xrampey.github.io/forma/) · [Explore the gallery](https://0xrampey.github.io/forma/components.html) · [Read the guide](docs/guide.md)
+[Try the live studio ↗](https://0xrampey.github.io/forma/) · [Watch the films](https://0xrampey.github.io/forma/films.html) · [Explore the gallery](https://0xrampey.github.io/forma/components.html) · [Read the guide](docs/guide.md)
 
 ## Add a Sun to your Three.js scene
 

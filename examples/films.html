@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma — Motion studies</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5vw 4rem;max-width:1680px;background:#000;color:#fafafa;font:15px system-ui,sans-serif}
+header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{padding:24px 0;border-bottom:1px solid #292929}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{font-size:30px;font-weight:600;letter-spacing:-1.8px}
+h1{font-size:clamp(46px,6vw,92px);font-weight:450;margin:5vw 0 8px;letter-spacing:-.068em}
+em{font-family:Georgia,serif;font-weight:400}
+p,figcaption a{color:#bbb}
+p{margin:0 0 2rem;line-height:1.6}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 2rem}
+figure{margin:0}
+video{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#000}
+figcaption{border-top:1px solid #333;padding-top:16px;font-size:20px;letter-spacing:-.04em}
+figcaption a{font-size:14px;letter-spacing:0}
+@media(max-width:700px){main{grid-template-columns:1fr}nav{gap:14px}h1{margin-top:40px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="forma.html">Forma</a><nav><a href="forma.html">Studio</a><a href="components.html">Gallery</a><a href="https://github.com/0xRampey/forma">GitHub ↗</a></nav></header>
+<h1>Motion <em>studies</em></h1>
+<p>Four scenes rendered at 120 frames per second. Play a clip or open the live effect.</p>
+<main>
+<figure>
+  <video aria-label="Sun" width="768" height="512" controls loop muted playsinline preload="none" poster="/films/sun.jpg" src="/films/sun.mp4"></video>
+  <figcaption>Sun <a href="components.html?recipe=solar">Try live ↗</a></figcaption>
+</figure>
+<figure>
+  <video aria-label="Liquid metal" width="768" height="512" controls loop muted playsinline preload="none" poster="/films/metal.jpg" src="/films/metal.mp4"></video>
+  <figcaption>Liquid metal <a href="ferro.html">Try live ↗</a></figcaption>
+</figure>
+<figure>
+  <video aria-label="Black hole" width="768" height="512" controls loop muted playsinline preload="none" poster="/films/black-hole.jpg" src="/films/black-hole.mp4"></video>
+  <figcaption>Black hole <a href="vfx-lab.html?eclipse">Try live ↗</a></figcaption>
+</figure>
+<figure>
+  <video aria-label="Jupiter" width="768" height="512" controls loop muted playsinline preload="none" poster="/films/jupiter.jpg" src="/films/jupiter.mp4"></video>
+  <figcaption>Jupiter <a href="components.html?recipe=jupiter">Try live ↗</a></figcaption>
+</figure>
+</main>
+<script>
+const films=document.querySelectorAll('video')
+for(const film of films)film.onplay=()=>{for(const other of films)if(other!==film)other.pause()}
+</script>
+</body>
+</html>
