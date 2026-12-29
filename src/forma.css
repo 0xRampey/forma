@@ -6,7 +6,7 @@ button{border:none;background:none;padding:0}
 button:hover,a:hover{color:var(--accent)}
 header,nav,.brand,footer,.actions,.bar,.meter,.switches{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:0 var(--pad);height:84px;border-bottom:1px solid var(--line);font-size:14px}
-nav{gap:36px}
+nav{gap:clamp(10px,2vw,32px)}
 .brand{font-size:31px;letter-spacing:-1.9px;font-weight:600;gap:7px}
 .brand svg{color:var(--accent)}
 .primary{border-radius:40px;padding:14px 22px;color:white;background:#1c1921}
@@ -52,7 +52,7 @@ article p{font-size:16px;margin-bottom:20px}
 dialog{border:none;border-radius:16px;width:min(90vw,700px)}
 dialog::backdrop{background:#15102788}
 output{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e1c24;color:white;border-radius:30px;padding:13px 24px;font-size:14px}
-@media(max-width:850px){
+@media(max-width:1040px){
 nav{display:none}header{height:68px}.brand{font-size:25px}.primary{font-size:13px;padding:11px 14px}
 main{display:flex;flex-direction:column}.intro{display:contents}
 small,h1,.intro p,.code,.actions{margin-left:var(--pad);margin-right:var(--pad)}

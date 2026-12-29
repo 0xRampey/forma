@@ -1,6 +1,6 @@
-# Inspect and refine a VFX SDK effect
+# Inspect and refine a Forma effect
 
-From the vfx-sdk project with dependencies installed and Chrome available, run
+From the forma project with dependencies installed and Chrome available, run
 
 ```sh
 node tools/fx-preview.mjs 'Storm charge' /tmp/charge-base '{"resolution":[960,540],"duration":2,"captureFrames":4}'

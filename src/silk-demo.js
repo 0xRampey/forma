@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx,chrome,onyx} from 'vfx-sdk/three'
+import {fx,chrome,onyx} from 'forma'
 import {silk} from '../examples/silk/index.js'
 import {opal} from '../examples/opal/index.js'
 
@@ -61,7 +61,7 @@ function frame(now){
 requestAnimationFrame(frame)
 $('#code').onclick=()=>{
   const material=finishes[mode].materialName
-  $('pre').textContent=`import {fx, chrome, onyx} from 'forma-vfx/three'
+  $('pre').textContent=`import {fx, chrome, onyx} from 'forma'
 import {silk} from './examples/silk/index.js'
 import {opal} from './examples/opal/index.js'
 

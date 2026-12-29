@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {fx,ABILITIES} from 'vfx-sdk'
+import {fx,ABILITIES} from 'forma/stage'
 import {Scene} from 'three'
 import {seal,conduit,garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.js'
 
@@ -124,7 +124,7 @@ describe('particle emitters',()=>{
 
 describe('standalone Three.js',()=>{
   it('mounts separate clocks without replacing the host scene',async()=>{
-    const {fx}=await import('vfx-sdk/three')
+    const {fx}=await import('forma')
     const scene=new Scene()
     const recipe=fx.compose(fx.orb({id:'sun',motion:(t,p)=>p.set(t,0,0)}),fx.trail().follow('sun'))
     const a=await recipe.mount(scene),b=await recipe.mount(scene)
@@ -150,7 +150,7 @@ describe('composing math with shaders',()=>{
     expect(()=>fx.shader('')).toThrow()
   })
   it('replays the tracer cloud deterministically and captures it',async()=>{
-    const {fx}=await import('vfx-sdk/three')
+    const {fx}=await import('forma')
     const scene=new Scene()
     const sim=await fx.compose(fx.timeline({seconds:14}),
       fx.gravity({id:'g',radius:1.38,mu:12}),

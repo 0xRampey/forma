@@ -22,7 +22,7 @@ function choose(id){
   $('h1').textContent=current.name
   $('p').textContent=current.description
   const {cues,...props}=current.recipe
-  $('pre').textContent="import {sequence} from 'vfx-sdk'\n\nconst shot = sequence({\n"+
+  $('pre').textContent="import {sequence} from 'forma/stage'\n\nconst shot = sequence({\n"+
     Object.entries(props).map(([k,v])=>'  '+k+': '+JSON.stringify(v)+',').join('\n')+
     '\n  cues: [\n'+cues.map(cue=>'    '+JSON.stringify(cue)+',').join('\n')+'\n  ]\n})'
   for(const button of $('nav').children)button.setAttribute('aria-pressed',button.value===id)

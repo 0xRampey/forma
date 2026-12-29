@@ -1,18 +1,18 @@
-# Forma VFX
+# Forma
 
 Compose procedural graphics in an existing Three.js scene or start with a blank page.
 
 Open **Start.html** from the release kit offline. Edit the recipe near the top and reload. For a project with an ESM bundler, copy the archive into the project and run
 
 ```sh
-npm install ./forma-vfx-0.1.0.tgz three@0.186.1
+npm install ./forma-0.1.0.tgz three@0.186.1
 ```
 
 Paste this into your browser entry module. Use a WebGL 2 capable browser.
 
 ```js
 import * as THREE from 'three'
-import {fx} from 'forma-vfx'
+import {fx} from 'forma'
 
 const scene = new THREE.Scene()
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100)
@@ -37,9 +37,9 @@ function dispose() {
 }
 ```
 
-Use JavaScript or TypeScript with ESM resolution. Three.js stays with the host. The package includes declarations for all five subpaths. The public extension factories live in `forma-vfx/three`. The other subpaths are `fluid`, `phenomena`, `reaction` and `volume`.
+Use JavaScript or TypeScript with ESM resolution. Three.js stays with the host. The package includes declarations for all five subpaths. The public extension factories live in `forma`. The other subpaths are `fluid`, `phenomena`, `reaction` and `volume`.
 
-The distribution includes third-party license files for Three.js VFX, three-fire and three-fluid-fx. The Earth texture derives from Natural Earth vectors. No project-wide license has been selected for this preview.
+The distribution includes third-party license files for Three.js VFX, three-fire and three-fluid-fx. The Earth texture derives from Natural Earth vectors. Forma is MIT licensed. Third-party components retain their respective licenses.
 
 ### Custom components
 

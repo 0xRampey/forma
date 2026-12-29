@@ -1,4 +1,4 @@
-import {version} from './package.json'
+import pkg from './package.json' with {type:'json'}
 import {settings} from './src/three-vfx/vendor/config/settings.js'
 import {defineConfig} from 'vite'
 import {copyFileSync,mkdirSync,writeFileSync} from 'node:fs'
@@ -29,10 +29,11 @@ export default defineConfig({
       copyFileSync('declarations/'+entry+'.d.ts','dist-three/'+entry+'.d.ts')
       exports['./'+entry]={types:'./'+entry+'.d.ts',import:'./'+entry+'.js'}
     }
+    copyFileSync('LICENSE','dist-three/LICENSE')
     copyFileSync('docs/agents.md','dist-three/AGENTS.md')
     copyFileSync('docs/package.md','dist-three/README.md')
     writeFileSync('dist-three/package.json',JSON.stringify({
-      name:'forma-vfx',version,type:'module',license:'UNLICENSED',
+      name:pkg.name,version:pkg.version,type:'module',license:pkg.license,
       description:'Compose procedural graphics, materials and motion in Three.js.',
       keywords:['three.js','webgl','shaders','creative-coding','vfx'],
       exports:{'.':exports['./three'],...exports},types:'./three.d.ts',

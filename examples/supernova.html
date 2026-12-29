@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supernova · VFX SDK</title><link rel="icon" href="/favicon.svg">
+<title>Supernova · Forma</title><link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f1f2fa;background:#020308;font:14px system-ui}
 canvas{width:100%;height:100dvh;display:block;cursor:grab;touch-action:none}
@@ -21,7 +21,7 @@ body.clean header{justify-content:flex-end;opacity:.25}body.clean header:hover{o
 </style></head><body>
 <canvas aria-label="Supernova animation. Drag to orbit."></canvas>
 <header><a href="phenomena.html">← Phenomena</a><div class="row"><button id="edit" aria-pressed="false">Remix</button><button id="hide">Hide UI</button></div></header>
-<aside hidden><small>VFX SDK · 01</small><h1>Supernova</h1>
+<aside hidden><small>Forma · 01</small><h1>Supernova</h1>
 <p>Toggle each layer or drag the timeline. All four layers use the same 15-second clock.</p>
 <div id="layers"></div>
 <label>Expansion <output>1</output><input id="energy" type="range" min=".5" max="1.5" step=".05" value="1"></label>
@@ -30,4 +30,4 @@ body.clean header{justify-content:flex-end;opacity:.25}body.clean header:hover{o
 <p>Artistic model with compressed timing. The stars in the background and camera belong to this viewer.</p></aside>
 <footer><div class="row"><button id="play">Pause</button><button id="replay">Replay</button><small id="stage"></small><span id="clock"></span></div>
 <input aria-label="Time in seconds" type="range" min="0" max="14.99" step=".01" value="0" id="scrub" style="margin-bottom:0"></footer>
-<script type="module" src="./src/nova-demo.js"></script></body></html>
+<script type="module" src="../src/nova-demo.js"></script></body></html>

@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest'
 import {Scene} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 it('creates a bolt with independent branches, rate and optional spark emitter',async()=>{
   const scene=new Scene()

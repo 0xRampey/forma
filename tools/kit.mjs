@@ -14,7 +14,7 @@ const player = read('src/forma-player.js').replace('export async function','asyn
 const html = `<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma VFX · Solar</title>
+<title>Forma · Solar</title>
 <style>
 body { margin:0; background:#080608 }
 canvas { display:block; width:100vw; height:100svh; touch-action:none }
@@ -49,7 +49,7 @@ window.addEventListener('load', async () => {
 <script>${(player+'\n;'+runtime).replace(/<\/script/gi,'<\\/script')}</script></html>`
 const file = resolve(dir,'Start.html')
 writeFileSync(file,html)
-for(const doc of ['README.md','AGENTS.md'])copyFileSync('dist-three/'+doc,resolve(dir,doc))
+for(const doc of ['README.md','AGENTS.md','LICENSE'])copyFileSync('dist-three/'+doc,resolve(dir,doc))
 const browser=await chromium.launch({channel:'chrome'})
 try {
   const page=await browser.newPage({offline:true,reducedMotion:'no-preference'})
@@ -65,5 +65,5 @@ try {
   if(a.equals(await page.screenshot()))throw Error('Starter did not animate')
   if(errors.length)throw Error(errors.join('\n'))
 } finally {await browser.close()}
-execFileSync('zip',['-q','-FS','../'+name+'-'+version+'.zip','Start.html','README.md','AGENTS.md',archive],{cwd:dir})
+execFileSync('zip',['-q','-FS','../'+name+'-'+version+'.zip','Start.html','README.md','AGENTS.md','LICENSE',archive],{cwd:dir})
 console.log('Verified offline starter and packaged',dir)

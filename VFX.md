@@ -1,4 +1,4 @@
-# VFX SDK
+# Forma
 
 Beautiful, composable visual effects for the web. Preview them, customize them, copy the code.
 

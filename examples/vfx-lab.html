@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VFX SDK · Effect composer</title>
+<title>Forma · Effect composer</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/src/vfx-lab.css">
+<link rel="stylesheet" href="../src/vfx-lab.css">
 </head>
 <body>
 <header>
-  <h1><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="#bda5ff" stroke-width="2"><path d="M16 1Q18 14 31 16Q18 18 16 31Q14 18 1 16Q14 14 16 1Z"/><circle cx="16" cy="16" r="3" fill="#ded1ff"/></svg>VFX SDK</h1>
+  <h1><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="#bda5ff" stroke-width="2"><path d="M16 1Q18 14 31 16Q18 18 16 31Q14 18 1 16Q14 14 16 1Z"/><circle cx="16" cy="16" r="3" fill="#ded1ff"/></svg>Forma</h1>
   <span class="brand">Effect composer</span>
   <div class="actions"><button onclick="location.href='/'">Components</button><button onclick="location.href='/vfx-lab.html?spell=beam'">Spells</button><button onclick="location.href='/vfx-lab.html?firestorm'">Fire tornado</button><button onclick="location.href='/vfx-lab.html?cyclone'">Cyclone A/B</button><button id="open">Import</button><input type="file" hidden id="file" accept=".json"><button id="save">Export JSON ↓</button>
     <div class="split"><button id="copyCode" class="accent">Copy code</button><button id="viewCode" class="accent" aria-label="View code and download source" title="View code and download source">&lt;/&gt;</button></div></div>
@@ -43,9 +43,9 @@
 </dialog>
 <div id="notice" role="status" hidden></div>
 <script type="module">
-if (new URLSearchParams(location.search).has('spell')) import('./src/three-vfx/spell-lab.js')
-else if (new URLSearchParams(location.search).has('cyclone') || new URLSearchParams(location.search).has('firestorm')) import('./src/three-vfx/lab.js')
-else import('./src/vfx-lab.ts')
+if (new URLSearchParams(location.search).has('spell')) import('../src/three-vfx/spell-lab.js')
+else if (new URLSearchParams(location.search).has('cyclone') || new URLSearchParams(location.search).has('firestorm')) import('../src/three-vfx/lab.js')
+else import('../src/vfx-lab.ts')
 </script>
 </body>
 </html>

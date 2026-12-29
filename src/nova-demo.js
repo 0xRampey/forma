@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true})
 renderer.setClearColor(0x020309)
@@ -52,7 +52,7 @@ async function rebuild(){
   next.update(t)
   instance?.dispose()
   instance=next
-  $('pre').textContent="import {fx} from 'forma-vfx/three'\n\nconst nova = await fx.compose(\n  "+lines.join(',\n  ')+"\n).mount(scene)\n\n// Every frame\nnova.update(deltaSeconds)\n// nova.dispose() on removal"
+  $('pre').textContent="import {fx} from 'forma'\n\nconst nova = await fx.compose(\n  "+lines.join(',\n  ')+"\n).mount(scene)\n\n// Every frame\nnova.update(deltaSeconds)\n// nova.dispose() on removal"
 }
 for(const [k,label] of Object.entries(parts)){
   const b=document.createElement('button')

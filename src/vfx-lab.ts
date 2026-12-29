@@ -39,8 +39,8 @@ async function createEngine(){
     const gpu=new WebGPUEngine(canvas,{antialias:false,adaptToDeviceRatio:false});
     try{
       await gpu.initAsync(
-        {jsPath:'/vendor/glslang.js',wasmPath:'/vendor/glslang.wasm'},
-        {jsPath:'/vendor/twgsl.js',wasmPath:'/vendor/twgsl.wasm'});
+        {jsPath:'./vendor/glslang.js',wasmPath:'./vendor/glslang.wasm'},
+        {jsPath:'./vendor/twgsl.js',wasmPath:'./vendor/twgsl.wasm'});
       return gpu;
     }catch(e){gpu.dispose();console.warn('WebGPU unavailable',e)}
   }
@@ -287,7 +287,7 @@ file.onchange=async()=>{
   try{
     if(source.size>65536)throw Error();
     layers=available(JSON.parse(await source.text()));stack.reset();selected=0;time=0;changed();draw();
-  }catch(e){message(e instanceof Error&&e.message==='WebGPU required'?'This effect requires WebGPU':'Choose a valid VFX SDK JSON file')}
+  }catch(e){message(e instanceof Error&&e.message==='WebGPU required'?'This effect requires WebGPU':'Choose a valid Forma JSON file')}
   file.value='';
 };
 try{

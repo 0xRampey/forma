@@ -1,5 +1,5 @@
 import {Scene,OrthographicCamera,WebGLRenderer} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 import {loop,cobalt} from '../examples/glasshouse/index.js'
 

@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest'
 import {Scene} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 import {novaClock} from '../src/three-vfx/nova.js'
 
 it('collapses before the expanding front launches',()=>{

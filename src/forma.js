@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx} from 'vfx-sdk/three'
+import { fx } from 'forma'
 import {player} from './forma-player.js'
 import playerSource from './forma-player.js?raw'
 const $=s=>document.querySelector(s)
@@ -75,7 +75,7 @@ for(const [title,description,page,settings] of studies){
   $('.gallery').append(card)
 }
 function setup(){
-  return `import {fx} from 'forma-vfx/three'
+  return `import { fx } from 'forma'
 
 // Use an existing Three.js scene, camera and renderer.
 const magnet = {x: 0.36, y: 0.15, z: 0}
@@ -97,7 +97,7 @@ async function copy(text){
 $('#copy').onclick=()=>copy(recipe(flags))
 $('#setup').onclick=()=>show(setup())
 $('#close').onclick=()=>$('dialog').close()
-$('#agent').onclick=$('#prompt').onclick=()=>copy('Adapt this local forma-vfx/three recipe to my page. Use Three.js 0.186.1. Preserve the host render loop, resize with the container, respect reduced motion and release resources on unmount. Use the local SDK package.\n\n'+setup())
+$('#agent').onclick=$('#prompt').onclick=()=>copy('Adapt this local forma recipe to my page. Use Three.js 0.186.1. Preserve the host render loop, resize with the container, respect reduced motion and release resources on unmount. Use the local SDK package.\n\n'+setup())
 let runtime
 async function standalone(){
   const plan=recipe(flags)

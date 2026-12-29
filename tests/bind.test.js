@@ -1,6 +1,6 @@
 import {it,expect,vi} from 'vitest'
 import {Scene} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 it('samples once before applying nested bindings per mount and frame',async()=>{
   const source=vi.fn((t,dt)=>t+dt)
   const a=vi.fn(),b=vi.fn()

@@ -1,5 +1,5 @@
-import {fx} from 'vfx-sdk/three'
-import {fluid, smoke, bubbles, fronds, shafts} from 'vfx-sdk/fluid'
+import {fx} from 'forma'
+import {fluid, smoke, bubbles, fronds, shafts} from 'forma/fluid'
 
 export async function currents(scene, renderer) {
   return fx.compose(

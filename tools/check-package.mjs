@@ -11,12 +11,12 @@ try{
   run('npm',['install','--ignore-scripts','--no-fund','--no-audit','--prefer-offline','./'+tgz,'three@0.186.1'])
   writeFileSync(join(cwd,'consumer.ts'),`
 import {Scene,TorusGeometry,Group} from 'three'
-import {fx as rootFx} from 'forma-vfx'
-import {fx,defineField,defineGeometry,defineComposition,defineMaterial,chrome} from 'forma-vfx/three'
-import {volume} from 'forma-vfx/volume'
-import {reaction,membrane} from 'forma-vfx/reaction'
-import {phenomenon} from 'forma-vfx/phenomena'
-import {smoke,fluid} from 'forma-vfx/fluid'
+import {fx as rootFx} from 'forma'
+import {fx,defineField,defineGeometry,defineComposition,defineMaterial,chrome} from 'forma/three'
+import {volume} from 'forma/volume'
+import {reaction,membrane} from 'forma/reaction'
+import {phenomenon} from 'forma/phenomena'
+import {smoke,fluid} from 'forma/fluid'
 if(rootFx!==fx) throw Error('Duplicate SDK instance')
 const wave=defineField({name:'wave',parameters:{speed:1},build:({speed},{field})=>field.y().add(field.time().mul(speed))})
 const knot=defineGeometry({name:'knot',build:()=>new TorusGeometry()})

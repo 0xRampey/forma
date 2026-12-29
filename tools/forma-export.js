@@ -21,7 +21,7 @@ async function bundle(){
       lib:{entry:'src/forma-standalone.js',name:'FormaRuntime',formats:['iife']},
       rollupOptions:{output:{inlineDynamicImports:true}}}
   })
-  const licenses=await Promise.all(['node_modules/three/LICENSE','node_modules/@wolffo/three-fire/LICENSE',
+  const licenses=await Promise.all(['LICENSE','node_modules/three/LICENSE','node_modules/@wolffo/three-fire/LICENSE',
     'src/three-vfx/vendor/LICENSE','node_modules/three-fluid-fx/LICENSE','node_modules/three-fluid-fx/THIRD_PARTY_NOTICES.md']
     .map(file=>readFile(file,'utf8')))
   return '/*\n'+licenses.join('\n').replaceAll('*/','* /')+'\n*/\n'+(Array.isArray(result)?result[0]:result).output.find(o=>o.type==='chunk').code

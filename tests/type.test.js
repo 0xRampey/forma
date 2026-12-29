@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 it('allows the three finishes with the same text and magnet',()=>{
   const magnet={x:0,y:0,z:1}
@@ -14,7 +14,7 @@ it('allows the three finishes with the same text and magnet',()=>{
   expect(()=>fx.compose(fx.text('  '))).toThrow(/characters/)
 })
 
-import {defineMaterial,chrome,glass,onyx} from 'vfx-sdk/three'
+import {defineMaterial,chrome,glass,onyx} from 'forma'
 import {opal} from '../examples/opal/index.js'
 
 it('accepts independent material instances without a registry',()=>{

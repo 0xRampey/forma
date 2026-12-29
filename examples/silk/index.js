@@ -1,5 +1,5 @@
 import {TorusKnotGeometry} from 'three'
-import {defineComposition,defineField,defineGeometry,fx} from 'forma-vfx/three'
+import {defineComposition,defineField,defineGeometry,fx} from 'forma'
 
 export const knot=defineGeometry({
   name:'knot',parameters:{tube:0.27},

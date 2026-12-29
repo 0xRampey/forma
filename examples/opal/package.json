@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "exports": "./index.js",
-  "peerDependencies": {"forma-vfx": "^0.1.0"}
+  "peerDependencies": {"forma": "^0.1.0"}
 }

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {phenomenon,phenomena} from 'vfx-sdk/phenomena'
+import {phenomenon,phenomena} from 'forma/phenomena'
 
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true})
@@ -45,7 +45,7 @@ async function load(){
   for(const a of $('nav').children)a.setAttribute('aria-current',a.hash==='#'+id?'page':'false')
   $('#number').textContent='PHENOMENA   /   0'+(Object.keys(phenomena).indexOf(id)+1)
   $('h1').textContent=entry.title
-  document.title=entry.title+' · VFX SDK'
+  document.title=entry.title+' · Forma'
   for(const k of ['prompt','math','note'])$('#'+k).textContent=entry[k]
   document.body.style.setProperty('--accent',entry.color)
   $('#params').replaceChildren()
@@ -63,7 +63,7 @@ async function load(){
     current=model
     const values={}
     function recipe(){
-      $('#code').textContent="import {phenomenon} from 'forma-vfx/phenomena'\n\nconst model = await phenomenon('"+id+"', "+JSON.stringify(values,null,2)+").mount(scene, {renderer})\n\n// Suggested camera\ncamera.position.set("+views[id].join(', ')+")\ncamera.lookAt(0, 0, 0)\n\n// In your render loop\nmodel.update(deltaSeconds)\n\n// Example slider binding\n// slider.oninput = () => model.set('"+Object.keys(values)[0]+"', +slider.value)\n// On removal\n// model.dispose()"
+      $('#code').textContent="import {phenomenon} from 'forma/phenomena'\n\nconst model = await phenomenon('"+id+"', "+JSON.stringify(values,null,2)+").mount(scene, {renderer})\n\n// Suggested camera\ncamera.position.set("+views[id].join(', ')+")\ncamera.lookAt(0, 0, 0)\n\n// In your render loop\nmodel.update(deltaSeconds)\n\n// Example slider binding\n// slider.oninput = () => model.set('"+Object.keys(values)[0]+"', +slider.value)\n// On removal\n// model.dispose()"
     }
     for(const [key,s] of Object.entries(entry.controls)){
       const label=document.createElement('label'),line=document.createElement('span'),out=document.createElement('output')

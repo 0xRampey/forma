@@ -1,5 +1,5 @@
 import {Scene,WebGLRenderer,OrthographicCamera} from 'three'
-import {fx,chrome} from 'vfx-sdk/three'
+import {fx,chrome} from 'forma'
 import {opal} from '../examples/opal/index.js'
 import {cobalt,loop,pulse,travel,turbulence} from '../examples/glasshouse/index.js'
 

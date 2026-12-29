@@ -1,5 +1,5 @@
-import {fx} from 'vfx-sdk/three'
-import {reaction, membrane} from 'vfx-sdk/reaction'
+import {fx} from 'forma'
+import {reaction, membrane} from 'forma/reaction'
 
 export async function create(scene, renderer){
   const effect=await fx.compose(

@@ -1,6 +1,6 @@
 import {it,expect,vi} from 'vitest'
 import {Group,Scene} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 import {prominences} from '../examples/prominences/index.js'
 
 it('mounts solar sheets independently and follows the moving and scaling Sun',async()=>{

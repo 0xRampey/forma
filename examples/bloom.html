@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VFX SDK · Metamorphosis</title>
+<title>Forma · Deep bloom</title>
 <link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0c12;color:#f8f6ff;font:14px system-ui;min-height:100dvh}header,nav,footer{display:flex;align-items:center;gap:16px}header{padding:16px 24px;border-bottom:1px solid #292938}strong{font-size:18px;letter-spacing:-.5px}a{color:#c6bddf;text-decoration:none}a:hover{color:white}nav{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,490px);height:calc(100dvh - 58px)}section{position:relative;min-height:0}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}aside{background:#12131b;border-left:1px solid #292938;padding:24px;overflow:auto}h1{font-size:28px;margin:12px 0;letter-spacing:-1px}p{line-height:1.6;color:#b7b6ca}small{color:#bc9bff;letter-spacing:1.6px;font-size:11px;font-weight:600}button{border-radius:8px;border:1px solid #38384a;background:#20212f;color:#eeedff;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}button:hover{border-color:#b297fc}button[aria-pressed=true],#copy{color:#1b132a;background:#c4acff}footer{position:absolute;bottom:20px;left:18px;right:18px;gap:8px;flex-wrap:wrap}#time{margin-left:auto;font:12px monospace}pre{font:12px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid #303145;border-radius:10px;color:#c7e4ff;background:#090a10}#titles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px}b{color:#bb9aff}#error{position:absolute;top:20px;color:#ffab87}#source{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
@@ -12,11 +12,11 @@ section{display:grid;place-items:center;background:#03040a}
 canvas{max-height:100%;max-width:100%;cursor:crosshair;width:auto;height:auto}
 #controls{display:flex;gap:8px;flex-wrap:wrap}
 </style></head>
-<body><header><strong><b>✧</b> VFX SDK</strong><nav><a href="index.html">All studies</a></nav></header>
-<main><section><canvas width="1440" height="960" aria-label="Drag to seed the surface"></canvas><footer><button id="play">Pause growth</button><button id="rotate">Stop spin</button></footer></section>
-<aside><small>REACTION–DIFFUSION · 3D</small><h1>Metamorphosis</h1>
-<p>Paint across the knot to seed new growth. Pause growth and switch skins to see how the same pattern shapes both materials.</p>
-<div id="controls"><button id="pearl" aria-pressed="true">Living pearl</button><button id="basalt" aria-pressed="false">Molten basalt</button></div>
+<body><header><strong><b>✧</b> Forma</strong><nav><a href="reaction.html">Surface</a><a href="tide.html">Fluid</a><a href="vfx-lab.html?spell=glacier">100 spells</a><a href="index.html">Gallery</a></nav></header>
+<main><section><canvas width="960" height="640" aria-label="Orbit the growing sculpture"></canvas><footer><button id="play">Pause</button><button id="reset">Restart</button></footer></section>
+<aside><small>VOLUMETRIC GROWTH</small><h1>Deep bloom</h1>
+<p>Drag to orbit. Scroll to zoom. Double-click the sculpture to grow a new branch. Pause to inspect the cavities from another angle.</p>
+<div id="controls"><button id="particles" aria-pressed="true">Fireflies</button><button id="sky" aria-pressed="true">Nebula</button><button id="spin" aria-pressed="true">Spin</button></div>
+<p id="status">Preparing the volume…</p>
 <div id="source"><small>RECIPE</small><button id="copy">Copy code</button></div><pre></pre>
-<p>The Gray–Scott model evolves on a flat grid that wraps around the knot. Surface relief, light and color respond to that grid.</p></aside></main>
-<script type="module" src="./src/reaction-demo.js"></script></body></html>
+</aside></main><script type="module" src="../integrations/bloom.js"></script></body></html>

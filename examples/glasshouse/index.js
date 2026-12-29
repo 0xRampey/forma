@@ -1,5 +1,5 @@
 import {TorusGeometry} from 'three'
-import {defineMaterial,defineGeometry,fx} from 'forma-vfx/three'
+import {defineMaterial,defineGeometry,fx} from 'forma'
 
 export const loop=defineGeometry({name:'fluted-loop',build(){
   const g=new TorusGeometry(1,.435,104,420)

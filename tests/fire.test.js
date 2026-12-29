@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest'
 import {Scene,Group} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 it('attaches fire and sparks to a moving anchor and releases its mask once',async()=>{
   const parent=new Group()

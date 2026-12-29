@@ -16,7 +16,7 @@ for(const kind of 'ring pulse lance sparks core halo arc discharge orbit frost s
   items.push({kind,sides});
 }
 const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VFX SDK · Before and after</title>
+<title>Forma · Before and after</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1220px;background:#0e0e16;color:#f3f4ff;font:15px system-ui}small,output{color:#c2b0ff;letter-spacing:.12em;font-size:12px;font-weight:650}
 h1{font-size:clamp(26px,4vw,54px);letter-spacing:-.055em;margin:10px 0}p{color:#b9b9cb;margin:8px 0 24px}

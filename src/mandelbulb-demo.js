@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {phenomena,phenomenon} from 'vfx-sdk/phenomena'
+import {phenomena,phenomenon} from 'forma/phenomena'
 import {bulbDistance} from './three-vfx/mandelbulb.js'
 
 const $=s=>document.querySelector(s),canvas=$('canvas')
@@ -130,7 +130,7 @@ $('#share').onclick=e=>{
   url.searchParams.set('view',[yaw,pitch,radius,...target.toArray()])
   copy(e.target,url.href)
 }
-$('#copy').onclick=e=>copy(e.target,`import {phenomenon} from 'forma-vfx/phenomena'
+$('#copy').onclick=e=>copy(e.target,`import {phenomenon} from 'forma/phenomena'
 
 const bulb = await phenomenon('mandelbulb', ${JSON.stringify(opts,null,2)}).mount(scene)
 camera.fov = ${camera.fov}

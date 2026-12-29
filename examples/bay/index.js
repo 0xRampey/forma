@@ -1,5 +1,5 @@
 import {OrthographicCamera,PlaneGeometry,Scene,WebGLRenderer} from 'three'
-import {defineMaterial,defineGeometry,defineComposition,fx} from 'forma-vfx/three'
+import {defineMaterial,defineGeometry,defineComposition,fx} from 'forma'
 
 // The integral of a time-varying breeze drives advection. A change of wind
 // speed affects future travel, without teleporting existing clouds.

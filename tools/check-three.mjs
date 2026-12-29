@@ -10,11 +10,11 @@ try{
   await page.route('http://sdk.test/**',async route=>{
     const path=new URL(route.request().url()).pathname
     if(path==='/')return route.fulfill({contentType:'text/html',body:
-      '<script type="importmap">{"imports":{"three":"/three.module.js","forma-vfx/phenomena":"/phenomena.js","forma-vfx/reaction":"/reaction.js","forma-vfx/fluid":"/fluid.js","forma-vfx/three":"/three.js"}}</script>'})
+      '<script type="importmap">{"imports":{"three":"/three.module.js","forma/phenomena":"/phenomena.js","forma/reaction":"/reaction.js","forma/fluid":"/fluid.js","forma":"/three.js"}}</script>'})
     if(path==='/silk.js')return route.fulfill({contentType:'text/javascript',path:resolve('examples/silk/index.js')})
     if(path==='/opal.js')return route.fulfill({contentType:'text/javascript',path:resolve('examples/opal/index.js')})
     if(path==='/recipes.js')return route.fulfill({contentType:'text/javascript',body:
-      (await readFile('src/three-vfx/recipes.js','utf8')).replace("'./index.js'","'forma-vfx/three'")})
+      (await readFile('src/three-vfx/recipes.js','utf8')).replace("'./index.js'","'forma'")})
     const root=path.startsWith('/three.')&&path!=='/three.js'?'node_modules/three/build':'dist-three'
     return route.fulfill({path:resolve(root,path.slice(1)),contentType:'text/javascript'})
   })
@@ -39,8 +39,8 @@ try{
       effect.dispose()
       if(scene.children.length!==1)throw Error('Leaked scene nodes '+name)
     }
-    const {fx}=await import('forma-vfx/three')
-    const {fluid,smoke,embers,fronds,bubbles,shafts}=await import('forma-vfx/fluid')
+    const {fx}=await import('forma')
+    const {fluid,smoke,embers,fronds,bubbles,shafts}=await import('forma/fluid')
     const ortho=new T.OrthographicCamera(-1,1,1,-1,.1,5)
     ortho.position.z=2
     const plan=fx.compose(fluid({splatRadius:.003},smoke(),embers()))
@@ -92,7 +92,7 @@ try{
       }
       instance.dispose()
     }
-    const {reaction,membrane}=await import('forma-vfx/reaction')
+    const {reaction,membrane}=await import('forma/reaction')
     const planSkin=fx.compose(reaction({},membrane(),membrane({material:'basalt'})))
     const knot=await planSkin.mount(scene,{renderer})
     const skin=knot.fields.get('skin')
@@ -129,7 +129,7 @@ try{
     if(!results.seed)throw Error('Seed had no effect')
     control.dispose()
     if(control.fields.size||scene.children.length!==1)throw Error('Leaked reaction')
-    const {phenomena,phenomenon}=await import('forma-vfx/phenomena')
+    const {phenomena,phenomenon}=await import('forma/phenomena')
     for(const [id,entry] of Object.entries(phenomena)){
       const model=await phenomenon(id).mount(scene,{renderer})
       camera.position.set(0,id==='waves'||id==='binary'?5:0,7)
@@ -192,7 +192,7 @@ try{
       results.nova.push(lit)
     }
     nova.dispose()
-    const {chrome,glass,onyx}=await import('forma-vfx/three')
+    const {chrome,glass,onyx}=await import('forma')
     const {opal}=await import('/opal.js')
     const typeCamera=new T.OrthographicCamera(-2,2,2,-2,.1,10)
     typeCamera.position.z=3

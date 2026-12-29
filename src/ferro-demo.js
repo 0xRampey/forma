@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,50)
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
@@ -46,7 +46,7 @@ function frame(now){
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
-$('pre').textContent=`import {fx} from 'forma-vfx/three'
+$('pre').textContent=`import {fx} from 'forma'
 
 const magnet = {x: 0, y: 0, z: 0}
 const effect = await fx.compose(

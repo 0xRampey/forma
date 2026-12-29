@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 const $=s=>document.querySelector(s)
 const renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true})
@@ -35,7 +35,7 @@ async function refresh(){
   const suffix=shatter?'.shatter({at: 3.6})':''
   const loop=shatter?'fx.timeline({seconds: 5.6}),\n  ':''
   const args=Object.keys(params).length?JSON.stringify(params,null,2).replaceAll('\n','\n  '):''
-  $('pre').textContent="import {fx} from 'forma-vfx/three'\n\nconst effect = await fx.compose(\n  "+loop+"fx."+name+"("+args+")"+suffix+"\n).mount(scene)\n\n// Each frame before rendering\neffect.update(deltaSeconds)\n\n// On removal\n// effect.dispose()"
+  $('pre').textContent="import {fx} from 'forma'\n\nconst effect = await fx.compose(\n  "+loop+"fx."+name+"("+args+")"+suffix+"\n).mount(scene)\n\n// Each frame before rendering\neffect.update(deltaSeconds)\n\n// On removal\n// effect.dispose()"
   let layer=fx[name](params)
   if(shatter)layer=layer.shatter({at:3.6})
   const next=await fx.compose(shatter?[fx.timeline({seconds:5.6}),layer]:layer).mount(scene)

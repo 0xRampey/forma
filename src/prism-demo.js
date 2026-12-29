@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'), scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,10)
@@ -71,7 +71,7 @@ function frame(now){
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
-$('pre').textContent=`import {fx} from 'forma-vfx/three'
+$('pre').textContent=`import {fx} from 'forma'
 
 // Use a Three.js texture matching the viewport.
 scene.background = source

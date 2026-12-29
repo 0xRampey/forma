@@ -8,9 +8,9 @@ import {orbit} from './orbit.js'
 
 
 const $=id=>document.getElementById(id)
-document.title='Spell library · VFX SDK'
+document.title='Spell library · Forma'
 document.body.innerHTML=`
-<header><h1>✧ VFX SDK</h1><span class="brand">Spell library</span>
+<header><h1>✧ Forma</h1><span class="brand">Spell library</span>
 <div class="actions"><a href="?firestorm">Fire tornado</a><a href="?cyclone">Cyclone A/B</a><a href="vfx-lab.html">Composer</a>
 <button class="accent" id="copy">Copy code</button></div></header>
 <div class="desk">
@@ -162,7 +162,7 @@ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'P
 $('again').onclick=()=>{stage.replay();stage.tick(1/60)}
 $('copy').onclick=async()=>{
   const paint=remixes[$('remix').value]?.paint
-  const source=(paint?"import {surface,"+paint+"} from 'vfx-sdk'\n":"")+(custom?"import {orbit} from 'vfx-sdk'\n":"")+"import {fx} from 'vfx-sdk'\n"+$('code').textContent
+  const source=(paint?"import {surface,"+paint+"} from 'forma/stage'\n":"")+(custom?"import {orbit} from 'forma/stage'\n":"")+"import {fx} from 'forma/stage'\n"+$('code').textContent
   try{await navigator.clipboard.writeText(source);$('copy').textContent='Copied'}
   catch{$('code').textContent=source;window.getSelection().selectAllChildren($('code'));$('copy').textContent='Press ⌘C'}
   setTimeout(()=>$('copy').textContent='Copy code',1600)

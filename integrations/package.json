@@ -1,1 +1,1 @@
-{"name":"vfx-sdk-integrations","private":true,"type":"module","dependencies":{"@pixerate/flair":"0.164.0","three":"0.184.0","webgpu-vfx":"0.1.1"}}
+{"name":"forma-integrations","private":true,"type":"module","dependencies":{"@pixerate/flair":"0.164.0","three":"0.184.0","webgpu-vfx":"0.1.1"}}

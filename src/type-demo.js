@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx,chrome,glass,onyx} from 'vfx-sdk/three'
+import {fx,chrome,glass,onyx} from 'forma'
 import {opal} from '../examples/opal/index.js'
 import opalSource from '../examples/opal/index.js?raw'
 const factories=[chrome,glass,onyx,opal]
@@ -67,7 +67,7 @@ function frame(now){
 requestAnimationFrame(frame)
 $('#code').onclick=()=>{
   const name=finishes[mode]
-  const imports=mode===3?"import {fx} from 'forma-vfx/three'\n"+opalSource:`import {fx, ${name}} from 'forma-vfx/three'`
+  const imports=mode===3?"import {fx} from 'forma'\n"+opalSource:`import {fx, ${name}} from 'forma'`
   $('pre').textContent=`${imports}
 
 const magnet = {x: 0, y: 0, z: 0}

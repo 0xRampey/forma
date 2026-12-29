@@ -37,7 +37,7 @@ async function show(id){
   const [title,description]=studies[id]
   $('h1').textContent=title
   $('p').textContent=description
-  $('pre').textContent="import {fx} from 'forma-vfx/three'\n\n"+source.split('export function '+id+'()')[1].split('\n}')[0].slice(2).trim().replace('return fx.compose','const effect = fx.compose').replaceAll('\n  ','\n').replaceAll('}).','})\n    .')
+  $('pre').textContent="import {fx} from 'forma'\n\n"+source.split('export function '+id+'()')[1].split('\n}')[0].slice(2).trim().replace('return fx.compose','const effect = fx.compose').replaceAll('\n  ','\n').replaceAll('}).','})\n    .')
   try{
     if(!await stage.set(recipes[id]()))return
     for(let i=0;i<70;i++)stage.tick(1/60)

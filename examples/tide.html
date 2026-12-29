@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VFX SDK · Tidal garden</title>
+<title>Forma · Tidal garden</title>
 <link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b0c12;color:#f8f6ff;font:14px system-ui;min-height:100dvh}header,nav,footer{display:flex;align-items:center;gap:16px}header{padding:16px 24px;border-bottom:1px solid #292938}strong{font-size:18px;letter-spacing:-.5px}a{color:#c6bddf;text-decoration:none}a:hover{color:white}nav{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,490px);height:calc(100dvh - 58px)}section{position:relative;min-height:0}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}aside{background:#12131b;border-left:1px solid #292938;padding:24px;overflow:auto}h1{font-size:28px;margin:12px 0;letter-spacing:-1px}p{line-height:1.6;color:#b7b6ca}small{color:#bc9bff;letter-spacing:1.6px;font-size:11px;font-weight:600}button{border-radius:8px;border:1px solid #38384a;background:#20212f;color:#eeedff;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}button:hover{border-color:#b297fc}button[aria-pressed=true],#copy{color:#1b132a;background:#c4acff}footer{position:absolute;bottom:20px;left:18px;right:18px;gap:8px;flex-wrap:wrap}#time{margin-left:auto;font:12px monospace}pre{font:12px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid #303145;border-radius:10px;color:#c7e4ff;background:#090a10}#titles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px}b{color:#bb9aff}#error{position:absolute;top:20px;color:#ffab87}#source{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
@@ -12,11 +12,11 @@ section{display:grid;place-items:center;background:#03040a}
 canvas{max-height:100%;max-width:100%;cursor:crosshair;width:auto;height:auto}
 #controls{display:flex;gap:8px;flex-wrap:wrap}
 </style></head>
-<body><header><strong><b>✧</b> VFX SDK</strong><nav><a href="flow.html">Crosscurrents</a><a href="index.html">All studies</a></nav></header>
+<body><header><strong><b>✧</b> Forma</strong><nav><a href="flow.html">Crosscurrents</a><a href="index.html">All studies</a></nav></header>
 <main><section><canvas width="1440" height="960" aria-label="Drag to stir the current"></canvas><footer><button id="play">Pause</button><button id="reset">Clear</button></footer></section>
 <aside><small>SHARED FLOW · WEBGL 2</small><h1>Tidal garden</h1>
 <p>Drag across the tips. The fronds bend, bubbles drift sideways and mist curls around the same eddy. Turn off the tide to take control.</p>
 <div id="controls"><button id="smoke" aria-pressed="true">Mist</button><button id="fronds" aria-pressed="true">Fronds</button><button id="bubbles" aria-pressed="true">Bubbles</button><button id="shafts" aria-pressed="true">Light</button><button id="jets" aria-pressed="true">Tide</button></div>
 <div id="source"><small>RECIPE</small><button id="copy">Copy code</button></div><pre></pre>
 <p>One 2D velocity field drives all four layers. Powered by <a href="https://github.com/artcodev/three-fluid-fx">three-fluid-fx</a>.</p></aside></main>
-<script type="module" src="./src/flow-demo.js"></script></body></html>
+<script type="module" src="../src/flow-demo.js"></script></body></html>

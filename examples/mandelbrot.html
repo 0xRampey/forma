@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mandelbrot · VFX SDK</title><link rel="icon" href="/favicon.svg">
+<title>Mandelbrot · Forma</title><link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#010207;color:white;font:14px system-ui}
 canvas{display:block;width:100%;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
@@ -37,4 +37,4 @@ canvas{height:calc(100dvh - 295px)}body.clean canvas{height:100dvh}#copy{display
 <p><b>zₙ₊₁ = zₙ² + c</b><br>Each pixel starts at zero. Its color tracks how fast it escapes. Dark regions include orbits still undecided at the current detail.</p>
 <div id="status"></div></aside>
 <footer><div class="readout"><div id="zoom"></div><div id="coords"></div></div><div class="row"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="home">Reset</button><button id="tour">Start dive</button></div></footer>
-<script type="module" src="./src/mandelbrot-demo.js"></script></body></html>
+<script type="module" src="../src/mandelbrot-demo.js"></script></body></html>

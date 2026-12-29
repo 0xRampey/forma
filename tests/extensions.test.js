@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest'
 import {Scene,BufferGeometry,BoxGeometry} from 'three'
-import {fx,defineGeometry,defineComposition,defineField} from 'vfx-sdk/three'
+import {fx,defineGeometry,defineComposition,defineField} from 'forma'
 import {silk,knot,pleats} from '../examples/silk/index.js'
 import {opal} from '../examples/opal/index.js'
 

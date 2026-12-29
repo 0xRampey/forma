@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {phenomenon,phenomena} from 'vfx-sdk/phenomena'
+import {phenomenon,phenomena} from 'forma/phenomena'
 
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas})
@@ -125,7 +125,7 @@ $('#share').onclick=e=>{
   copy(e.target,url.href)
 }
 $('#copy').onclick=e=>copy(e.target,`import * as THREE from 'three'
-import {phenomenon} from 'vfx-sdk/phenomena'
+import {phenomenon} from 'forma/phenomena'
 
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 10)
 camera.position.z = 2

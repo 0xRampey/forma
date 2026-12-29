@@ -3,9 +3,9 @@ import {fx} from './index.js'
 import {stage} from './stage.js'
 import './lab.css'
 
-document.title = 'Cyclone · VFX SDK'
+document.title = 'Cyclone · Forma'
 document.body.innerHTML = `
-<header><h1>✧ VFX SDK</h1><span class="brand">Cyclone / Comparison</span>
+<header><h1>✧ Forma</h1><span class="brand">Cyclone / Comparison</span>
 <div class="actions"><a href="vfx-lab.html">← Composer</a><button id="reset">Match original</button><button class="accent" id="copy">Copy code</button></div></header>
 <div class="pair"><canvas aria-label="Two synchronized Cyclone casts"></canvas>
 <div class="label"><b>A</b>Three.js VFX <small>Original</small></div>
@@ -18,7 +18,7 @@ document.body.innerHTML = `
 const $ = id=>document.getElementById(id)
 const solo=new URLSearchParams(location.search).has('firestorm')
 if(solo){
-  document.title='Fire tornado · VFX SDK'
+  document.title='Fire tornado · Forma'
   document.querySelector('.brand').textContent='Fire tornado / Live recipe'
   document.querySelector('.pair').classList.add('solo')
   document.querySelector('canvas').ariaLabel='Fire tornado'
@@ -106,7 +106,7 @@ $('reset').onclick=()=>{
   edit()
 }
 $('copy').onclick=async()=>{
-  const source = "import {fx} from 'vfx-sdk'\n"+$('recipe').textContent
+  const source = "import {fx} from 'forma/stage'\n"+$('recipe').textContent
   try{await navigator.clipboard.writeText(source);$('copy').textContent='Copied'}
   catch{ $('recipe').textContent=source; window.getSelection().selectAllChildren($('recipe')); $('copy').textContent='Press ⌘C' }
   setTimeout(()=>$('copy').textContent='Copy code',1600)

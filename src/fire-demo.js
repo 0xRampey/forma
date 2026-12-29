@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas')
 const renderer=new T.WebGLRenderer({canvas,antialias:true})
@@ -45,7 +45,7 @@ async function refresh(next=mode){
     }
   })
   const recipe=lines.join(',\n  ')
-  $('pre').textContent="import {fx} from 'forma-vfx/three'\n\nconst fire = await fx.compose(\n  "+recipe+"\n).mount(scene)\n\n// Before each render\nfire.update(deltaSeconds)\n\n// On removal\n// fire.dispose()"
+  $('pre').textContent="import {fx} from 'forma'\n\nconst fire = await fx.compose(\n  "+recipe+"\n).mount(scene)\n\n// Before each render\nfire.update(deltaSeconds)\n\n// On removal\n// fire.dispose()"
   const mounted=await fx.compose(layers).mount(scene)
   effect?.dispose()
   effect=mounted

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {fx,defineComposition} from 'vfx-sdk/three'
+import {fx,defineComposition} from 'forma'
 const $=s=>document.querySelector(s)
 const canvas=$('canvas'),scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,50)
 const renderer=new T.WebGLRenderer({canvas,antialias:true})
@@ -66,7 +66,7 @@ function frame(now){
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
-$('pre').textContent="import {fx,defineComposition} from 'forma-vfx/three'\nconst magnet = {x:0.5, y:0.2, z:0}\n"+recipe.toString()+"\nconst effect = await recipe(0).mount(scene,{renderer,camera})\n// In your loop, change magnet.x and magnet.y\neffect.update(deltaSeconds)"
+$('pre').textContent="import {fx,defineComposition} from 'forma'\nconst magnet = {x:0.5, y:0.2, z:0}\n"+recipe.toString()+"\nconst effect = await recipe(0).mount(scene,{renderer,camera})\n// In your loop, change magnet.x and magnet.y\neffect.update(deltaSeconds)"
 $('#source').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
 $('#copy').onclick=async()=>{

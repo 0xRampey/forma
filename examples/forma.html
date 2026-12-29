@@ -1,14 +1,15 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(new URLSearchParams(location.search).has('recipe'))location.replace('components.html'+location.search+location.hash)</script>
 <title>Forma — Composable visuals for the web</title>
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/forma.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../src/forma.css">
 </head><body>
 <header><a class="brand" href="#studio"><svg viewBox="-24 -24 48 48" width="38" height="38" aria-hidden="true"><g fill="currentColor"><ellipse id="petal" rx="6" ry="23"/><use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(144)"/></g></svg>Forma</a>
-<nav><a href="#studio">Studio</a><a href="#studies">Showcase</a><a href="type.html">Type ↗</a><a href="silk.html">Silk ↗</a><a href="iris.html">Iris ↗</a><a href="#guide">Developers</a></nav>
+<nav><a href="#studio">Studio</a><a href="#studies">Showcase</a><a href="components.html">Gallery ↗</a><a href="type.html">Type ↗</a><a href="silk.html">Silk ↗</a><a href="iris.html">Iris ↗</a><a href="#guide">Developers</a></nav>
 <button class="primary" id="save">Download HTML &nbsp; ↓</button></header>
 <main id="studio">
 <section class="intro">
-<small><i></i> Interactive VFX SDK</small>
+<small><i></i> Creative graphics SDK</small>
 <h1>Compose the<br><em>impossible.</em></h1>
 <p>Combine materials, light and motion in real time. Take the code straight into your Three.js scene.</p>
 <div class="code"><div class="bar"><span>recipe.js</span><button id="copy">⧉ &nbsp; Copy code</button></div><pre id="recipe"></pre></div>
@@ -27,9 +28,9 @@
 <div class="gallery"></div></section>
 <section id="guide"><small>02 / Developers</small><h2>Make it yours.</h2>
 <div class="guide"><article><h3>One HTML file</h3><p>Download the current composition with its renderer and pointer controls included. Open it offline in a WebGL 2 browser.</p><button id="export">Download HTML ↓</button></article>
-<article><h3>Existing Three.js scene</h3><p>Copy the recipe and mount it with your camera and renderer. The local SDK exports <code>fx</code> from <code>forma-vfx/three</code>.</p><button id="setup">View integration code ↗</button></article>
-<article><h3>Working with an agent</h3><p>Copy the recipe, integration steps and a prompt to adapt this effect to your project. The SDK is a local build.</p><button id="prompt">Copy for agent ↗</button></article></div>
+<article><h3>Existing Three.js scene</h3><p>Copy the recipe and mount it with your camera and renderer. The local SDK exports <code>fx</code> from <code>forma</code>.</p><button id="setup">View integration code ↗</button></article>
+<article><h3>Working with an agent</h3><p>Copy the recipe, integration steps and a prompt to adapt this effect to your project. Install the SDK from the repository.</p><button id="prompt">Copy for agent ↗</button></article></div>
 </section>
-<footer>Forma &nbsp; / &nbsp; VFX SDK <a href="#studio">Back to studio ↑</a></footer>
+<footer><a href="https://github.com/0xRampey/forma">Forma on GitHub ↗</a> <a href="#studio">Back to studio ↑</a></footer>
 <dialog><button id="close">Close ×</button><pre></pre></dialog><output role="status" hidden></output>
-<script type="module" src="/src/forma.js"></script></body></html>
+<script type="module" src="../src/forma.js"></script></body></html>

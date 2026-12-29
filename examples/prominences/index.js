@@ -2,7 +2,7 @@
 // s tracks distance along an arch, v tracks adjacent field lines. The same
 // flow coordinates bend the sheet and carry knots of emission along it.
 import * as T from 'three'
-import {fx,noiseGLSL} from 'forma-vfx/three'
+import {fx,noiseGLSL} from 'forma'
 const vertexShader=noiseGLSL+`
 uniform float time,phi,lat,height,span,tilt,seed;
 varying vec3 lane;

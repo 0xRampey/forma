@@ -1,6 +1,21 @@
 import {formaExport} from './tools/forma-export.js'
 import {defineConfig} from 'vite'
-export default defineConfig({
-  resolve:{alias:{'forma-vfx/three':decodeURIComponent(new URL('./src/three-vfx/three.js',import.meta.url).pathname),'vfx-sdk/three':decodeURIComponent(new URL('./src/three-vfx/three.js',import.meta.url).pathname)}},
-  plugins:[formaExport()],build:{target:'es2022',rollupOptions:{input:['components.html','glasshouse.html','bay.html','sunset.html','ink.html','iris.html','silk.html','type.html','forma.html','fusion.html','prism.html','ferro.html','supernova.html','mandelbulb.html','mandelbrot.html','phenomena.html','elements.html','fire.html','bloom.html','reaction.html','tide.html','flow.html','cinema.html','index.html','vfx-lab.html']}}
-})
+
+const pages = [
+  'components','glasshouse','bay','sunset','ink','iris','silk','type','forma',
+  'fusion','prism','ferro','supernova','mandelbulb','mandelbrot','phenomena',
+  'elements','fire','bloom','reaction','tide','flow','cinema','index','vfx-lab'
+]
+const path = (relative:string) => decodeURIComponent(new URL(relative,import.meta.url).pathname)
+export default defineConfig(({mode}) => ({
+  root: mode === 'test' ? '.' : 'examples',
+  base: './',
+  publicDir: path('./public'),
+  server: {fs:{allow:[path('./')]}},
+  resolve: {alias:[{find:/^forma$/,replacement:path('./src/three-vfx/three.js')}]},
+  plugins:[formaExport()],
+  build:{
+    outDir:path('./dist'),emptyOutDir:true,target:'es2022',
+    rollupOptions:{input:pages.map(name=>path('./examples/'+name+'.html'))}
+  }
+}))

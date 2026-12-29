@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest'
 import {Scene,Texture} from 'three'
-import {fx} from 'vfx-sdk/three'
+import {fx} from 'forma'
 
 it('samples the host texture and leaves it alive on removal',async()=>{
   const source=new Texture(),scene=new Scene()

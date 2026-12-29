@@ -1,5 +1,5 @@
 import {PlaneGeometry,Group} from 'three'
-import {fx,defineGeometry,defineMaterial,defineComposition} from 'forma-vfx/three'
+import {fx,defineGeometry,defineMaterial,defineComposition} from 'forma'
 import {pleats} from '../silk/index.js'
 
 // The local X axis runs from the hinge to the tip. UVs stay attached

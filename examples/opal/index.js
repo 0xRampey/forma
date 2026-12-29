@@ -1,4 +1,4 @@
-import {defineMaterial} from 'forma-vfx/three'
+import {defineMaterial} from 'forma'
 
 export const opal = defineMaterial({
   name: 'opal',

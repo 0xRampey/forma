@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest'
 import {Scene} from 'three'
-import {phenomenon,lorenzStep} from 'vfx-sdk/phenomena'
+import {phenomenon,lorenzStep} from 'forma/phenomena'
 
 it('holds the binary center fixed, preserves separation and follows the circular period',async()=>{
   const scene=new Scene()
