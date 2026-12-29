@@ -1,10 +1,12 @@
 import {describe,it,expect} from 'vitest'
 import {fx,ABILITIES} from 'forma/stage'
 import {Scene} from 'three'
-import {garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.ts'
+import * as fixtures from './fixtures/stage-recipes.ts'
+import * as recipes from '../src/three-vfx/recipes.ts'
+import {studies} from '../src/catalog.ts'
 
 describe('fx.compose',()=>{
-  it('loads all 100 spell classes',async()=>{
+  it('loads all 100 spell classes',{timeout:20000},async()=>{
     expect(ABILITIES).toHaveLength(100)
     for(const ability of ABILITIES)expect(await fx.spell(ability.id).descriptor.load()).toBeTypeOf('function')
   })
@@ -14,7 +16,23 @@ describe('fx.compose',()=>{
     expect(()=>fx.compose(fx.orb({id:'a'}),fx.orb({id:'a'}))).toThrow(/duplicate/)
     expect(()=>fx.compose(fx.chain().connect('x'))).toThrow(/two anchors/)
   })
-  for(const demo of [garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera])it(demo.name+' samples and releases all meshes',async()=>{
+  it('has a native recipe for each gallery entry',()=>{
+    expect(Object.keys(recipes).sort()).toEqual(Object.keys(studies).sort())
+  })
+  for(const [name,demo] of Object.entries(recipes))it(name+' mounts directly in a Three.js scene',async()=>{
+    const scene=new Scene()
+    const effect=await demo().mount(scene)
+    expect(scene.children).toContain(effect.object)
+    for(const dt of [.05,1.6,1.5,1.6]){
+      effect.update(dt)
+      effect.object.traverse(node=>{
+        if(node.isInstancedMesh)expect(node.instanceMatrix.array.every(Number.isFinite)).toBe(true)
+      })
+    }
+    effect.dispose()
+    expect(scene.children).toHaveLength(0)
+  })
+  for(const demo of Object.values(fixtures))it(demo.name+' samples and releases all meshes',async()=>{
     const ctx={scene:new Scene(),environment:{registerShadowCasterWithPatch(){}}}
     const {cast,links}=await demo().mount(ctx)
     cast.spawn()

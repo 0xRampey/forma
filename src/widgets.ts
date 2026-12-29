@@ -1,8 +1,7 @@
 import type {fx, Magnet} from 'forma'
 
-export const encounterSeconds=14
 export const names={
-  sun:'Sun',metal:'Liquid Metal','black-hole':'Black Hole',jupiter:'Jupiter',tidal:'Tidal Capture',disruption:'Disruption','arc-forge':'Arc Forge'
+  sun:'Sun',metal:'Liquid Metal','black-hole':'Black Hole',jupiter:'Jupiter',tidal:'Tidal Capture','arc-forge':'Arc Forge'
 } as const
 export type Widget = keyof typeof names
 export type Study = Exclude<Widget,'arc-forge'>
@@ -39,11 +38,6 @@ export const controls={
     storm:control('Storm intensity',0,1,.05,1),
     speed:control('Cloud speed',0,3,.05,1)
   },
-  disruption:{
-    mu:control('Gravity',14,32,.5,20),
-    binding:control('Stellar binding',.6,1.6,.05,.9),
-    spin:control('Orbital speed',.32,.75,.01,.58)
-  },
   tidal:{
     mu:control('Gravity',4,35,.5,20),
     distance:control('Separation',3.2,5.75,.05,4),
@@ -78,18 +72,6 @@ export function isStudy(key:string):key is Study{
   return key!=='arc-forge'&&Object.hasOwn(controls,key)
 }
 export function studyRecipe(api:typeof fx,name:Exclude<Study,'black-hole'>,settings:Settings,magnet:Magnet){
-  if(name==='disruption'){
-    const values=settings.disruption
-    return api.compose(
-      api.timeline({seconds:encounterSeconds}),
-      api.gravity({id:'well',radius:.76,get mu(){return values.mu}}),
-      api.tides({id:'flow',get binding(){return values.binding},get spin(){return values.spin}}).follow('well'),
-      api.star({spin:.13}).follow('flow'),
-      api.plasma({strength:1}).shedFrom('flow'),
-      api.spacetime({stars:.68}).follow('well'),
-      api.blackHole({doppler:.82}).fedBy('flow')
-    )
-  }
   if(name==='tidal'){
     const values=settings.tidal
     return api.compose(

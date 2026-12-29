@@ -1,23 +1,16 @@
+// The same ordered collection drives the gallery, filters and live recipe viewer.
+// View parameters are zoom, camera elevation in radians and vertical focus.
 export const studies={
-  lightning:["Lightning","Branching electricity and cooling sparks. Open Elements to shape the bolt."],
-  frost:["Ice","A frost field, growing crystals and a veil of mist. Open Elements to shatter the ice."],
-  fire:["Fire","Orbit the volumetric flame or open Elements to compare styles."],
-  caldera:['Caldera','Molten rock arcs over the crater. Hot ash rises and cools as lava flows down the ridges.'],
-  tidal:['Tidal Capture','Gravity stretches the Sun and pulls hot gas into a black hole’s disk.'],
-  orrery:['Orrery','Three worlds travel at different speeds. Their trails trace the same orbit equations that move them.'],
-  fountain:['Gold rain','Sparks rise in a cone, slow under drag and gravity, then cool as they fall.'],
-  arc:['Arc bloom','Sparks leave a branching discharge, cool from white to amber and fall. Drag to see their paths in depth.'],
-  earth:['Earth','Orbit toward the night side to see city lights and flashes in the clouds.'],
-  saturn:['Saturn','Orbit through the rings’ plane to see the shadow on the cloud tops and the shadow across the rings.'],
-  jupiter:['Jupiter','Follow the Great Red Spot as it turns through bands of turbulent cloud.'],
-  gaia:['Aurelia','Gold veins pulse across a living ocean. The same field shapes its surface and colors its depths.'],
-  opal:['Opal tide','The same shader with larger folds, a violet palette and a continuous current.'],
-  bloom:['Pulse','A wave of light travels across the folds of a cellular membrane. Drag to orbit.'],
-  solar:['Sun','Follow a plume as it lifts from the surface, twists and falls back into the star. Drag to orbit.'],
-  silk:['Living Silk','One continuous ribbon folds through a trefoil knot. Drag to look through its loops.'],
-  jelly:['Moon jelly','Watch the bell contract while two layers of streamers drift beneath it.'],
-  zero:['Absolute Zero','A floating drop freezes from the inside. Its shell splits apart, leaving a single blue spark.'],
-  ice:['Winter’s eye','A band of ice grows around a dark sphere. Orbit the scene to see the shards emerge on the far side.'],
-  crown:['Glacial crown','Frost spreads across the floor. A veil rises inside the ring as the ice fractures.'],
-  garden:['Frost bloom','Frost spreads across the floor. Crystals emerge behind its edge and climb a spiral.']
-}
+  solar:['Sun','Follow a plume as it lifts from the surface, twists and falls back into the star. Drag to orbit.','Space',[1.52,.21,3.32]],
+  arc:['Arc bloom','Sparks leave a branching discharge, cool from white to amber and fall. Drag to see their paths in depth.','Energy',[1.36,.13,3]],
+  saturn:['Saturn','Orbit through the rings’ plane to see the shadow on the cloud tops and the shadow across the rings.','Space',[1.5,.31,3]],
+  gaia:['Aurelia','Gold veins pulse across a living ocean. The same field shapes its surface and colors its depths.','Fields',[1.57,.21,3]],
+  jupiter:['Jupiter','Follow the Great Red Spot as it turns through bands of turbulent cloud.','Space',[1.56,.15,3]],
+  caldera:['Caldera','Molten rock arcs over the crater. Hot ash rises and cools as lava flows down the ridges.','Energy',[1.1,.19,3.55]],
+  silk:['Living Silk','One continuous ribbon folds through a trefoil knot. Drag to look through its loops.','Fields',[1.69,.31,3]],
+  earth:['Earth','Orbit toward the night side to see city lights and flashes in the clouds.','Space',[1.58,.22,3]],
+  orrery:['Orrery','Three worlds travel at different speeds. Their trails trace the same orbit equations that move them.','Space',[1.09,.48,3]],
+  bloom:['Pulse','A wave of light travels across the folds of a cellular membrane. Drag to orbit.','Fields',[1.57,.21,3]],
+  fountain:['Gold rain','Sparks rise in a cone, slow under drag and gravity, then cool as they fall.','Energy',[1.32,.17,2]],
+  tidal:['Tidal Capture','Gravity stretches the Sun and pulls hot gas into a black hole’s disk.','Space',[1.8,.45,3]],
+} as const

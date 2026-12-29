@@ -1,35 +1,93 @@
 import {studies} from './catalog.ts'
-import {spellStage} from './three-vfx/index.ts'
+import {ACESFilmicToneMapping,PerspectiveCamera,Scene,WebGLRenderer} from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+import type {Instance} from 'forma'
 import * as recipes from './three-vfx/recipes.ts'
 import source from './three-vfx/recipes.ts?javascript'
 
 import {element as $} from './dom'
-const stage=spellStage($('canvas'))
-let playing=true,rate=1,last=0,ready=false
-async function show(key:string){
-  const id=key as keyof typeof studies
-  ready=false
-  stage.view(...({lightning:[1.9,.15,-.35,false],fire:[2.5,.12,1.25,false],frost:[1.6,.19,.8,false],caldera:[1.1,.19,3.55,false],tidal:[1.8,.45,3,false],orrery:[1.09,.48,3,false],fountain:[1.32,.17,2,false],arc:[1.36,.13,3,false],earth:[1.58,.22,3,false],saturn:[1.5,.31,3,false],jupiter:[1.56,.15,3,false],gaia:[1.57,.21,3,false],opal:[1.57,.21,3,false],bloom:[1.57,.21,3,false],solar:[1.52,.21,3.32,false],silk:[1.69,.31,3],jelly:[1.65,.13,3.28],zero:[1.69,.21,2.7],ice:[1.65,.24,2.8],crown:[1.32,.47,1.45],garden:[1.15,.55,1.6]} satisfies Record<typeof id,Parameters<typeof stage.view>>)[id] as Parameters<typeof stage.view>)
+const canvas=$('canvas'),scene=new Scene()
+const camera=new PerspectiveCamera(42,1,.1,400)
+// Convert the linear shader output to display colors once, after additive layers blend.
+const renderer=new WebGLRenderer({canvas})
+renderer.toneMapping=ACESFilmicToneMapping
+renderer.toneMappingExposure=1.05
+const composer=new EffectComposer(renderer)
+composer.addPass(new RenderPass(scene,camera))
+composer.addPass(new OutputPass())
+const controls=new OrbitControls(camera,canvas)
+controls.enablePan=false
+controls.minDistance=1
+controls.maxDistance=70
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let active:Instance|undefined,rate=1,last=0,elapsed=0,serial=0
+let selected:keyof typeof studies='solar'
+let dirty=true
+controls.addEventListener('change',()=>{dirty=true})
+function frameStudy(){
+  const [zoom,pitch,focus]=studies[selected][3]
+  const distance=15/zoom*Math.max(1,1.38/camera.aspect)
+  const horizontal=Math.cos(pitch)*distance
+  camera.position.set(Math.sin(.37)*horizontal,2+Math.sin(pitch)*distance,Math.cos(.37)*horizontal)
+  controls.target.set(0,focus,0)
+  controls.update()
+  dirty=true
+}
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(2200000/(w*h))))
+  renderer.setSize(w,h,false)
+  composer.setSize(canvas.width,canvas.height)
+  camera.aspect=w/h
+  camera.updateProjectionMatrix()
+  frameStudy()
+}
+resize()
+new ResizeObserver(resize).observe(canvas)
+
+async function show(id:keyof typeof studies,warmup=true){
+  const request=++serial
+  const changed=id!==selected
+  selected=id
+  active?.dispose()
+  active=undefined
+  $('#time').textContent=''
+  $('#error').textContent=''
+  if(changed)frameStudy()
   for(const button of document.querySelectorAll<HTMLButtonElement>('#titles button'))button.setAttribute('aria-pressed',String(button.value===id))
   const [title,description]=studies[id]
   $('h1').textContent=title
   $('p').textContent=description
   $('pre').textContent="import {fx} from 'forma'\n\n"+source.split('export function '+id+'() {')[1].split('\n}')[0].trim().replace('return fx.compose','const effect = fx.compose').replaceAll('\n  ','\n').replaceAll('}).','})\n    .')
   try{
-    if(!await stage.set(recipes[id]()))return
-    for(let i=0;i<70;i++)stage.tick(1/60)
-    ready=true
-    $('#error').textContent=''
-  }catch(e){$('#error').textContent=e instanceof Error?e.message:String(e);console.error(e)}
+    const instance=await recipes[id]().mount(scene,{renderer,camera})
+    if(request!==serial){instance.dispose();return}
+    active=instance
+    elapsed=0
+    if(warmup)for(let i=0;i<70;i++){instance.update(1/60);elapsed+=1/60}
+    dirty=true
+  }catch(e){
+    if(request!==serial)return
+    active?.dispose()
+    active=undefined
+    $('#error').textContent=e instanceof Error?e.message:String(e)
+    console.error(e)
+  }
 }
-for(const [id,[title]] of Object.entries(studies)){
+for(const id of Object.keys(studies) as (keyof typeof studies)[]){
+  const [title]=studies[id]
   const button=document.createElement('button')
   button.value=id;button.textContent=title
   button.onclick=()=>{history.replaceState(null,'','?recipe='+id);show(id)}
   $('#titles').append(button)
 }
+$('#play').textContent=playing?'Pause':'Play'
 $('#play').onclick=()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play'}
-$('#restart').onclick=()=>{stage.replay();if(!playing)$('#play').click()}
+$('#restart').onclick=()=>{show(selected,false);if(!playing)$('#play').click()}
 $('#slow').onclick=()=>{rate=rate===1?.5:1;$('#slow').textContent=rate===1?'½ speed':'1× speed'}
 $('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('pre').textContent!);$('#copy').textContent='Copied'}
@@ -37,14 +95,19 @@ $('#copy').onclick=async()=>{
   setTimeout(()=>$('#copy').textContent='Copy code',1600)
 }
 function frame(now:number){
-  if(ready){
-    if(playing)stage.tick(Math.max(0,Math.min(.05,(now-last)/1000))*rate)
-    stage.render()
-    $('#time').textContent=stage.elapsed.toFixed(2)+' s'
+  if(active&&(playing||dirty)){
+    if(playing){
+      const delta=Math.max(0,Math.min(.05,(now-last)/1000))*rate
+      active.update(delta)
+      elapsed+=delta
+    }
+    composer.render()
+    $('#time').textContent=elapsed.toFixed(2)+' s'
+    dirty=false
   }
   last=now
   requestAnimationFrame(frame)
 }
 const id=new URLSearchParams(location.search).get('recipe')
-show(id&&Object.hasOwn(studies,id)?id:'solar')
+show(id&&Object.hasOwn(studies,id)?id as keyof typeof studies:'solar')
 requestAnimationFrame(frame)

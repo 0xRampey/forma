@@ -44,25 +44,18 @@ try {
   await page.waitForSelector('[data-mode=sun]')
   assert.deepEqual(await page.locator('.selector button').evaluateAll(buttons=>buttons.map(b=>b.dataset.mode)),
     ['sun','metal','black-hole','jupiter','arc-forge'])
-  assert.equal(await page.locator('#catalog a').count(),21)
-  for(const mode of ['sun','metal','black-hole','jupiter','disruption','tidal']){
-    if(mode==='disruption')await page.goto(root+'?view=disruption')
-    else if(mode==='tidal')await page.locator('#catalog a[href="?view=tidal"]').click()
+  const expected=['solar','arc','saturn','gaia','jupiter','caldera','silk','earth','orrery','bloom','fountain','tidal']
+  assert.deepEqual(await page.locator('#catalog img').evaluateAll(images=>images.map(i=>i.getAttribute('src'))),
+    expected.map(id=>'catalog/'+id+'.jpg'))
+  assert.equal(await page.locator('[data-study=disruption], #transport').count(),0)
+  await page.goto(root+'?view=disruption')
+  await page.waitForSelector('[data-study=sun][data-ready]')
+  for(const mode of ['sun','metal','black-hole','jupiter','tidal']){
+    if(mode==='tidal')await page.locator('#catalog a[href="?view=tidal"]').click()
     else await page.click('[data-mode="'+mode+'"]')
     const canvas=await page.waitForSelector('[data-study="'+mode+'"][data-ready]')
     assert.equal(await page.locator('canvas:visible').count(),1)
     assert.ok((await canvas.screenshot()).length>5000,mode+' on homepage')
-    if(mode==='disruption'){
-      const seek=page.locator('#seek')
-      await seek.fill('1')
-      const approach=await canvas.screenshot()
-      await seek.fill('7')
-      assert.ok(!approach.equals(await canvas.screenshot()),'Missing disruption')
-      await page.click('#replay')
-      await page.waitForFunction(()=>document.querySelector('#seek').valueAsNumber<1)
-      await page.click('#motion')
-      await seek.fill('4.7')
-    }
     const inputs=await page.locator('#ranges input').all()
     assert.equal(inputs.length,mode==='sun'?4:3)
     for(const slider of inputs){
@@ -111,19 +104,34 @@ try {
     await page.click('[data-mode="'+mode+'"]')
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
-  await page.locator('#filters button').getByText('Ice',{exact:true}).click()
-  assert.equal(await page.locator('#catalog a:visible').count(),5)
-  await page.locator('#filters button').getByText('All',{exact:true}).click()
+  for(const [group,count] of Object.entries({Space:6,Energy:3,Fields:3,All:12})){
+    await page.locator('#filters button').getByText(group,{exact:true}).click()
+    assert.equal(await page.locator('#catalog a:visible').count(),count)
+  }
   await page.evaluate(()=>Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})))
   assert.equal(requests,0)
   assert.deepEqual(errors,[])
   console.log('Homepage, widget state, mobile, gallery filters and thumbnails passed')
   await page.emulateMedia({reducedMotion:'no-preference'})
   await page.setViewportSize({width:1260,height:840})
-  for(const path of ['components.html?recipe=solar','components.html?recipe=lightning','components.html?recipe=frost','components.html?recipe=fire','type.html','silk.html','materials.html','prism.html']){
+  await page.goto(root+'components.html?recipe=fire')
+  await page.waitForSelector('#titles button')
+  assert.equal(await page.locator('h1').innerText(),'Sun')
+  assert.deepEqual(await page.locator('#titles button').evaluateAll(buttons=>buttons.map(b=>b.value)),expected)
+  for(const id of expected){
+    const button=page.locator('#titles button[value="'+id+'"]')
+    await button.click()
+    await page.waitForFunction(()=>document.querySelector('#time').textContent!=='',{},{timeout:12000})
+    assert.equal(await page.locator('h1').innerText(),await button.innerText())
+    assert.equal(await page.locator('#error').innerText(),'')
+    assert.match(await page.locator('pre').textContent(),/const effect = fx\.compose/)
+    assert.ok((await page.locator('canvas').screenshot()).length>5000,id+' blank')
+    assert.deepEqual(errors,[])
+  }
+  console.log('All 12 procedural gallery recipes rendered through the public SDK')
+  for(const path of ['type.html','silk.html','materials.html','prism.html']){
     await page.goto(root+path)
     await page.waitForSelector('canvas',{timeout:8000})
-    if(path.startsWith('components'))await page.waitForFunction(()=>document.querySelector('#time').textContent!=='')
     await page.waitForTimeout(450)
     const shot=await page.locator('canvas').first().screenshot()
     assert.ok(shot.length>5000,path)

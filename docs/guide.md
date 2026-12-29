@@ -24,7 +24,7 @@ Open `/materials.html` on the Vite server to compare three finishes and three mo
 
 The homepage features Sun, Liquid Metal, Black Hole, Jupiter and Arc Forge. Adjust a slider and copy the URL to share your settings. **Reset** restores the selected scene. **View code** shows its current recipe.
 
-Sun, Jupiter, Liquid Metal and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball. The [tidal disruption example](#tidal-disruption) shows how to build a reactive accretion disk with the Three.js SDK.
+Sun, Jupiter, Liquid Metal and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
 
 [Try the Sun with solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). A particle layer attached to a star with `.emitFrom('sun')` samples the same procedural heat field as the surface at the time of emission. Hotter regions launch brighter, faster particles. Surface turbulence also drives the spread of both plasma loops. This is a visual model. Width scales the default trail width, opacity ranges from 0 to 1, and curl adds an angle of `curl * age²` radians around the emitter's Y axis.
 
@@ -97,7 +97,9 @@ Before adding one to the public SDK, we ask four questions.
 
 ## Additional experiments
 
-The local gallery lives at `/index.html`. The experimental spell browser and Babylon composer live at `/vfx-lab.html`. These pages are separate from the distributable SDK.
+The [gallery](https://0xrampey.github.io/forma/#gallery) features original procedural studies. Each recipe uses the public `forma` API. Look for a model that explains the motion, such as gravity and drag in Gold rain, turbulent cloud bands on Jupiter or a trefoil curve in Living Silk. The visuals are artistic models. Earth also uses a geographic data map.
+
+The spell browser, Babylon composer, Cinema, Fire, Elements and Deep bloom are development experiments. Run `npm run dev` to access their local example pages. The public site omits these demos.
 
 ## Add effects to an existing Three.js scene
 
@@ -127,7 +129,7 @@ duration. Without one, time advances continuously. Use a pure motion function wi
 earlier times including negative inputs. The SDK build omits the 100-spell browser,
 the Babylon composer and the showcase. Earth data loads on demand.
 
-## Compose for the bundled showcase stage
+## Compose for the local experimental stage
 
 The following stage examples use the workspace import `forma/stage`. Run them inside this repository on an HTML page with a sized canvas. The distributed `forma` library excludes the experimental stage.
 
@@ -205,7 +207,7 @@ Call sample with elapsed seconds on each animation frame. The third argument sof
 
 ### Absolute Zero
 
-Open `/?recipe=zero` to orbit the drop or copy [the full composition](../src/three-vfx/recipes.ts).
+See the [stage test fixtures](../tests/fixtures/stage-recipes.ts) for the complete freeze and shatter sequence.
 Use `fx.orb({id:'drop'}).material('liquidGlass').freeze({at:2,duration:1}).shatter({at:4})`
 for a translucent shell with simulated highlights and animated triangular faces.
 Attach `fx.crystal().material('glacial').growInside('drop')` for radial growth.
@@ -230,7 +232,7 @@ the effect separately and measures browser frame intervals for the specified sec
 
 ### Living Silk and Moon jelly
 
-Open `/?recipe=silk` or `/?recipe=jelly` for the [copyable recipes](../src/three-vfx/recipes.ts).
+Open `/components.html?recipe=silk` for the [ribbon recipe](../src/three-vfx/recipes.ts).
 `fx.ribbon` folds a strip around a trefoil. Use integer `twist` for a closed seam.
 `fx.bell` contracts and lifts its anchor. Use `fx.streamers({attachRim:true}).follow('bell')`
 to follow the scalloped rim with the inherited radius. Leave out `attachRim` for
@@ -239,7 +241,7 @@ a free curtain. All three use procedural mesh animation and accept `color`, `acc
 
 ### Sun
 
-Open `/?recipe=solar` for a procedural star with four animated plasma loops.
+Open `/components.html?recipe=solar` for a procedural star with four animated plasma loops.
 `fx.star({id:'sun'})` includes a surface and atmosphere. Place each
 `fx.plasma({latitude:.58,longitude:-.28,height:.66}).follow('sun')` in radians.
 Height and width are fractions of the anchor radius. Match spin across layers to
@@ -247,7 +249,7 @@ keep the loops attached. The showcase hides the floor with `stage.view(1.52,.21,
 
 ### Procedural fields for orbs
 
-See `/?recipe=gaia` and `/?recipe=opal` for two recipes using one shader.
+See `/components.html?recipe=gaia` for a surface shaped and colored by the same field.
 
 ```js
 const skin = fx.noise(2.4).warp(.58).flow(.56)
@@ -265,7 +267,7 @@ This first version supports opaque orbs and simulates depth through shading.
 
 ### Gas giants
 
-Open `/?recipe=saturn` and `/?recipe=jupiter`. Drag to orbit or zoom in on the storm.
+Open `/components.html?recipe=saturn` and `/components.html?recipe=jupiter`. Drag to orbit or zoom in on the storm.
 The planet material evaluates a scalar graph at each surface point.
 
 ```js
@@ -284,8 +286,8 @@ colors and accelerated motion. The ringed example rocks slightly to reveal depth
 
 ### Arc bloom and Earth
 
-Open `/?recipe=arc` for an electrical discharge with ballistic sparks, or
-`/?recipe=earth` for a rotating globe. Both accept the scalar graph via `field`.
+Open `/components.html?recipe=arc` for an electrical discharge with ballistic sparks, or
+`/components.html?recipe=earth` for a rotating globe. Both accept the scalar graph via `field`.
 For a discharge, x runs from 0 to 1 along the arc and time is sampled at launch.
 For Earth the coordinates are the unit surface normal and the field sets cloud cover.
 
@@ -314,33 +316,13 @@ With no source the emitter launches from a point. Set cone between 0 (up) and
 1 (all directions). A discharge supplies its curve, and other anchors supply a
 spherical envelope using their radius. Particles move in emitter space, so moving
 the anchor translates the entire spray. Cooling sets the initial temperature.
-Use `/?recipe=fountain` and `/?recipe=arc` to compare these controls.
+Use `/components.html?recipe=fountain` and `/components.html?recipe=arc` to compare these controls.
 
 Glacial Crown supports gravity and drag in its shatter options. The Babylon
 ice shards use the same GLSL trajectory function. Heaven Splitter uses the CPU
 equivalent with distances measured in canvas pixels.
 
-### Tidal disruption
-
-[Play the 14-second encounter](https://0xrampey.github.io/forma/?view=disruption). Drag the timeline to pause and inspect a frame. Lower **Stellar binding** to strip the star earlier. **Replay** starts the encounter again with your current settings.
-
-```js
-import { fx } from 'forma'
-
-const effect = await fx.compose(
-  fx.timeline({ seconds: 14 }),
-  fx.gravity({ id: 'well', radius: .76, mu: 20 }),
-  fx.tides({ id: 'flow', binding: .9, spin: .58 }).follow('well'),
-  fx.star({ spin: .13 }).follow('flow'),
-  fx.plasma().shedFrom('flow'),
-  fx.spacetime({ stars: .68 }).follow('well'),
-  fx.blackHole({ doppler: .82 }).fedBy('flow')
-).mount(scene)
-effect.object.position.set(1.55, -.26, 0)
-effect.object.rotation.set(.42, 0, -.26, 'ZXY')
-```
-
-Start with a Three.js perspective camera at `(0, 0, 10)` looking toward the origin. Call `effect.update(dt)` each frame with elapsed seconds and `effect.dispose()` when finished. The showcase also tracks the breakup with its camera. The example leaves camera motion to the host.
+### Tidal fields
 
 - `fx.tides()` starts a finite star on the negative X axis, moving in the XZ plane. Set its initial `distance` (4.3), `radius` (1.1), `rate` (.32 simulation seconds per second), `binding` (.9) and `spin` (0 to 1, fraction of circular speed). The starting separation must exceed both radii added together. Use a timeline to replay. Integration stops at 25 simulation seconds.
 - `fx.star().follow('flow')` follows the core and responds to its remaining mass and tidal strain. `fx.plasma().shedFrom('flow')` renders strips and particles from the same field. Each visual layer is optional.
@@ -374,7 +356,7 @@ local float named `value`. The scalar graph supplies `q` (local coordinates),
 order. Use trusted GLSL only. This does not parse, sandbox or combine entire
 shader programs.
 
-Open `/?recipe=caldera` for two particle populations over a procedural volcano.
+Open `/components.html?recipe=caldera` for two particle populations over a procedural volcano.
 The ash plume combines instanced camera-facing sheets with an animated field.
 The particle paths use gravity and drag without terrain collisions.
 

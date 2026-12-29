@@ -15,7 +15,7 @@ try{
     if(path==='/silk.js')return route.fulfill({contentType:'text/javascript',path:resolve('examples/silk/index.js')})
     if(path==='/opal.js')return route.fulfill({contentType:'text/javascript',path:resolve('examples/opal/index.js')})
     if(path==='/recipes.js')return route.fulfill({contentType:'text/javascript',body:
-      ts.transpileModule(await readFile('src/three-vfx/recipes.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText.replace("'./index.ts'","'forma'")})
+      ts.transpileModule(await readFile('src/three-vfx/recipes.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText})
     const root=path.startsWith('/three.')&&path!=='/three.js'?'node_modules/three/build':'dist-three'
     return route.fulfill({path:resolve(root,path.slice(1)),contentType:'text/javascript'})
   })

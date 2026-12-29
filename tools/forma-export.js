@@ -3,19 +3,36 @@ import {settings} from '../src/three-vfx/vendor/config/settings.js'
 import {readFile} from 'node:fs/promises'
 import {build} from 'vite'
 
+// The dev spell editor needs the complete settings registry. Static pages,
+// standalone exports and the SDK only need the shared material defaults.
+export function materialDefaults(){
+  return {
+    name:'forma-material-defaults',
+    enforce:'pre',
+    load(id){
+      if(id.endsWith('/vendor/config/settings.js')){
+        const {global,environment,glacier,soulchain}=settings
+        return 'export const settings='+JSON.stringify({global,environment,glacier,soulchain})
+      }
+    },
+    generateBundle(_,bundle){
+      for(const chunk of Object.values(bundle)){
+        if(chunk.type==='chunk'&&Object.keys(chunk.modules).some(id=>id.endsWith('/abilities/registry.js')))
+          this.error('The development spell registry is not part of the release')
+      }
+    }
+  }
+}
+
 // Generate only on export in development. Production serves the same
 // self-contained runtime as a static asset, outside the homepage bundle.
 async function bundle(){
   const result=await build({
     configFile:false,publicDir:false,
-    plugins:[{
-      name:'forma-material-defaults',enforce:'pre',
+    plugins:[materialDefaults(),{
+      name:'forma-offline-earth',enforce:'pre',
       load(id){
         if(id.endsWith('/earth-data.png?url'))return 'export default ""'
-        if(id.endsWith('/vendor/config/settings.js')){
-          const {global,environment,glacier,soulchain}=settings
-          return 'export const settings='+JSON.stringify({global,environment,glacier,soulchain})
-        }
       }
     }],logLevel:'error',
     build:{write:false,target:'es2022',minify:true,

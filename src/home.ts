@@ -6,24 +6,17 @@ import {element as $} from './dom'
 
 
 const modes=[...document.querySelectorAll<HTMLButtonElement>('[data-mode]')]
-const groups={
-  Space:['solar','saturn','earth','jupiter','orrery','tidal'],
-  Energy:['lightning','arc','caldera','fire','fountain'],
-  Organic:['jelly','silk','gaia','opal','bloom'],
-  Ice:['frost','zero','crown','garden','ice']
-}
-const category=new Map(Object.entries(groups).flatMap(([name,ids])=>ids.map(id=>[id,name])))
-const order=['tidal','solar','lightning','jelly','crown',...Object.keys(studies)]
-for(const id of new Set(order)){
-  const [name,description]=studies[id as keyof typeof studies]
+const categories=new Set<string>()
+for(const [id,[name,description,group]] of Object.entries(studies)){
+  categories.add(group)
   const link=document.createElement('a')
   link.href=id==='tidal'?'?view=tidal':'components.html?recipe='+id
-  link.dataset.group=category.get(id)
+  link.dataset.group=group
   link.title=description
   link.innerHTML='<img loading="lazy" width="540" height="348" alt="" src="catalog/'+id+'.jpg"><span>'+name+'</span>'
   $('#catalog').append(link)
 }
-for(const group of ['All',...Object.keys(groups)]){
+for(const group of ['All',...categories]){
   const filter=document.createElement('button')
   filter.textContent=group
   filter.setAttribute('aria-pressed',String(group==='All'))
@@ -111,7 +104,6 @@ function select(mode:Widget){
   configure(mode)
   for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
   for(const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-study]'))canvas.hidden=canvas.dataset.study!==mode
-  $('#transport').hidden=mode!=='disruption'
   $('#gesture').textContent=mode==='metal'?'Move to attract':'Move to tilt'
   $('#preview').hidden=$('#intro').hidden=widget
   $('#editor').hidden=$('#stage').hidden=!widget
