@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040405">
+<meta name="description" content="Pull plasma from a star, bend planetary orbits and stir a current. Five interactive scenes made with Forma.">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../src/universe/universe.css">
+<title>Forma — A Universe Written in Mathematics</title>
+</head>
+<body>
+<canvas aria-label="Interactive 3D scene" aria-describedby="gesture"></canvas>
+<header>
+  <a href="forma.html" class="brand" aria-label="Forma home"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g fill="currentColor"><ellipse id="petal" rx="6" ry="23"/><use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(144)"/></g></svg>Forma</a>
+  <div class="title">A Universe Written in Mathematics</div>
+  <div class="tools">
+    <button id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path id="motion-icon" d="M8 5v14M16 5v14"/></svg></button>
+    <button id="look"><svg viewBox="0 0 24 24"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3 10 21"/></svg>Inside the model</button>
+  </div>
+</header>
+<main>
+  <section id="story">
+    <div class="index"><span id="number">01</span><i></i>05</div>
+    <h1 aria-live="polite">The Sun</h1>
+    <p id="summary">A churning field of heat lights the surface and launches the solar wind.</p>
+    <div class="control">
+      <label for="level" id="parameter">Solar wind</label><output for="level" id="value"></output>
+      <input id="level" type="range" step=".01">
+    </div>
+    <button id="next"><span>Pull back to orbit</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </section>
+  <div id="hint"><svg viewBox="0 0 24 24"><path d="m6 3 13 9-6 1 3 6-3 1.5-3-6L6 19Z"/></svg><span id="gesture"></span></div>
+  <p id="failure" role="alert" hidden></p>
+</main>
+<nav aria-label="Chapters">
+  <button data-key="sun" aria-pressed="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5 5l3 3m16 16 3 3M5 27l3-3M24 8l3-3"/></svg>Sun</button>
+  <button data-key="gravity"><svg viewBox="0 0 32 32"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="15" ry="6"/><circle cx="16" cy="16" r="3"/><circle cx="24" cy="11" r="1.8" fill="currentColor"/></g></svg>Gravity</button>
+  <button data-key="metal"><svg viewBox="0 0 32 32"><path d="M16 2c-2 5-10 12-10 18a10 10 0 0 0 20 0c0-6-8-13-10-18Zm-5 17q-1 5 4 6"/></svg>Metal</button>
+  <button data-key="charge"><svg viewBox="0 0 32 32"><path d="M19 1 6 18h9l-2 13 13-18H16Z"/></svg>Charge</button>
+  <button data-key="flow"><svg viewBox="0 0 32 32"><path d="M2 11c7 0 6-6 14-2s7 4 14 0M2 18c7 0 6-6 14-2s7 4 14 0M2 25c7 0 6-6 14-2s7 4 14 0"/></svg>Flow</button>
+</nav>
+<dialog aria-labelledby="chapter">
+  <div class="dialog-top"><strong id="chapter"></strong><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <p id="explanation"></p>
+  <div class="formula"></div>
+  <div class="code-head"><span>Forma &nbsp;/&nbsp; JavaScript</span><button id="copy">Copy recipe</button></div>
+  <pre tabindex="0"></pre>
+  <a href="https://github.com/0xRampey/forma" target="_blank" rel="noopener">Explore Forma on GitHub ↗</a>
+</dialog>
+<noscript>Enable JavaScript to explore the interactive scenes.</noscript>
+<script type="module" src="../src/universe/player.ts"></script>
+</body>
+</html>

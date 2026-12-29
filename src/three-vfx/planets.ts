@@ -83,7 +83,7 @@ void main(){
   color=mix(color,core,spot*(1.-smoothstep(.72,1.,d)));
   float mu=max(0.,dot(n,v));
   float day=smoothstep(-.17,.86,dot(n,key));
-  float t=-n.y*flatten/key.y;
+  float t=abs(key.y)<.00001?0.:-n.y*flatten/key.y;
   float eclipse=t>0.?density(length(n.xz+t*key.xz))*rings:0.;
   float rim=pow(1.-mu,3.);
   vec3 col=color*(.022+day*1.25*(1.-.94*eclipse))*(.7+.3*mu);
@@ -97,8 +97,8 @@ void main(){
   col+=vec3(.065,.18,.39)*pow(rim,2.)*(1.-day);
   gl_FragColor=vec4(col,1.);
 }`}
-export function planet(o:{palette?:string[];tilt?:number;storm?:boolean|number;rings?:boolean;speed?:number;flatten?:number;field?:import('forma').Field},radius:number){
-  const group=new T.Group()
+export function planet(o:NonNullable<Parameters<typeof import('forma').fx.planet>[0]> & {palette?:string[];rings?:boolean;flatten?:number},radius:number){
+  const group=new T.Group(), inverse=new T.Quaternion()
   const [low,mid,high]=o.palette??['#653422','#d78e59','#fff1cd']
   const uniforms={clock:{value:0},key:{value:new T.Vector3(-.8,.47,.66).normalize()},
     flatten:{value:o.flatten??.94},rings:{value:o.rings?1:0},storm:{value:o.storm?1:0},
@@ -120,5 +120,11 @@ export function planet(o:{palette?:string[];tilt?:number;storm?:boolean|number;r
       uniforms.key.value.set(-.74,-.34,.91).normalize()
       group.rotation.x=.18*Math.sin(.43*t)
     }else uniforms.key.value.set(-.59,.36,.94).normalize()
+    // The disk and the globe sample one light direction in local coordinates.
+    if(o.lightPosition){
+      const key=uniforms.key.value.fromArray(o.lightPosition).sub(center)
+      if(key.lengthSq()<1e-10)key.set(0,0,1)
+      key.normalize().applyQuaternion(inverse.copy(group.quaternion).invert())
+    }
   }}
 }

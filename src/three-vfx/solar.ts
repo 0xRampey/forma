@@ -181,6 +181,12 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
     uniforms.turbulence.value=o.turbulence??defaults.turbulence
     uniforms.spread.value=o.spread??defaults.spread
     uniforms.height.value=o.height??defaults.height
+    if(loops){
+      // Live coordinates keep an interactive arch rooted at the picked surface point.
+      uniforms.longitude.value=o.longitude??defaults.longitude
+      uniforms.latitude.value=o.latitude??defaults.latitude
+      uniforms.opacity.value=o.opacity??defaults.opacity
+    }
     if(loops&&o.magnet){
       const {x,y}=o.magnet
       const amplitude=Math.min(1,Math.hypot(x,y))

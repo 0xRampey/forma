@@ -32,6 +32,16 @@ The SDK and showcase use TypeScript. Vite transforms source modules during devel
 
 Visit `/forma.html?view=arc-forge` on that server, or select **Arc Forge** on the homepage. Compare the bare electrodes with the arc mounted in the same Three.js group. Pause and toggle gravity, drag and cooling to isolate each change at the same instant. **Download HTML** saves the scene and current recipe for offline use.
 
+## A Universe Written in Mathematics
+
+Open [the interactive tour](https://0xrampey.github.io/forma/universe.html) or `/universe.html` in development. Drag on the star, pull back to the planetary system and change stellar mass. Use **Inside the model** to see how the scene works and copy its JavaScript module with the current controls. The module exposes `input` and `plan`. The host supplies a Three.js scene, camera, renderer and animation loop. See [the player](../src/universe/player.ts) for camera framing, pointer bindings and color management.
+
+- Set `fx.planet({lightPosition: [0, 0, 0]})` to light a moving planet and its rings from a point in the same coordinate system. Omitting the option retains studio lighting.
+- Give `fx.plasma()` getters for `longitude`, `latitude`, `height` and `opacity` to move and fade an arch without rebuilding its geometry. Angles are radians.
+- Gravity uses fixed steps and softened central attraction. The Sun, metal and electrical channel are procedural approximations. Flow uses the two-dimensional fluid solver. Copying a recipe captures the controls. Running positions, prior strokes and accumulated fluid state stay in the player.
+
+Read the [orbit timing comparison](../tools/orbit-benchmark/README.md) for a local CPU and GPU experiment.
+
 ## See what's possible
 
 <img src="../public/forma/ferro.jpg" alt="Chrome ferrofluid" width="32%"> <img src="../public/forma/prism.jpg" alt="Refractive typography" width="32%"> <img src="../public/forma/fusion.jpg" alt="Magnetic solar glass" width="32%">

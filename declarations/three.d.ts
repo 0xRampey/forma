@@ -127,7 +127,7 @@ export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer &
   spacetime(options?:{stars?:number}):Pick<Layer,'follow'>
   blackHole(options?:BlackHoleOptions):Pick<Layer,'follow'> & {fedBy(id:string):Layer}
   plasma(options?:Plasma & {strength?:number}):Layer & {shedFrom(id:string):Layer}
-  planet(options?:OpenOptions & {tilt?:number;storm?:boolean|number;speed?:number;field?:Field}):Layer
+  planet(options?:OpenOptions & {lightPosition?:[number,number,number];tilt?:number;storm?:boolean|number;speed?:number;field?:Field}):Layer
   particles(options?:OpenOptions & {count?:number;trail?:number;lifetime?:number;speed?:number;heat?:number;drag?:number;gravity?:number;width?:number;opacity?:number;curl?:number}):Particles
   tracers(options?:OpenOptions):Layer & {attractedTo(id:string):Layer}
   noise(scale?:number):Noise

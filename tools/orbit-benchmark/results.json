@@ -1,0 +1,184 @@
+{
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 14,
+    "platform": "darwin",
+    "arch": "arm64",
+    "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "chrome": "159.0.8154.113",
+    "sourceStep": "function step(p, v, mu, dt){\n  const kick=()=>{\n    const r2=p.lengthSq()+.0025\n    v.addScaledVector(p,-.5*dt*mu/(r2*Math.sqrt(r2)))\n  }\n  kick()\n  p.addScaledVector(v,dt)\n  kick()\n}\n"
+  },
+  "method": {
+    "cpu": "120 steps per trial; 1 warmup + 5 measured trials; resets outside timer; f64; no rendering",
+    "gpu": "2 compute steps plus one 512x512 additive point render per frame; 10 warmup + 60 measured frames, WebGL synchronous 1px readback / WebGPU queue completion each frame; f32; excludes state readback/compile; GPU API elapsed latency, not GPU timestamp",
+    "gpuCaveat": "Both APIs draw 1px points; API shader paths differ. No language inference. Browser headless no presentation/vsync."
+  },
+  "results": [
+    {
+      "particles": 2600,
+      "cpu": {
+        "threeVector3": {
+          "medianMs": 4.900000095367432,
+          "minMs": 3.9000000953674316,
+          "maxMs": 5.200000047683716,
+          "msPer120HzStep": 0.04083333412806193,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 6.896657731128955e-17
+          }
+        },
+        "packedJS": {
+          "medianMs": 8.700000047683716,
+          "minMs": 8.5,
+          "maxMs": 8.799999952316284,
+          "msPer120HzStep": 0.0725000003973643,
+          "differenceAfter120Steps": {
+            "maxAbs": 0,
+            "rms": 0
+          }
+        },
+        "packedSqrt": {
+          "medianMs": 2,
+          "minMs": 1.8999998569488525,
+          "maxMs": 2,
+          "msPer120HzStep": 0.016666666666666666,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 6.896657731128955e-17
+          }
+        },
+        "rustWasm": {
+          "medianMs": 21,
+          "minMs": 20.90000009536743,
+          "maxMs": 21.90000009536743,
+          "msPer120HzStep": 0.175,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.5543122344752192e-15,
+            "rms": 4.07326748317718e-17
+          }
+        },
+        "rustSqrt": {
+          "medianMs": 0.9000000953674316,
+          "minMs": 0.8999998569488525,
+          "maxMs": 1.1000001430511475,
+          "msPer120HzStep": 0.007500000794728597,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 6.896657731128955e-17
+          }
+        }
+      },
+      "webgl2": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "medianMs": 0.2999999523162842,
+        "minMs": 0.09999990463256836,
+        "maxMs": 1.3000001907348633,
+        "differenceAfter120Steps": {
+          "maxAbs": 0.0000034189037365628394,
+          "rms": 5.916972684057902e-7
+        },
+        "glError": 0
+      },
+      "webgpu": {
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false
+        },
+        "medianMs": 0.2999999523162842,
+        "minMs": 0.09999990463256836,
+        "maxMs": 0.7999999523162842,
+        "differenceAfter120Steps": {
+          "maxAbs": 0.0000034189037365628394,
+          "rms": 5.916972684057902e-7
+        },
+        "errors": []
+      }
+    },
+    {
+      "particles": 26000,
+      "cpu": {
+        "threeVector3": {
+          "medianMs": 28.59999990463257,
+          "minMs": 26.90000009536743,
+          "maxMs": 31.09999990463257,
+          "msPer120HzStep": 0.23833333253860473,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 7.157560895514462e-17
+          }
+        },
+        "packedJS": {
+          "medianMs": 106.09999990463257,
+          "minMs": 99.70000004768372,
+          "maxMs": 116.89999985694885,
+          "msPer120HzStep": 0.884166665871938,
+          "differenceAfter120Steps": {
+            "maxAbs": 0,
+            "rms": 0
+          }
+        },
+        "packedSqrt": {
+          "medianMs": 30.5,
+          "minMs": 28.899999856948853,
+          "maxMs": 31.199999809265137,
+          "msPer120HzStep": 0.25416666666666665,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 7.157560895514462e-17
+          }
+        },
+        "rustWasm": {
+          "medianMs": 453.7000000476837,
+          "minMs": 407.59999990463257,
+          "maxMs": 469.59999990463257,
+          "msPer120HzStep": 3.7808333337306976,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 4.201027296514816e-17
+          }
+        },
+        "rustSqrt": {
+          "medianMs": 18.5,
+          "minMs": 18.399999856948853,
+          "maxMs": 18.600000143051147,
+          "msPer120HzStep": 0.15416666666666667,
+          "differenceAfter120Steps": {
+            "maxAbs": 1.7763568394002505e-15,
+            "rms": 7.157560895514462e-17
+          }
+        }
+      },
+      "webgl2": {
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version)",
+        "medianMs": 0.7000000476837158,
+        "minMs": 0.5,
+        "maxMs": 2,
+        "differenceAfter120Steps": {
+          "maxAbs": 0.000003824307032385121,
+          "rms": 5.885641496780463e-7
+        },
+        "glError": 0
+      },
+      "webgpu": {
+        "adapter": {
+          "vendor": "apple",
+          "architecture": "metal-3",
+          "device": "",
+          "description": "",
+          "isFallbackAdapter": false
+        },
+        "medianMs": 0.5999999046325684,
+        "minMs": 0.2999999523162842,
+        "maxMs": 1.9000000953674316,
+        "differenceAfter120Steps": {
+          "maxAbs": 0.000003824307032385121,
+          "rms": 5.885641496780463e-7
+        },
+        "errors": []
+      }
+    }
+  ]
+}

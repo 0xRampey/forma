@@ -5,7 +5,7 @@ import {defineConfig} from 'vite'
 const pages = [
   'materials','films','studies','components','glasshouse','bay','iris','silk','type','forma',
   'fusion','prism','ferro','supernova','mandelbulb','mandelbrot','phenomena',
-  'reaction','tide','flow','index'
+  'reaction','tide','flow','universe','index'
 ]
 const path = (relative:string) => decodeURIComponent(new URL(relative,import.meta.url).pathname)
 export default defineConfig(({mode}) => ({
