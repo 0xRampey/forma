@@ -8,16 +8,16 @@ import {element as $} from './dom'
 const modes=[...document.querySelectorAll<HTMLButtonElement>('[data-mode]')]
 const groups={
   Space:['solar','saturn','earth','jupiter','orrery','tidal'],
-  Energy:['lightning','arc','caldera','fire','fountain','conduit'],
+  Energy:['lightning','arc','caldera','fire','fountain'],
   Organic:['jelly','silk','gaia','opal','bloom'],
-  Ice:['frost','zero','crown','garden','ice','seal']
+  Ice:['frost','zero','crown','garden','ice']
 }
 const category=new Map(Object.entries(groups).flatMap(([name,ids])=>ids.map(id=>[id,name])))
-const order=['solar','lightning','jelly','crown',...Object.keys(studies)]
+const order=['tidal','solar','lightning','jelly','crown',...Object.keys(studies)]
 for(const id of new Set(order)){
   const [name,description]=studies[id as keyof typeof studies]
   const link=document.createElement('a')
-  link.href='components.html?recipe='+id
+  link.href=id==='tidal'?'?view=tidal':'components.html?recipe='+id
   link.dataset.group=category.get(id)
   link.title=description
   link.innerHTML='<img loading="lazy" width="540" height="348" alt="" src="catalog/'+id+'.jpg"><span>'+name+'</span>'

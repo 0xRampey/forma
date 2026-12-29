@@ -8,6 +8,7 @@ import {supernova,novaParts} from './nova.ts'
 import {fireLayer,checkFire} from './fire.ts'
 import {tracers} from './gravity.ts'
 import {eruption} from './eruption.ts'
+import {transfer} from './transfer.ts'
 import {accretion} from './accretion.ts'
 import {trail} from './trail.ts'
 import * as T from 'three'
@@ -51,6 +52,7 @@ function component(type:string,options:LayerOptions={},relation='follow',refs:st
   for(const key of relations)def[key]=(...ids:string[])=>component(type,options,key,ids)
   for(const key of ['material','tighten','shatter','freeze'])def[key]=(value:unknown)=>component(type,{...options,[key]:value},relation,refs)
   if(type==='mesh')def.deform=(field:import('forma').Field,amount=.1)=>component(type,{...options,field,amount},relation,refs)
+  if(type==='star')def.pulledBy=(id:string)=>component(type,options,'pull',[id])
   if(type==='tracers')def.attractedTo=(id:string)=>component(type,options,'follow',[id])
   if(type==='particles'){
     def.emitFrom=(id:string)=>component(type,options,'follow',[id])
@@ -160,6 +162,18 @@ export function orderComponents(parts:Part[],anchors:Set<string>){
   function visit(p:Part){
     if(busy.has(p))throw Error('Circular reference '+p.options.id)
     if(seen.has(p))return
+    if(p.relation==='pull'&&byId.get(p.refs[0])?.type!=='gravity')throw Error('Stellar tides require a gravity field')
+    if(p.type==='star'&&p.relation==='pull'){
+      const {binding=.55,radius=1.5}=p.options
+      if(![binding,radius].every(Number.isFinite)||binding<=0||radius<=0)
+        throw RangeError('Stellar binding and radius must be positive')
+    }
+    if(p.type==='stream'&&byId.get(p.refs[0])?.type==='star'&&byId.get(p.refs[1])?.type==='gravity'){
+      const star=byId.get(p.refs[0])!
+      if(star.relation!=='pull'||star.refs[0]!==p.refs[1])throw Error('Stream and star must share the same gravity field')
+      const {spin=.7,strength=1}=p.options
+      if(!Number.isFinite(spin)||spin<0||spin>1||!Number.isFinite(strength)||strength<0)throw RangeError('Invalid transfer spin or strength')
+    }
     if(p.type==='tracers'&&byId.get(p.refs[0])?.type!=='gravity')throw Error('Tracers require a gravity field')
     if(p.type==='trail'&&(p.relation!=='follow'||typeof byId.get(p.refs[0])?.options.motion!=='function'))
       throw Error('Trail requires a moving component via follow')
@@ -230,7 +244,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
   const {type,options:o,relation}=part
   const [a,b]=refs as Array<Anchor & {type:string;options:LayerOptions;time:number}>,center=point(),offset=new T.Vector3(...(o.position??[0,0,0]))
   const obj=new T.Group(), count=o.count??(type==='chain'?54:72)
-  const radius=o.radius??({fire:.96,ice:2.5,lightning:3}[type]??a?.radius??1.5)
+  const radius=o.radius??({fire:.96,ice:2.5,lightning:3}[type]??(relation==='pull'?undefined:a?.radius)??1.5)
   const hue=new T.Color(o.color??'#74faff')
   const helper=new T.Object3D(),p=point(),q=point(),axis=point(),xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0)
   const effects:(()=>void)[]=[]
@@ -302,6 +316,10 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
     const layer=eruption(type,o,radius)
     add(layer.mesh)
     animate(()=>layer.update(center,t,fade))
+  }else if(type==='stream'&&a.type==='star'&&b.type==='gravity'){
+    const layer=transfer(o,a,b)
+    add(layer.mesh)
+    animate(()=>layer.update(t,fade))
   }else if(['horizon','disk','stream'].includes(type)){
     const layer=accretion(type,o,radius,a,b)
     add(layer.group)
@@ -319,7 +337,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
     add(layer.group)
     animate(()=>layer.update(center,t,fade))
   }else if(type==='star'||type==='plasma'){
-    const layer=solarLayer(type,o,radius)
+    const layer=solarLayer(type,o,radius,relation==='pull'?a:undefined)
     add(layer.group)
     animate(()=>layer.update(center,t,fade))
   }else if(['ribbon','bell','streamers'].includes(type)){
@@ -479,7 +497,8 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
   return {type,options:o,object:obj,center,radius,sample,get effectiveFade(){return fade},get time(){return t},get pulse(){return pulse},update(time,amount){
     t=Math.max(0,time-(o.delay??0))
     fade=amount*((type==='fire'||type==='lightning')&&!o.delay?1:smooth(t/.32))
-    center.copy(a?.center??pointZero).add(offset)
+    if((relation==='pull'||type==='gravity')&&o.position)offset.fromArray(o.position)
+    center.copy(relation==='pull'?pointZero:a?.center??pointZero).add(offset)
     if(b)center.lerp(b.center,.5)
     if(o.motion)o.motion(t,center)
     if(o.scale)fade*=Math.max(0,o.scale(t))

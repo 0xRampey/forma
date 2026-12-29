@@ -3,7 +3,7 @@ export const studies={
   frost:["Ice","A frost field, growing crystals and a veil of mist. Open Elements to shatter the ice."],
   fire:["Fire","Orbit the volumetric flame or open Elements to compare styles."],
   caldera:['Caldera','Molten rock arcs over the crater. Hot ash rises and cools as lava flows down the ridges.'],
-  tidal:['Tidal capture','Gravity stretches 16,000 particles into a stream. The closest particles fall in first.'],
+  tidal:['Tidal Capture','Gravity stretches the Sun and pulls hot gas into a black hole’s disk.'],
   orrery:['Orrery','Three worlds travel at different speeds. Their trails trace the same orbit equations that move them.'],
   fountain:['Gold rain','Sparks rise in a cone, slow under drag and gravity, then cool as they fall.'],
   arc:['Arc bloom','Sparks leave a branching discharge, cool from white to amber and fall. Drag to see their paths in depth.'],
@@ -19,7 +19,5 @@ export const studies={
   zero:['Absolute Zero','A floating drop freezes from the inside. Its shell splits apart, leaving a single blue spark.'],
   ice:['Winter’s eye','A band of ice grows around a dark sphere. Orbit the scene to see the shards emerge on the far side.'],
   crown:['Glacial crown','Frost spreads across the floor. A veil rises inside the ring as the ice fractures.'],
-  seal:['Crystal seal','A spectral chain tightens around the core. Crystals grow along its links until the seal breaks.'],
-  conduit:['Live wire','Two moving anchors pull the chain taut. Electrical filaments sample the same curve as the links.'],
   garden:['Frost bloom','Frost spreads across the floor. Crystals emerge behind its edge and climb a spiral.']
 }

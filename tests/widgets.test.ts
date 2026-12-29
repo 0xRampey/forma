@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest'
-import {Scene} from 'three'
+import {Scene, Group} from 'three'
 import {fx} from 'forma'
 import {controls,defaults,restoreControls,studyRecipe,type Widget} from '../src/widgets'
 import {recipeText} from '../src/widget-code'
@@ -47,7 +47,7 @@ it('validates custom particle trail parameters',()=>{
 // Execute only this project's generated snippets with a recording mount.
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor
 const snapshot=plan=>JSON.parse(JSON.stringify(plan.layers))
-for(const id of ['sun','metal','jupiter','black-hole','arc-forge'] as const){
+for(const id of ['sun','metal','jupiter','black-hole','tidal','arc-forge'] as const){
   it('copies the live '+id+' parameters as executable JavaScript',async()=>{
     const settings=defaults()
     for(const [key,spec] of Object.entries(controls[id]))settings[id][key]=spec.min
@@ -55,9 +55,14 @@ for(const id of ['sun','metal','jupiter','black-hole','arc-forge'] as const){
     const arc=id==='arc-forge'?arcRecipe(fx,{gravity:true,drag:true,cooling:true},settings[id]):undefined
     const code=arc?.code??recipeText(id,settings)
     const adapter=id==='black-hole'?babylon:fx
-    const record={...adapter,compose:(...parts)=>({mount:()=>adapter.compose(...parts)})}
+    const object=new Group()
+    const record={...adapter,compose:(...parts)=>({mount:()=>{
+      const plan=adapter.compose(...parts)
+      return id==='tidal'?{layers:plan.layers,object}:plan
+    }})}
     const run=new AsyncFunction('fx','scene','rig',code.replace(/^import .*$/m,'').split('// In your Three.js')[0]+'\nreturn '+(arc?'arc':id==='black-hole'?'hole':'effect'))
     const copied=await run(record,{}, {})
+    if(id==='tidal')expect(object.rotation.toArray()).toEqual([.54,0,-.205,'ZXY'])
     if(id==='black-hole')expect(copied.toJSON()).toEqual(blackHole(settings[id]).toJSON())
     else if(id==='arc-forge'){
       const scene=new Scene()

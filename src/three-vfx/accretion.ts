@@ -102,6 +102,9 @@ export function accretion(type:string,o:Record<string,any>,radius:number,a:Recor
   }
   return {group,update(center:import('three').Vector3,t:number,fade:number){
     uniforms.clock.value=t*(o.speed??1)
+    if(type==='disk'&&a?.type==='gravity'){
+      uniforms.clock.value*=Math.sqrt((a.options.mu??12)/radius**3)/1.8
+    }
     uniforms.power.value=(o.strength??1)*fade
     if(type==='stream'){
       uniforms.start.value.copy(a.center)

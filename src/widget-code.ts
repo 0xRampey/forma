@@ -20,6 +20,22 @@ const hole = fx.compose(
   }
   const header="import { fx } from 'forma'\n\n"
   const loop='\n\n// In your Three.js render loop, with dt in seconds\neffect.update(dt)'
+  if(name==='tidal'){
+    const {mu,distance,spin}=settings.tidal
+    return header+`const d = ${distance} / 2
+const effect = await fx.compose(
+  fx.gravity({id:'well', radius:.74, mu:${mu},
+    position:[d-.18,0,0]}),
+  fx.star({id:'sun', radius:1.17, spin:.12,
+    position:[-d-.18,0,0]}).pulledBy('well'),
+  fx.plasma({longitude:2.92, latitude:-.27,
+    height:.32}).follow('sun'),
+  fx.horizon().follow('well'),
+  fx.disk({strength:.74}).follow('well'),
+  fx.stream({spin:${spin}}).connect('sun','well')
+).mount(scene)
+effect.object.rotation.set(.54, 0, -.205, 'ZXY')`+loop
+  }
   if(name==='sun'){
     const {spin,height,turbulence,wind}=settings.sun
     return header+`const turbulence = ${turbulence}

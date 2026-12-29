@@ -22,7 +22,7 @@ npm run dev
 
 Open `/materials.html` on the Vite server to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-The homepage has five live widgets. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
+The homepage has six live widgets. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal, Tidal Capture and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
 
 [Try the Sun with solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). A particle layer attached to a star with `.emitFrom('sun')` samples the same procedural heat field as the surface at the time of emission. Hotter regions launch brighter, faster particles. Surface turbulence also drives the spread of both plasma loops. This is a visual model. Width scales the default trail width, opacity ranges from 0 to 1, and curl adds an angle of `curl * age²` radians around the emitter's Y axis.
 
@@ -39,7 +39,7 @@ Open these paths on the running development server.
 | Showcase | What to try | Path |
 | --- | --- | --- |
 | Sun | Orbit the plasma loops as they rise from the surface | `/components.html?recipe=solar` |
-| Black hole | Watch gravity stretch a star into a stream of particles | `/components.html?recipe=tidal` |
+| Tidal Capture | Change the separation to start and stop plasma transfer | `/forma.html?view=tidal` |
 | Jupiter | Follow the Great Red Spot through turbulent cloud bands | `/components.html?recipe=jupiter` |
 | Ferrofluid | Pull liquid metal toward the pointer | `/ferro.html` |
 | Prism | Refract text through a moving lens | `/prism.html` |
@@ -133,11 +133,11 @@ The following stage examples use the workspace import `forma/stage`. Run them in
 import { fx, spellStage } from 'forma/stage'
 
 const effect = fx.compose(
-  fx.timeline({seconds: 6}),
-  fx.orb({id: 'core', position: [0, 2, 0]}),
-  fx.chain({id: 'seal', count: 26}).wrap('core').tighten(2),
-  fx.crystal({delay: 2}).growFrom('seal'),
-  fx.filaments({delay: 3}).follow('seal'),
+  fx.gravity({id: 'well', position: [1.82, 3, 0], mu: 20, radius: .74}),
+  fx.star({id: 'sun', position: [-2.18, 3, 0], radius: 1.17}).pulledBy('well'),
+  fx.horizon().follow('well'),
+  fx.disk().follow('well'),
+  fx.stream({spin: .7}).connect('sun', 'well')
 )
 
 const stage = spellStage(document.querySelector('canvas'))
@@ -320,11 +320,13 @@ equivalent with distances measured in canvas pixels.
 
 ### Tidal capture and Caldera
 
-Open `/?recipe=tidal` for a stellar encounter. A gravity field inherits its
-capture radius from the horizon. Every tracer advances independently at 90
-steps per simulated second in the field's local space, with softened Newtonian
-gravity and drag. The simulation omits self-gravity and fluid collisions.
-The disk and lensing are artistic shaders.
+[Tidal Capture](https://0xrampey.github.io/forma/?view=tidal) uses one gravity field for the star, disk and stream. At the default separation, lower **Gravity** to 4 to halt transfer. Raise it to 20 and change **Orbital speed** to bend the flow.
+
+- `fx.star({id: 'sun', binding: .55}).pulledBy('well')` preserves the star's own position. The difference in gravitational acceleration at the near surface and center stretches the star along their shared axis. Higher binding resists this deformation.
+- `fx.stream({spin: .7}).connect('sun', 'well')` samples that surface. Spin ranges from 0 to 1 and sets sideways launch speed as a fraction of local circular speed. The solver integrates 112 paths by default, using inverse-square gravity and drag near the disk. Changes to separation, spin or gravity rebuild those trajectories. Between changes the shader carries the star's heat down the stream using time of flight.
+- `fx.horizon().follow('well')` and `fx.disk().follow('well')` share the capture radius. The disk rotates faster near its inner edge.
+
+This steady-flow illustration holds both bodies in place and replenishes the star. The bulge, overflow threshold and light bending are visual approximations. It omits fluid collisions and relativistic dynamics.
 
 ### Chain field operations and custom GLSL
 
@@ -338,7 +340,7 @@ Pass the same heat node as `field: heat` to a disk and tracers. Each step edits 
 local float named `value`. The scalar graph supplies `q` (local coordinates),
 `clock` (seconds) and `cloud` (the host's noise or particle seed). Steps run in
 order. Use trusted GLSL only. This does not parse, sandbox or combine entire
-shader programs. See the [working recipe](../src/three-vfx/recipes.ts).
+shader programs.
 
 Open `/?recipe=caldera` for two particle populations over a procedural volcano.
 The ash plume combines instanced camera-facing sheets with an animated field.

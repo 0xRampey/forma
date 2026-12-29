@@ -12,7 +12,8 @@ export default defineConfig(({mode}) => ({
   base: './',
   publicDir: path('./public'),
   server: {fs:{allow:[path('./')]}},
-  resolve: {alias:[{find:/^forma$/,replacement:path('./src/three-vfx/three.ts')}]},
+  // In dev, the example HTML resolves ../src at the server root.
+  resolve: {alias:[{find:/^\/src\//,replacement:path('./src/')},{find:/^forma$/,replacement:path('./src/three-vfx/three.ts')}]},
   plugins:[formaExport()],
   build:{
     outDir:path('./dist'),emptyOutDir:true,target:'es2022',

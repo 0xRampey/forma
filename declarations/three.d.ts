@@ -80,7 +80,7 @@ export interface Particles extends Layer {
   cooling(heat:number):this
 }
 interface Ferro extends Layer {readonly type:'ferrofluid'}
-interface Star extends Options {color?:ColorRepresentation;speed?:number;spin?:number;turbulence?:number;stretch?:(time:number)=>number}
+interface Star extends Options {binding?:number;color?:ColorRepresentation;speed?:number;spin?:number;turbulence?:number;stretch?:(time:number)=>number}
 interface Plasma extends Star {magnet?:Magnet;count?:number;height?:number;latitude?:number;longitude?:number;span?:number;spread?:number;width?:number;twist?:number;opacity?:number}
 export interface Binding {readonly kind:'binding'}
 export const noiseGLSL:string
@@ -96,7 +96,7 @@ export interface CustomInstance {
   dispose?():void
 }
 type Input=CustomLayer|Binding|Composition|Timeline|Simulation|Layer|readonly Input[]
-type Experimental='lightning'|'ice'|'fire'|'gravity'|'volcano'|'plume'|'horizon'|'disk'|'stream'|'trail'|'earth'|'discharge'|'ribbon'|'bell'|'streamers'|'chain'|'crystal'|'growth'|'surface'|'volume'|'shatter'|'filaments'|'path'|'frostField'|'frostVeil'
+type Experimental='lightning'|'ice'|'fire'|'gravity'|'volcano'|'plume'|'horizon'|'disk'|'trail'|'earth'|'discharge'|'ribbon'|'bell'|'streamers'|'chain'|'crystal'|'growth'|'surface'|'volume'|'shatter'|'filaments'|'path'|'frostField'|'frostVeil'
 type OpenOptions=Options & Record<string,unknown>
 export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer & {material(value:string|Function):Layer}> &
   Record<'supernova'|'collapsingStar'|'shockwave'|'polarJets'|'ejecta',(options?:Options & {energy?:number;heat?:number;star?:boolean;shock?:boolean;jets?:boolean;debris?:boolean})=>Layer> & {
@@ -113,7 +113,8 @@ export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer &
   mesh(geometry:Geometry,options?:Options & {magnet?:Magnet;material?:Material|FinishName}):Mesh
   ferrofluid(options?:Options & {magnet?:Magnet;strength?:number;peaks?:number;speed?:number;color?:ColorRepresentation}):Ferro
   lens(options:Options & {source:Texture;surface?:Ferro;dispersion?:number;bend?:number}):Layer
-  star(options?:Star):Layer
+  star(options?:Star):Layer & {pulledBy(id:string):Layer}
+  stream(options?:OpenOptions & {count?:number;spin?:number;strength?:number;color?:ColorRepresentation}):Layer
   plasma(options?:Plasma):Layer
   planet(options?:OpenOptions & {tilt?:number;storm?:boolean|number;speed?:number;field?:Field}):Layer
   particles(options?:OpenOptions & {count?:number;trail?:number;lifetime?:number;speed?:number;heat?:number;drag?:number;gravity?:number;width?:number;opacity?:number;curl?:number}):Particles

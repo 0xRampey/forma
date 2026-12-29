@@ -9,7 +9,7 @@ let playing=true,rate=1,last=0,ready=false
 async function show(key:string){
   const id=key as keyof typeof studies
   ready=false
-  stage.view(...({lightning:[1.9,.15,-.35,false],fire:[2.5,.12,1.25,false],frost:[1.6,.19,.8,false],caldera:[1.1,.19,3.55,false],tidal:[1.29,.5,3,false],orrery:[1.09,.48,3,false],fountain:[1.32,.17,2,false],arc:[1.36,.13,3,false],earth:[1.58,.22,3,false],saturn:[1.5,.31,3,false],jupiter:[1.56,.15,3,false],gaia:[1.57,.21,3,false],opal:[1.57,.21,3,false],bloom:[1.57,.21,3,false],solar:[1.52,.21,3.32,false],silk:[1.69,.31,3],jelly:[1.65,.13,3.28],zero:[1.69,.21,2.7],ice:[1.65,.24,2.8],crown:[1.32,.47,1.45],seal:[1.85,.24,2.45],conduit:[1.07,.26,2.7],garden:[1.15,.55,1.6]} satisfies Record<typeof id,Parameters<typeof stage.view>>)[id] as Parameters<typeof stage.view>)
+  stage.view(...({lightning:[1.9,.15,-.35,false],fire:[2.5,.12,1.25,false],frost:[1.6,.19,.8,false],caldera:[1.1,.19,3.55,false],tidal:[1.8,.45,3,false],orrery:[1.09,.48,3,false],fountain:[1.32,.17,2,false],arc:[1.36,.13,3,false],earth:[1.58,.22,3,false],saturn:[1.5,.31,3,false],jupiter:[1.56,.15,3,false],gaia:[1.57,.21,3,false],opal:[1.57,.21,3,false],bloom:[1.57,.21,3,false],solar:[1.52,.21,3.32,false],silk:[1.69,.31,3],jelly:[1.65,.13,3.28],zero:[1.69,.21,2.7],ice:[1.65,.24,2.8],crown:[1.32,.47,1.45],garden:[1.15,.55,1.6]} satisfies Record<typeof id,Parameters<typeof stage.view>>)[id] as Parameters<typeof stage.view>)
   for(const button of document.querySelectorAll<HTMLButtonElement>('#titles button'))button.setAttribute('aria-pressed',String(button.value===id))
   const [title,description]=studies[id]
   $('h1').textContent=title
@@ -46,5 +46,5 @@ function frame(now:number){
   requestAnimationFrame(frame)
 }
 const id=new URLSearchParams(location.search).get('recipe')
-show(id&&Object.hasOwn(studies,id)?id:'seal')
+show(id&&Object.hasOwn(studies,id)?id:'solar')
 requestAnimationFrame(frame)

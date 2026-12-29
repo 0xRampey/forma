@@ -33,6 +33,8 @@ const sun = await fx.compose(
 
 Call `sun.update(deltaSeconds)` each frame and `sun.dispose()` when you're done.
 
+[Try Tidal Capture](https://0xrampey.github.io/forma/?view=tidal). Add a gravity field to the same scene with `fx.gravity({ id: 'well', mu: 20, radius: .74, position: [4, 0, 0] })`. Attach `.pulledBy('well')` to the star and add `fx.stream().connect('sun', 'well')` to trace the escaping plasma.
+
 ## Get started
 
 Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html?view=arc-forge` to remix an effect or download it as standalone HTML.

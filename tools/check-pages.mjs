@@ -42,8 +42,8 @@ try {
   assert.equal(await page.inputValue('#ranges input[name=wind]'),'0.75')
   await page.click('#reset')
   await page.waitForSelector('[data-mode=sun]')
-  assert.equal(await page.locator('#catalog a').count(),23)
-  for(const mode of ['sun','metal','black-hole','jupiter']){
+  assert.equal(await page.locator('#catalog a').count(),21)
+  for(const mode of ['sun','metal','black-hole','jupiter','tidal']){
     await page.click('[data-mode="'+mode+'"]')
     const canvas=await page.waitForSelector('[data-study="'+mode+'"][data-ready]')
     assert.equal(await page.locator('canvas:visible').count(),1)
@@ -97,7 +97,7 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
   await page.locator('#filters button').getByText('Ice',{exact:true}).click()
-  assert.equal(await page.locator('#catalog a:visible').count(),6)
+  assert.equal(await page.locator('#catalog a:visible').count(),5)
   await page.locator('#filters button').getByText('All',{exact:true}).click()
   await page.evaluate(()=>Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})))
   assert.equal(requests,0)

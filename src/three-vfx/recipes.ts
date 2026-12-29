@@ -1,26 +1,5 @@
 import {fx} from './index.ts'
 
-export function seal(){
-  return fx.compose(
-    fx.timeline({seconds:6}),
-    fx.orb({id:'core',position:[0,2.5,0],radius:1.72,color:'#3487ee'}),
-    fx.chain({id:'seal',count:26,tilt:-.95,speed:.72,gap:.28}).wrap('core').tighten(1.9).shatter({at:4.3}),
-    fx.crystal({count:34,size:.77,delay:1.65,duration:1.45}).growFrom('seal').shatter({at:4.3}),
-    fx.filaments({count:2,delay:2.8,jitter:.18}).follow('seal'),
-    fx.shatter({count:98,size:.33,delay:4.3,duration:0}).follow('core')
-  )
-}
-export function conduit(){
-  const drift=(side:number)=>(t:number,p:import('three').Vector3)=>{p.x=side*(3.3+Math.sin(t*1.1));p.y=2.7+side*Math.sin(t*1.65)}
-  return fx.compose(
-    fx.orb({id:'sun',radius:.82,color:'#ff701a',motion:drift(-1)}),
-    fx.orb({id:'moon',radius:.82,color:'#66ddff',motion:drift(1)}),
-    fx.chain({id:'bridge',count:17,sag:1.45}).connect('sun','moon').tighten(2.5),
-    fx.filaments({color:'#ff8943',count:3,jitter:.26}).follow('bridge'),
-    fx.volume({radius:1.6,color:'#ff560d'}).follow('sun'),
-    fx.volume({radius:1.6,color:'#36acff'}).follow('moon')
-  )
-}
 export function garden(){
   return fx.compose(
     fx.timeline({seconds:5}),
@@ -169,18 +148,14 @@ export function orrery(){
   )
 }
 export function tidal(){
-  const ripple = fx.shader('value = 0.5 + 0.5 * sin(value);')
-  const flare = fx.shader('value = 0.68 + 1.6 * pow(value, 5.0);')
-  const heat = fx.field.turbulence().mul(6)
-    .add(fx.field.x().mul(2)).add(fx.field.time().mul(-2))
-    .pipe(ripple, flare)
   return fx.compose(
-    fx.timeline({seconds:14}),
-    fx.horizon({id:'hole',position:[-1,3,0],radius:1.38}),
-    fx.disk({field:heat,tilt:-.12,pitch:-.18,strength:1.12}).follow('hole'),
-    fx.gravity({id:'pull',mu:12}).follow('hole'),
-    fx.tracers({field:heat,count:16000,radius:1.05,shear:.27,fadeAt:13,exposure:.135,width:.055,strength:.55,position:[5,.76,0],
-      velocity:[-.32,.55,-1.44],drag:.68}).attractedTo('pull')
+    fx.timeline({seconds:3600}),
+    fx.gravity({id:'well',position:[1.82,3,0],radius:.74,mu:20}),
+    fx.star({id:'sun',position:[-2.18,3,0],radius:1.17,spin:.12}).pulledBy('well'),
+    fx.plasma({longitude:2.92,latitude:-.27,height:.32}).follow('sun'),
+    fx.horizon().follow('well'),
+    fx.disk({strength:.74}).follow('well'),
+    fx.stream({spin:.7}).connect('sun','well')
   )
 }
 export function caldera(){

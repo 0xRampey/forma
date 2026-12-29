@@ -1,13 +1,16 @@
+import {tide,tidalBulge} from './transfer.ts'
 import {stellarActivity} from './warped-field.ts'
 import * as T from 'three'
 import {noiseGLSL} from './vendor/shaders/lib/noise.glsl.js'
 
 const sphereVertex=`
+uniform vec3 pull;
 varying vec3 local,eye;
 void main(){
   local=position;
   eye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
-  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  float facing=max(0.,dot(position,pull)/max(.00001,length(pull)));
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(position+pull*pow(facing,6.),1.);
 }`
 const photosphere=stellarActivity+`
 varying vec3 local,eye;
@@ -90,9 +93,10 @@ void main(){
   gl_FragColor=vec4(tint+vec3(.5,.43,.12)*base,power*opacity*(1.+base*2.));
 }`
 
-export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('forma').fx.plasma>[0]>,radius:number){
+export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('forma').fx.plasma>[0]>,radius:number,well?:{center:T.Vector3;radius:number;options:{mu?:number}}){
   const loops=type==='plasma',group=new T.Group()
-  const uniforms:Record<string,T.IUniform>={clock:{value:0},tint:{value:new T.Color(o.color??'#ff520b')}}
+  const pull=new T.Vector3(),up=new T.Vector3(0,1,0)
+  const uniforms:Record<string,T.IUniform>={pull:{value:pull},clock:{value:0},tint:{value:new T.Color(o.color??'#ff520b')}}
   const defaults={turbulence:1,span:.29,height:.55,spread:.18,width:.035,longitude:0,latitude:0,twist:1.4,opacity:.49}
   for(const [key,value] of Object.entries(defaults))uniforms[key]={value:o[key as keyof typeof defaults]??value}
   function add(geometry:import('three').BufferGeometry,vertexShader:string,fragmentShader:string,options={}){
@@ -120,6 +124,11 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
       group.scale.z/=Math.sqrt(k)
     }
     group.rotation.y=t*(o.spin??.025)
+    if(well){
+      const d=pull.subVectors(well.center,center).length()
+      const force=tide(d,radius,well.options.mu??12,o.binding??.55)
+      pull.normalize().applyAxisAngle(up,-group.rotation.y).multiplyScalar(tidalBulge(d,radius,well.radius,force)/radius)
+    }
     uniforms.turbulence.value=o.turbulence??defaults.turbulence
     uniforms.spread.value=o.spread??defaults.spread
     uniforms.height.value=o.height??defaults.height

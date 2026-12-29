@@ -26,7 +26,10 @@ export async function mountStudy(canvas:HTMLCanvasElement,name:Study,settings:Se
       magnet.set(active?x:.55*Math.cos(t*1.45),active?y:.44*Math.sin(t*1.45),.24)
       instance.update(t-previous)
       previous=t
-      instance.object.rotation.set(-y*.45,x*.8,0)
+      if(name==='tidal'){
+        camera.position.z=Math.max(7,11.4/camera.aspect)*(1+(settings.tidal.distance-4)*.11)
+        instance.object.rotation.set(.54-y*.4,x*.5,-.205,'ZXY')
+      }else instance.object.rotation.set(-y*.45,x*.8,0)
       renderer.render(scene,camera)
     },
     dispose(){instance.dispose();renderer.dispose()}

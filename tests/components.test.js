@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest'
 import {fx,ABILITIES} from 'forma/stage'
 import {Scene} from 'three'
-import {seal,conduit,garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.ts'
+import {garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera} from '../src/three-vfx/recipes.ts'
 
 describe('fx.compose',()=>{
   it('loads all 100 spell classes',async()=>{
@@ -14,7 +14,7 @@ describe('fx.compose',()=>{
     expect(()=>fx.compose(fx.orb({id:'a'}),fx.orb({id:'a'}))).toThrow(/duplicate/)
     expect(()=>fx.compose(fx.chain().connect('x'))).toThrow(/two anchors/)
   })
-  for(const demo of [seal,conduit,garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera])it(demo.name+' samples and releases all meshes',async()=>{
+  for(const demo of [garden,ice,crown,zero,silk,jelly,solar,bloom,gaia,opal,saturn,jupiter,earth,arc,fountain,orrery,tidal,caldera])it(demo.name+' samples and releases all meshes',async()=>{
     const ctx={scene:new Scene(),environment:{registerShadowCasterWithPatch(){}}}
     const {cast,links}=await demo().mount(ctx)
     cast.spawn()
