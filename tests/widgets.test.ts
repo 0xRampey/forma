@@ -47,7 +47,7 @@ it('validates custom particle trail parameters',()=>{
 // Execute only this project's generated snippets with a recording mount.
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor
 const snapshot=plan=>JSON.parse(JSON.stringify(plan.layers))
-for(const id of ['sun','metal','jupiter','black-hole','tidal','arc-forge'] as const){
+for(const id of ['sun','metal','jupiter','black-hole','tidal','disruption','arc-forge'] as const){
   it('copies the live '+id+' parameters as executable JavaScript',async()=>{
     const settings=defaults()
     for(const [key,spec] of Object.entries(controls[id]))settings[id][key]=spec.min
@@ -58,7 +58,7 @@ for(const id of ['sun','metal','jupiter','black-hole','tidal','arc-forge'] as co
     const object=new Group()
     const record={...adapter,compose:(...parts)=>({mount:()=>{
       const plan=adapter.compose(...parts)
-      return id==='tidal'?{layers:plan.layers,object}:plan
+      return id==='tidal'||id==='disruption'?{layers:plan.layers,object}:plan
     }})}
     const run=new AsyncFunction('fx','scene','rig',code.replace(/^import .*$/m,'').split('// In your Three.js')[0]+'\nreturn '+(arc?'arc':id==='black-hole'?'hole':'effect'))
     const copied=await run(record,{}, {})

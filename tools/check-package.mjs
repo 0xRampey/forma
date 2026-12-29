@@ -24,6 +24,17 @@ const ink=defineMaterial({name:'ink',shader:'vec3 shade(Surface s){return vec3(0
 const make=defineComposition({name:'ripples',parameters:{depth:.1},build:({depth})=>
   fx.compose(fx.mesh(knot()).deform(wave(),depth).material(chrome()))})
 const scene=new Scene()
+const tide=await fx.compose(
+  fx.gravity({id:'g',mu:20,radius:.76}),
+  fx.tides({id:'t',binding:.9}).follow('g'),
+  fx.star().follow('t'),
+  fx.plasma().shedFrom('t'),
+  fx.spacetime().follow('g'),
+  fx.blackHole({doppler:.8}).fedBy('t')
+).mount(scene)
+tide.update(7)
+if((tide.fields.get('t') as import('forma').TideState).mass!==0)throw Error('Tidal capture failed')
+tide.dispose()
 const halo=fx.define({name:'halo',parameters:{gain:1},build({gain}){
   const object=new Group()
   return {object,update({time,radius}){object.scale.setScalar(radius*gain*time)}}

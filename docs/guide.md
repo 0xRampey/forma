@@ -22,7 +22,7 @@ npm run dev
 
 Open `/materials.html` on the Vite server to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-The homepage has six live widgets. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal, Tidal Capture and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
+The homepage has six featured widgets. The gallery also links to the original steady-flow Tidal Capture. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal, Disruption, Tidal Capture and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
 
 [Try the Sun with solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). A particle layer attached to a star with `.emitFrom('sun')` samples the same procedural heat field as the surface at the time of emission. Hotter regions launch brighter, faster particles. Surface turbulence also drives the spread of both plasma loops. This is a visual model. Width scales the default trail width, opacity ranges from 0 to 1, and curl adds an angle of `curl * age²` radians around the emitter's Y axis.
 
@@ -39,6 +39,7 @@ Open these paths on the running development server.
 | Showcase | What to try | Path |
 | --- | --- | --- |
 | Sun | Orbit the plasma loops as they rise from the surface | `/components.html?recipe=solar` |
+| Disruption | Scrub through a star breaking apart and heating an accretion disk | `/forma.html?view=disruption` |
 | Tidal Capture | Change the separation to start and stop plasma transfer | `/forma.html?view=tidal` |
 | Jupiter | Follow the Great Red Spot through turbulent cloud bands | `/components.html?recipe=jupiter` |
 | Ferrofluid | Pull liquid metal toward the pointer | `/ferro.html` |
@@ -317,6 +318,36 @@ Use `/?recipe=fountain` and `/?recipe=arc` to compare these controls.
 Glacial Crown supports gravity and drag in its shatter options. The Babylon
 ice shards use the same GLSL trajectory function. Heaven Splitter uses the CPU
 equivalent with distances measured in canvas pixels.
+
+### Tidal disruption
+
+[Play the 14-second encounter](https://0xrampey.github.io/forma/?view=disruption). Drag the timeline to pause and inspect a frame. Lower **Stellar binding** to strip the star earlier. **Replay** starts the encounter again with your current settings.
+
+```js
+import { fx } from 'forma'
+
+const effect = await fx.compose(
+  fx.timeline({ seconds: 14 }),
+  fx.gravity({ id: 'well', radius: .76, mu: 20 }),
+  fx.tides({ id: 'flow', binding: .9, spin: .58 }).follow('well'),
+  fx.star({ spin: .13 }).follow('flow'),
+  fx.plasma().shedFrom('flow'),
+  fx.spacetime({ stars: .68 }).follow('well'),
+  fx.blackHole({ doppler: .82 }).fedBy('flow')
+).mount(scene)
+effect.object.position.set(1.55, -.26, 0)
+effect.object.rotation.set(.42, 0, -.26, 'ZXY')
+```
+
+Start with a Three.js perspective camera at `(0, 0, 10)` looking toward the origin. Call `effect.update(dt)` each frame with elapsed seconds and `effect.dispose()` when finished. The showcase also tracks the breakup with its camera. The example leaves camera motion to the host.
+
+- `fx.tides()` starts a finite star on the negative X axis, moving in the XZ plane. Set its initial `distance` (4.3), `radius` (1.1), `rate` (.32 simulation seconds per second), `binding` (.9) and `spin` (0 to 1, fraction of circular speed). The starting separation must exceed both radii added together. Use a timeline to replay. Integration stops at 25 simulation seconds.
+- `fx.star().follow('flow')` follows the core and responds to its remaining mass and tidal strain. `fx.plasma().shedFrom('flow')` renders strips and particles from the same field. Each visual layer is optional.
+- `fx.blackHole().fedBy('flow')` brightens as debris loses energy in the disk. For a standalone disk, use `fx.blackHole().follow('well')`. Set `doppler` from 0 to 1 to adjust the brightness difference between approaching and receding gas.
+- `fx.spacetime().follow('well')` draws an optional lensed background of stars. Both optical layers sample precomputed Schwarzschild light paths. Lensing applies to the disk and generated sky. Other scene meshes use the host camera.
+- Read `effect.fields.get('flow')` as `TideState` for live `mass`, `strain`, `shed`, `captured`, `luminosity`, `shock` and `sinceRupture`. The last value counts playback seconds after the core is gone. The others are normalized. Use them to drive your own lights or UI.
+
+The solver tracks 14,336 gas parcels under Newtonian gravity, discretized drag and local momentum exchange. The breakup threshold, material colors, capture radius and heating are artistic models. The apparent shadow radius doubles as a capture scale. This illustration omits relativistic fluid dynamics and magnetic fields.
 
 ### Tidal capture and Caldera
 

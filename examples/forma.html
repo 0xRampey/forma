@@ -31,9 +31,16 @@
       <canvas data-study="sun" aria-label="Sun"></canvas>
       <canvas data-study="metal" aria-label="Liquid Metal" hidden></canvas>
       <canvas data-study="black-hole" aria-label="Black Hole" hidden></canvas>
+      <canvas data-study="disruption" aria-label="Tidal disruption" hidden></canvas>
       <canvas data-study="tidal" aria-label="Tidal Capture" hidden></canvas>
       <canvas data-study="jupiter" aria-label="Jupiter" hidden></canvas>
-      <div class="bar"><span id="gesture">Move to tilt</span><button id="motion">Pause motion</button><button id="expand" aria-label="Fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
+      <div class="bar">
+        <div id="transport" hidden>
+          <button id="replay" type="button" aria-label="Replay disruption" title="Replay"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          <input aria-label="Encounter time" type="range" id="seek" min="0" max="13.99" step="0.01" value="0">
+          <span id="playhead">0.0 s</span>
+        </div>
+        <span id="gesture">Move to tilt</span><button id="motion">Pause motion</button><button id="expand" aria-label="Fullscreen" title="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
     </div>
     <div id="stage" hidden>
       <div class="meter"><span id="fps">Live</span><button id="pause">Pause</button><button id="full" aria-label="Fullscreen"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></div>
@@ -66,7 +73,7 @@ scene.add(rig)</pre><p>Rotate the electrodes. Select <strong>With Forma</strong>
       <button data-mode="metal"><img alt="" src="/catalog/metal-mini.webp">Liquid Metal</button>
       <button data-mode="black-hole"><img alt="" src="/catalog/black-hole-mini.webp">Black Hole</button>
       <button data-mode="jupiter"><img alt="" src="/catalog/jupiter-mini.webp">Jupiter</button>
-      <button data-mode="tidal"><img alt="" src="/catalog/tidal.jpg">Tidal Capture</button>
+      <button data-mode="disruption"><img alt="" src="/catalog/disruption.jpg">Disruption</button>
       <button data-mode="arc-forge"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h26M3 16h26M3 23h26"/><g fill="black"><circle cx="10" cy="9" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="14" cy="23" r="3"/></g></svg><span>Arc Forge</span></button>
     </div>
   </section>

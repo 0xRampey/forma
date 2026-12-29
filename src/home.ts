@@ -111,6 +111,7 @@ function select(mode:Widget){
   configure(mode)
   for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
   for(const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-study]'))canvas.hidden=canvas.dataset.study!==mode
+  $('#transport').hidden=mode!=='disruption'
   $('#gesture').textContent=mode==='metal'?'Move to attract':'Move to tilt'
   $('#preview').hidden=$('#intro').hidden=widget
   $('#editor').hidden=$('#stage').hidden=!widget

@@ -8,6 +8,9 @@ import {supernova,novaParts} from './nova.ts'
 import {fireLayer,checkFire} from './fire.ts'
 import {tracers} from './gravity.ts'
 import {eruption} from './eruption.ts'
+import {TidalFlow,checkTide} from './tides.ts'
+import {debris} from './debris.ts'
+import {blackHole,spacetime} from './relativity.ts'
 import {transfer} from './transfer.ts'
 import {accretion} from './accretion.ts'
 import {trail} from './trail.ts'
@@ -45,13 +48,15 @@ export interface Part {
 }
 type RenderContext={environment:Record<string,unknown>;renderer?:T.WebGLRenderer;fields:Map<string,unknown>}
 type Frame={time:number;fade:number;delta:number;cast:{position:T.Vector3;origin:T.Vector3;pointAt(u:number,out:T.Vector3):T.Vector3}}
-type Anchor={center:T.Vector3;radius:number;effectiveFade?:number;sample?:(u:number,v:T.Vector3)=>T.Vector3;pulse?:number}
+type Anchor={flow?:TidalFlow;center:T.Vector3;radius:number;effectiveFade?:number;sample?:(u:number,v:T.Vector3)=>T.Vector3;pulse?:number}
 type Live=Anchor & {type?:string;options?:LayerOptions;time?:number;object:T.Object3D;update(time:number,fade:number,delta:number):void;dispose():void}
 function component(type:string,options:LayerOptions={},relation='follow',refs:string[]=[]){
   const def:Record<string,any>={kind:'component',type,options,relation,refs}
   for(const key of relations)def[key]=(...ids:string[])=>component(type,options,key,ids)
   for(const key of ['material','tighten','shatter','freeze'])def[key]=(value:unknown)=>component(type,{...options,[key]:value},relation,refs)
   if(type==='mesh')def.deform=(field:import('forma').Field,amount=.1)=>component(type,{...options,field,amount},relation,refs)
+  if(type==='blackHole')def.fedBy=(id:string)=>component(type,options,'feed',[id])
+  if(type==='plasma')def.shedFrom=(id:string)=>component(type,options,'shed',[id])
   if(type==='star')def.pulledBy=(id:string)=>component(type,options,'pull',[id])
   if(type==='tracers')def.attractedTo=(id:string)=>component(type,options,'follow',[id])
   if(type==='particles'){
@@ -63,7 +68,7 @@ function component(type:string,options:LayerOptions={},relation='follow',refs:st
   return def
 }
 const factories:Record<string,(...args:any[])=>Record<string,any>>=Object.fromEntries(
-  ['lens','ferrofluid','supernova','lightning','ice','fire','gravity','tracers','volcano','plume','horizon','disk','stream','trail','particles','earth','discharge','planet','star','plasma','ribbon','bell','streamers','orb','chain','crystal','growth','surface','volume','shatter','filaments','path','frostField','frostVeil'].map(type=>[type,(options:LayerOptions)=>component(type,options)]))
+  ['tides','spacetime','blackHole','lens','ferrofluid','supernova','lightning','ice','fire','gravity','tracers','volcano','plume','horizon','disk','stream','trail','particles','earth','discharge','planet','star','plasma','ribbon','bell','streamers','orb','chain','crystal','growth','surface','volume','shatter','filaments','path','frostField','frostVeil'].map(type=>[type,(options:LayerOptions)=>component(type,options)]))
 
 factories.mesh=(geometry:import('forma').Geometry,options={})=>component('mesh',{...options,geometry})
 factories.text=(text:string,options={})=>component('text',{...options,text})
@@ -162,6 +167,23 @@ export function orderComponents(parts:Part[],anchors:Set<string>){
   function visit(p:Part){
     if(busy.has(p))throw Error('Circular reference '+p.options.id)
     if(seen.has(p))return
+    if(p.type==='tides'){
+      checkTide(p.options as import('forma').TideOptions)
+      if(!p.options.id||p.relation!=='follow'||byId.get(p.refs[0])?.type!=='gravity')throw Error('Tides need an id and a gravity field')
+    }
+    if((p.relation==='feed'||p.relation==='shed')&&byId.get(p.refs[0])?.type!=='tides')throw Error('Expected a tidal flow')
+    if(p.relation==='shed'&&(!Number.isFinite(p.options.strength??1)||(p.options.strength??1)<0))
+      throw RangeError('Invalid plasma strength')
+    if(p.type==='spacetime'){
+      if(p.relation!=='follow'||byId.get(p.refs[0])?.type!=='gravity')throw Error('Spacetime needs a gravity field')
+      const {stars=1}=p.options
+      if(!Number.isFinite(stars)||stars<0)throw RangeError('Invalid stars')
+    }
+    if(p.type==='blackHole'){
+      if(p.relation!=='feed'&&(p.relation!=='follow'||byId.get(p.refs[0])?.type!=='gravity'))throw Error('Black hole requires gravity or a tidal flow')
+      const {doppler=1,strength=1,speed=1}=p.options
+      if(![doppler,strength,speed].every(Number.isFinite)||doppler<0||doppler>1||strength<0)throw RangeError('Invalid black hole parameters')
+    }
     if(p.relation==='pull'&&byId.get(p.refs[0])?.type!=='gravity')throw Error('Stellar tides require a gravity field')
     if(p.type==='star'&&p.relation==='pull'){
       const {binding=.55,radius=1.5}=p.options
@@ -245,6 +267,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
   const [a,b]=refs as Array<Anchor & {type:string;options:LayerOptions;time:number}>,center=point(),offset=new T.Vector3(...(o.position??[0,0,0]))
   const obj=new T.Group(), count=o.count??(type==='chain'?54:72)
   const radius=o.radius??({fire:.96,ice:2.5,lightning:3}[type]??(relation==='pull'?undefined:a?.radius)??1.5)
+  const flow=type==='tides'?new TidalFlow(o as import('forma').TideOptions,a):undefined
   const hue=new T.Color(o.color??'#74faff')
   const helper=new T.Object3D(),p=point(),q=point(),axis=point(),xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0)
   const effects:(()=>void)[]=[]
@@ -306,6 +329,27 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
     const layer=fireLayer(o)
     add(layer.mesh)
     animate(()=>layer.update(center,t,fade))
+  }else if(flow){
+    const state:import('forma').TideState=Object.freeze({
+      get mass(){return flow.mass},get strain(){return flow.strain},
+      get shed(){return flow.shed},get captured(){return flow.captured},
+      get luminosity(){return flow.luminosity},get shock(){return flow.shock},
+      get sinceRupture(){return flow.sinceRupture}
+    })
+    ctx.fields?.set(o.id,state)
+    animate(()=>{flow.update(t);center.copy(flow.center)})
+  }else if(type==='spacetime'){
+    const sky=spacetime(o,a)
+    add(sky.mesh)
+    animate(()=>sky.update(fade))
+  }else if(type==='blackHole'){
+    const layer=blackHole(o,a.flow?.well??a,a.flow)
+    add(layer.group)
+    animate(()=>layer.update(t,fade))
+  }else if(type==='plasma'&&relation==='shed'){
+    const layer=debris(a.flow!,o)
+    add(layer.mesh)
+    animate(()=>layer.update(t,fade))
   }else if(type==='gravity'){
     // A field is a non-rendering anchor whose radius defines the capture boundary.
   }else if(type==='tracers'){
@@ -337,7 +381,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
     add(layer.group)
     animate(()=>layer.update(center,t,fade))
   }else if(type==='star'||type==='plasma'){
-    const layer=solarLayer(type,o,radius,relation==='pull'?a:undefined)
+    const layer=solarLayer(type,o,radius,relation==='pull'?a:undefined,a?.flow)
     add(layer.group)
     animate(()=>layer.update(center,t,fade))
   }else if(['ribbon','bell','streamers'].includes(type)){
@@ -494,7 +538,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
       mesh.instanceMatrix.needsUpdate=true
     })
   }
-  return {type,options:o,object:obj,center,radius,sample,get effectiveFade(){return fade},get time(){return t},get pulse(){return pulse},update(time,amount){
+  return {type,flow,options:o,object:obj,center,radius:flow?.radius??radius,sample,get effectiveFade(){return fade},get time(){return t},get pulse(){return pulse},update(time,amount){
     t=Math.max(0,time-(o.delay??0))
     fade=amount*((type==='fire'||type==='lightning')&&!o.delay?1:smooth(t/.32))
     if((relation==='pull'||type==='gravity')&&o.position)offset.fromArray(o.position)
@@ -505,6 +549,7 @@ function makeNode(part:Part,refs:Anchor[],ctx:RenderContext):Live{
     obj.visible=fade>0
     for(const effect of effects)effect()
   },dispose(){
+    if(flow)ctx.fields?.delete(o.id)
     obj.traverse(child=>{
       const node=child as T.InstancedMesh<T.BufferGeometry,T.Material>
       node.geometry?.dispose()

@@ -4,23 +4,42 @@ import * as T from 'three'
 import {noiseGLSL} from './vendor/shaders/lib/noise.glsl.js'
 
 const sphereVertex=`
-uniform vec3 pull;
+uniform vec3 pull,axis;
+uniform float strain,clock;
 varying vec3 local,eye;
 void main(){
   local=position;
   eye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
   float facing=max(0.,dot(position,pull)/max(.00001,length(pull)));
-  gl_Position=projectionMatrix*modelViewMatrix*vec4(position+pull*pow(facing,6.),1.);
+  vec3 p=position+pull*pow(facing,6.);
+  if(strain>0.){
+    float u=dot(axis,position);
+    float elongation=1.+strain*(.62+.28*u);
+    vec3 radial=position-u*axis;
+    float eddies=sin(13.*u-clock*4.+position.y*4.)*.055+sin(23.*position.y+clock*5.+u*5.)*.026;
+    p=radial*(1.+strain*eddies)/sqrt(elongation)+axis*(u*elongation);
+    p+=cross(axis,vec3(0.,1.,0.))*u*u*strain*.18;
+  }
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`
 const photosphere=stellarActivity+`
 varying vec3 local,eye;
 uniform vec3 tint;
-uniform float clock,turbulence;
+uniform float clock,turbulence,strain,erosion;
+uniform vec3 axis;
 void main(){
   vec3 n=normalize(local);
   float mu=max(0.,dot(n,normalize(eye-local)));
-  vec3 field=warpedField(n,clock,turbulence);
+  vec3 field=warpedField(n,clock,turbulence+strain*.2);
   float b=field.y,c=field.z;
+  float fragments=1.;
+  if(erosion>0.){
+    float lace=.47*field.x+.28*b+.23*c+.16*snoise(n*55.+b*2.);
+    float threshold=abs(dot(n,axis))*.56+.89*lace;
+    fragments=1.-smoothstep(.75-1.1*erosion,1.0-1.1*erosion,threshold);
+    fragments*=1.-smoothstep(.82,1.,erosion);
+    if(fragments<.07)discard;
+  }
   float filaments=exp(-abs(c+.25*b)*10.);
   float grain=snoise(n*116.+b*3.);
   float heat=stellarHeat(field);
@@ -28,12 +47,14 @@ void main(){
   float light=(.09+heat*(1.+filaments*2.4)+grain*.044)*(1.+rim*5.);
   vec3 col=tint*light+vec3(1.,.48,.065)*pow(light,2.)*.36;
   col+=vec3(2.,.54,.025)*rim*(1.3+c);
-  gl_FragColor=vec4(col,1.);
+  col*=1.+strain*(.62+.66*sin(c*4.));
+  col+=vec3(1.,.22,.04)*strain*pow(heat,2.)*2.;
+  gl_FragColor=vec4(col,fragments);
 }`
 const atmosphere=noiseGLSL+`
 varying vec3 local,eye;
 uniform vec3 tint;
-uniform float clock;
+uniform float clock,erosion;
 void main(){
   vec3 ray=normalize(local-eye);
   vec3 p=eye-ray*dot(eye,ray);
@@ -43,7 +64,7 @@ void main(){
   float streamer=snoise(n*73.+plume*2.-clock*.1);
   float fog=exp(-h*(8.-3.*plume))*(.35+.22*plume+.09*streamer);
   float edge=exp(-h*52.)*(1.5+plume+streamer*.36);
-  gl_FragColor=vec4((tint*fog+vec3(1.,.28,.025)*edge)*(1.-smoothstep(.48,.78,h)),1.);
+  gl_FragColor=vec4((1.-smoothstep(0.,.39,erosion))*(tint*fog+vec3(1.,.28,.025)*edge)*(1.-smoothstep(.48,.78,h)),1.);
 }`
 
 // Project a strip onto the view-facing perpendicular of each 3D arch.
@@ -93,16 +114,17 @@ void main(){
   gl_FragColor=vec4(tint+vec3(.5,.43,.12)*base,power*opacity*(1.+base*2.));
 }`
 
-export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('forma').fx.plasma>[0]>,radius:number,well?:{center:T.Vector3;radius:number;options:{mu?:number}}){
+export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('forma').fx.plasma>[0]>,radius:number,well?:{center:T.Vector3;radius:number;options:{mu?:number}},flow?:import('./tides').TidalFlow){
   const loops=type==='plasma',group=new T.Group()
   const pull=new T.Vector3(),up=new T.Vector3(0,1,0)
-  const uniforms:Record<string,T.IUniform>={pull:{value:pull},clock:{value:0},tint:{value:new T.Color(o.color??'#ff520b')}}
+  const uniforms:Record<string,T.IUniform>={erosion:{value:0},axis:{value:new T.Vector3()},strain:{value:0},pull:{value:pull},clock:{value:0},tint:{value:new T.Color(o.color??'#ff520b')}}
   const defaults={turbulence:1,span:.29,height:.55,spread:.18,width:.035,longitude:0,latitude:0,twist:1.4,opacity:.49}
   for(const [key,value] of Object.entries(defaults))uniforms[key]={value:o[key as keyof typeof defaults]??value}
   function add(geometry:import('three').BufferGeometry,vertexShader:string,fragmentShader:string,options={}){
     const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,...options})
     const mesh=loops?new T.InstancedMesh(geometry,material,o.count??72):new T.Mesh(geometry,material)
     mesh.frustumCulled=false
+    if(flow)mesh.renderOrder=fragmentShader===atmosphere?-2:-1
     group.add(mesh)
     return mesh
   }
@@ -111,7 +133,7 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
     const strip=add(new T.PlaneGeometry(1,1,100,1),loopVertex,loopFragment,{...glow,side:T.DoubleSide})
     strip.material.forceSinglePass=true
   }else{
-    add(new T.SphereGeometry(1,128,80),sphereVertex,photosphere)
+    add(new T.SphereGeometry(1,128,80),sphereVertex,photosphere,flow?{transparent:true,depthWrite:true}:{})
     add(new T.SphereGeometry(1,96,64),sphereVertex,atmosphere,{...glow,side:T.BackSide}).scale.setScalar(1.8)
   }
   return {group,uniforms,base:0,update(center:import('three').Vector3,t:number,fade:number){
@@ -124,6 +146,13 @@ export function solarLayer(type:string,o:NonNullable<Parameters<typeof import('f
       group.scale.z/=Math.sqrt(k)
     }
     group.rotation.y=t*(o.spin??.025)
+    if(flow){
+      group.visible=flow.mass>0
+      group.scale.multiplyScalar(Math.pow(flow.mass,.3))
+      uniforms.erosion.value=1-T.MathUtils.smoothstep(flow.mass,0,.47)
+      uniforms.axis.value.copy(flow.axis).applyAxisAngle(up,-group.rotation.y)
+      uniforms.strain.value=flow.strain
+    }
     if(well){
       const d=pull.subVectors(well.center,center).length()
       const force=tide(d,radius,well.options.mu??12,o.binding??.55)

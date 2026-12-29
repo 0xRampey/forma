@@ -43,11 +43,23 @@ try {
   await page.click('#reset')
   await page.waitForSelector('[data-mode=sun]')
   assert.equal(await page.locator('#catalog a').count(),21)
-  for(const mode of ['sun','metal','black-hole','jupiter','tidal']){
-    await page.click('[data-mode="'+mode+'"]')
+  for(const mode of ['sun','metal','black-hole','jupiter','disruption','tidal']){
+    if(mode==='tidal')await page.locator('#catalog a[href="?view=tidal"]').click()
+    else await page.click('[data-mode="'+mode+'"]')
     const canvas=await page.waitForSelector('[data-study="'+mode+'"][data-ready]')
     assert.equal(await page.locator('canvas:visible').count(),1)
     assert.ok((await canvas.screenshot()).length>5000,mode+' on homepage')
+    if(mode==='disruption'){
+      const seek=page.locator('#seek')
+      await seek.fill('1')
+      const approach=await canvas.screenshot()
+      await seek.fill('7')
+      assert.ok(!approach.equals(await canvas.screenshot()),'Missing disruption')
+      await page.click('#replay')
+      await page.waitForFunction(()=>document.querySelector('#seek').valueAsNumber<1)
+      await page.click('#motion')
+      await seek.fill('4.7')
+    }
     const inputs=await page.locator('#ranges input').all()
     assert.equal(inputs.length,mode==='sun'?4:3)
     for(const slider of inputs){

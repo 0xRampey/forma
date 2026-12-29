@@ -1,4 +1,4 @@
-import type {Settings,Study} from './widgets'
+import {encounterSeconds,type Settings,type Study} from './widgets'
 
 export function recipeText(name:Study,settings:Settings){
   if(name==='black-hole'){
@@ -20,6 +20,23 @@ const hole = fx.compose(
   }
   const header="import { fx } from 'forma'\n\n"
   const loop='\n\n// In your Three.js render loop, with dt in seconds\neffect.update(dt)'
+  if(name==='disruption'){
+    const {mu,binding,spin}=settings.disruption
+    return header+`// For the full orbit, use a perspective camera facing -Z.
+// Start near (0, 0, 9) at a 38° vertical field of view.
+const effect = await fx.compose(
+  fx.timeline({seconds:${encounterSeconds}}),
+  fx.gravity({id:'well', radius:.76, mu:${mu}}),
+  fx.tides({id:'flow', binding:${binding}, spin:${spin}})
+    .follow('well'),
+  fx.star({spin:.13}).follow('flow'),
+  fx.plasma({strength:1}).shedFrom('flow'),
+  fx.spacetime({stars:.68}).follow('well'),
+  fx.blackHole({doppler:.82}).fedBy('flow')
+).mount(scene)
+effect.object.position.set(1.55, -.26, 0)
+effect.object.rotation.set(.42, 0, -.26, 'ZXY')`+loop
+  }
   if(name==='tidal'){
     const {mu,distance,spin}=settings.tidal
     return header+`const d = ${distance} / 2

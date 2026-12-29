@@ -33,7 +33,7 @@ const sun = await fx.compose(
 
 Call `sun.update(deltaSeconds)` each frame and `sun.dispose()` when you're done.
 
-[Try Tidal Capture](https://0xrampey.github.io/forma/?view=tidal). Add a gravity field to the same scene with `fx.gravity({ id: 'well', mu: 20, radius: .74, position: [4, 0, 0] })`. Attach `.pulledBy('well')` to the star and add `fx.stream().connect('sun', 'well')` to trace the escaping plasma.
+[Watch the Sun break apart](https://0xrampey.github.io/forma/?view=disruption). One `fx.tides()` field drives the star’s shape, the escaping plasma and the disk’s glow. [Copy the composition](docs/guide.md#tidal-disruption) or compare it with [steady transfer](https://0xrampey.github.io/forma/?view=tidal).
 
 ## Get started
 

@@ -81,6 +81,14 @@ export interface Particles extends Layer {
 }
 interface Ferro extends Layer {readonly type:'ferrofluid'}
 interface Star extends Options {binding?:number;color?:ColorRepresentation;speed?:number;spin?:number;turbulence?:number;stretch?:(time:number)=>number}
+export interface TideState {
+  readonly mass:number; readonly strain:number; readonly shed:number; readonly captured:number
+  readonly luminosity:number; readonly shock:number; readonly sinceRupture:number
+}
+export interface TideOptions {
+  id:string; radius?:number; distance?:number; spin?:number; binding?:number; rate?:number
+}
+export interface BlackHoleOptions {color?:ColorRepresentation;doppler?:number;strength?:number;speed?:number}
 interface Plasma extends Star {magnet?:Magnet;count?:number;height?:number;latitude?:number;longitude?:number;span?:number;spread?:number;width?:number;twist?:number;opacity?:number}
 export interface Binding {readonly kind:'binding'}
 export const noiseGLSL:string
@@ -115,7 +123,10 @@ export const fx:GraphTools & Record<Experimental,(options?:OpenOptions)=>Layer &
   lens(options:Options & {source:Texture;surface?:Ferro;dispersion?:number;bend?:number}):Layer
   star(options?:Star):Layer & {pulledBy(id:string):Layer}
   stream(options?:OpenOptions & {count?:number;spin?:number;strength?:number;color?:ColorRepresentation}):Layer
-  plasma(options?:Plasma):Layer
+  tides(options:TideOptions):Pick<Layer,'follow'>
+  spacetime(options?:{stars?:number}):Pick<Layer,'follow'>
+  blackHole(options?:BlackHoleOptions):Pick<Layer,'follow'> & {fedBy(id:string):Layer}
+  plasma(options?:Plasma & {strength?:number}):Layer & {shedFrom(id:string):Layer}
   planet(options?:OpenOptions & {tilt?:number;storm?:boolean|number;speed?:number;field?:Field}):Layer
   particles(options?:OpenOptions & {count?:number;trail?:number;lifetime?:number;speed?:number;heat?:number;drag?:number;gravity?:number;width?:number;opacity?:number;curl?:number}):Particles
   tracers(options?:OpenOptions):Layer & {attractedTo(id:string):Layer}

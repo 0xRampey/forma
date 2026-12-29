@@ -1,10 +1,10 @@
 import {mountStudy} from './study-scene.ts'
 
-import {defaults,isStudy,type Viewer} from './widgets'
+import {defaults,isStudy,encounterSeconds,type Viewer} from './widgets'
 import {element} from './dom'
 export const settings=defaults()
 type State={
-  time:number;x:number;y:number;tx:number;ty:number;active:boolean;last:number
+  encounter:boolean;time:number;x:number;y:number;tx:number;ty:number;active:boolean;last:number
   loading?:boolean;scene?:Viewer
 }
 const pause=element('#motion, #pause')
@@ -14,6 +14,22 @@ const states=new Map<string,State>()
 export function refresh(name:string){
   states.get(name)?.scene?.configure?.()
   request()
+}
+const seek=document.querySelector<HTMLInputElement>('#seek')
+const head=document.querySelector<HTMLElement>('#playhead')
+function jump(time:number,resume:boolean){
+  const state=states.get('disruption')
+  if(!state)return
+  state.time=time
+  state.last=0
+  playing=resume
+  label()
+  request()
+}
+if(seek){
+  seek.max=String(encounterSeconds-.01)
+  seek.oninput=()=>jump(seek.valueAsNumber,false)
+  element('#replay').onclick=()=>jump(0,true)
 }
 let frame=0
 function request(){
@@ -26,6 +42,12 @@ function render(now:number){
     const dt=study.last?Math.min(.05,(now-study.last)/1000):0
     study.last=now
     if(playing)study.time+=dt
+    if(study.encounter&&seek&&head){
+      study.time%=encounterSeconds
+      seek.value=String(study.time)
+      seek.style.setProperty('--fill',100*study.time/encounterSeconds+'%')
+      head.textContent=study.time.toFixed(1)+' s'
+    }
     const blend=playing?1-Math.exp(-12*dt):1
     study.x+=(study.tx-study.x)*blend
     study.y+=(study.ty-study.y)*blend
@@ -43,7 +65,7 @@ document.addEventListener('visibilitychange',()=>{
 for(const canvas of document.querySelectorAll<HTMLCanvasElement>('canvas[data-study], figure canvas')){
   const name=canvas.dataset.study||canvas.id
   if(!isStudy(name))throw Error(name)
-  const study:State={time:1.2,x:0,y:0,tx:0,ty:0,active:false,last:0}
+  const study:State={encounter:name==='disruption',time:name==='disruption'?(playing?0:4.7):1.2,x:0,y:0,tx:0,ty:0,active:false,last:0}
   states.set(name,study)
   function resize(){
     if(!study.scene)return
