@@ -42,9 +42,12 @@ try {
   assert.equal(await page.inputValue('#ranges input[name=wind]'),'0.75')
   await page.click('#reset')
   await page.waitForSelector('[data-mode=sun]')
+  assert.deepEqual(await page.locator('.selector button').evaluateAll(buttons=>buttons.map(b=>b.dataset.mode)),
+    ['sun','metal','black-hole','jupiter','arc-forge'])
   assert.equal(await page.locator('#catalog a').count(),21)
   for(const mode of ['sun','metal','black-hole','jupiter','disruption','tidal']){
-    if(mode==='tidal')await page.locator('#catalog a[href="?view=tidal"]').click()
+    if(mode==='disruption')await page.goto(root+'?view=disruption')
+    else if(mode==='tidal')await page.locator('#catalog a[href="?view=tidal"]').click()
     else await page.click('[data-mode="'+mode+'"]')
     const canvas=await page.waitForSelector('[data-study="'+mode+'"][data-ready]')
     assert.equal(await page.locator('canvas:visible').count(),1)

@@ -33,8 +33,6 @@ const sun = await fx.compose(
 
 Call `sun.update(deltaSeconds)` each frame and `sun.dispose()` when you're done.
 
-[Watch the Sun break apart](https://0xrampey.github.io/forma/?view=disruption). One `fx.tides()` field drives the star’s shape, the escaping plasma and the disk’s glow. [Copy the composition](docs/guide.md#tidal-disruption) or compare it with [steady transfer](https://0xrampey.github.io/forma/?view=tidal).
-
 ## Get started
 
 Run `npm ci && npm run dev` with Node.js 22.12+ or 24. Open `/forma.html?view=arc-forge` to remix an effect or download it as standalone HTML.

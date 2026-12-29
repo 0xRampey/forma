@@ -22,7 +22,9 @@ npm run dev
 
 Open `/materials.html` on the Vite server to compare three finishes and three motions on one sculpture. Pause to hold the pose while changing the shared input. The [component gallery](../examples/components.html) contains the original recipes.
 
-The homepage has six featured widgets. The gallery also links to the original steady-flow Tidal Capture. Adjust a slider and copy the URL to share its numeric settings. **Reset** restores the selected scene. **View code** shows its current recipe. Sun, Jupiter, Liquid Metal, Disruption, Tidal Capture and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball.
+The homepage features Sun, Liquid Metal, Black Hole, Jupiter and Arc Forge. Adjust a slider and copy the URL to share your settings. **Reset** restores the selected scene. **View code** shows its current recipe.
+
+Sun, Jupiter, Liquid Metal and Arc Forge use the Three.js SDK. Black Hole uses the repository's Babylon.js adapter, which is separate from the Three.js tarball. The [tidal disruption example](#tidal-disruption) shows how to build a reactive accretion disk with the Three.js SDK.
 
 [Try the Sun with solar wind](https://0xrampey.github.io/forma/?view=sun&wind=0.75). A particle layer attached to a star with `.emitFrom('sun')` samples the same procedural heat field as the surface at the time of emission. Hotter regions launch brighter, faster particles. Surface turbulence also drives the spread of both plasma loops. This is a visual model. Width scales the default trail width, opacity ranges from 0 to 1, and curl adds an angle of `curl * age²` radians around the emitter's Y axis.
 
@@ -39,7 +41,6 @@ Open these paths on the running development server.
 | Showcase | What to try | Path |
 | --- | --- | --- |
 | Sun | Orbit the plasma loops as they rise from the surface | `/components.html?recipe=solar` |
-| Disruption | Scrub through a star breaking apart and heating an accretion disk | `/forma.html?view=disruption` |
 | Tidal Capture | Change the separation to start and stop plasma transfer | `/forma.html?view=tidal` |
 | Jupiter | Follow the Great Red Spot through turbulent cloud bands | `/components.html?recipe=jupiter` |
 | Ferrofluid | Pull liquid metal toward the pointer | `/ferro.html` |

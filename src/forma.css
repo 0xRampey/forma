@@ -34,13 +34,12 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 #preview .bar{bottom:14px}
 #gesture{color:#999}
 #full,#expand{display:grid;place-items:center;width:32px;height:36px}
-.selector{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.selector{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .selector button{display:flex;align-items:center;justify-content:center;gap:4%;font-size:clamp(14px,1.15vw,18px);background:black;border:1px solid #2b2b2b;border-radius:14px;color:#aaa;min-height:clamp(76px,6.5vw,104px)}
 .selector button:hover{border-color:#747474;color:#fff}
 .selector [aria-pressed=true]{border-color:#fff;color:#fff}
 .selector img{width:37%;aspect-ratio:1;height:auto;max-width:85px;object-fit:cover}
 .selector svg{margin-right:6px}
-.selector [data-mode=disruption] img{object-fit:contain}
 #editor .actions{margin-top:18px;font-size:13px;gap:18px}
 #editor .primary{padding:14px 16px}
 .gallery,.switches,#filters{gap:5px}
@@ -137,10 +136,10 @@ output[role=status]{position:fixed;bottom:30px;left:50%;transform:translateX(-50
   #editor .code .bar{padding:10px 14px}
   #editor .gallery button{padding:9px 14px}
   #intro:not([hidden])~.selector{grid-row:3}
-  .selector{grid-row:2;margin-top:14px;grid-template-columns:repeat(3,1fr)}
-  .selector button{flex-direction:column;gap:0;padding:2px 0 10px;border-radius:10px;font-size:clamp(10px,3.15vw,12px)}
-  .selector img{width:56px}
-  .selector svg{height:56px;margin:0}
+  .selector{grid-row:2;margin-top:14px;gap:4px}
+  .selector button{flex-direction:column;gap:0;padding:2px 0 10px;border-radius:10px;font-size:clamp(10px,2.6vw,12px)}
+  .selector img{width:min(56px,14vw)}
+  .selector svg{height:min(56px,14vw);margin:0}
   #guide,#gallery,#experiments{padding-top:32px;margin-top:40px}
   .heading{align-items:start;flex-direction:column;gap:18px}
   #filters{gap:2px;flex-wrap:wrap}
