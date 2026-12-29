@@ -25,7 +25,8 @@ it('lets separate packages share a field and a material with per-mount resources
   const plan=silk(opal(),{},()=>depth)({depth:.1})
   const a=await plan.mount(scene),b=await plan.mount(scene)
   const mesh=i=>i.object.getObjectByProperty('isMesh',true)
-  expect(mesh(a).geometry).not.toBe(mesh(b).geometry)
+  // Compare identity directly so the matcher never diffs the full vertex buffers.
+  expect(mesh(a).geometry === mesh(b).geometry).toBe(false)
   const values=mesh(a).material.uniforms
   expect(values.deformation.value).toBe(.1)
   depth=0
