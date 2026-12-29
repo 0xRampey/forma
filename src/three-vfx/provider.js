@@ -1,3 +1,4 @@
+import {loadEarth} from './earth.js'
 import {components,graph,orderComponents} from './components.js'
 // Cyclone profile bindings adapted from threejs-vfx (MIT, vendor/LICENSE).
 // Only the reference runs the original createShaders and _sync. Both share
@@ -70,7 +71,15 @@ export const threeVfx = {
     }
     const components=all.filter(p=>p.kind==='component')
     if(components.length){
-      const base=all.find(p=>p.kind==='spell')??timeline()
+      let base=all.find(p=>p.kind==='spell')??timeline()
+      if(components.some(p=>p.type==='earth')){
+        const original=base
+        base={...original,descriptor:{...original.descriptor,load:async()=>{
+          await loadEarth()
+          return original.descriptor.load()
+        }}}
+        all=all.filter(p=>p!==original)
+      }
       const ordered=orderComponents(components,new Set([base.id,base.id+'.origin',base.id+'.impact']))
       all=[base,...all.filter(p=>p!==base&&p.kind!=='component'),graph(ordered,base)]
     }

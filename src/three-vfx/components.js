@@ -1,7 +1,29 @@
+import {meshLayer} from './mesh.js'
+import {compileField} from './scalar.js'
+import {resolveMaterial} from './finishes.js'
+import {typeLayer} from './type.js'
+import {lens} from './lens.js'
+import {ferrofluid} from './ferrofluid.js'
+import {supernova,novaParts} from './nova.js'
+import {fireLayer,checkFire} from './fire.js'
+import {tracers} from './gravity.js'
+import {eruption} from './eruption.js'
+import {accretion} from './accretion.js'
+import {trail} from './trail.js'
 import * as T from 'three'
 import {linkGeometry} from './vendor/abilities/void/SoulchainAbility.js'
 import {createGhostIronMaterial} from './vendor/materials/GhostIronMaterial.js'
 import {createCrystalGeometry} from './vendor/assets/ProceduralGeometry.js'
+import {solarLayer} from './solar.js'
+import {earth} from './earth.js'
+import {discharge} from './discharge.js'
+import {renderParticles,travel} from './particles.js'
+import {planet} from './planets.js'
+import {fieldOrb} from './fields.js'
+import {membrane} from './membrane.js'
+import {flowMesh} from './flow.js'
+import {liquidGlass} from './glass.js'
+import {iceMaterial,iceGeometry,frostLayer} from './glacial.js'
 import {surface,frost} from './surfaces.js'
 import {noiseGLSL} from './vendor/shaders/lib/noise.glsl.js'
 
@@ -9,32 +31,117 @@ const tau=Math.PI*2, clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>T.MathUtils.smoothstep(x,0,1)
 function seed(i){const x=Math.sin(i*72.71+4)*43758.545;return x-Math.floor(x)}
 const point=()=>new T.Vector3()
-const relations=['wrap','orbit','spiral','connect','follow','growFrom']
+const relations=['wrap','orbit','spiral','connect','follow','growFrom','growInside']
 function component(type,options={},relation='follow',refs=[]){
   const def={kind:'component',type,options,relation,refs}
   for(const key of relations)def[key]=(...ids)=>component(type,options,key,ids)
-  for(const key of ['material','tighten','shatter'])def[key]=value=>component(type,{...options,[key]:value},relation,refs)
+  for(const key of ['material','tighten','shatter','freeze'])def[key]=value=>component(type,{...options,[key]:value},relation,refs)
+  if(type==='mesh')def.deform=(field,amount=.1)=>component(type,{...options,field,amount},relation,refs)
+  if(type==='tracers')def.attractedTo=id=>component(type,options,'follow',[id])
+  if(type==='particles'){
+    def.emitFrom=id=>component(type,options,'follow',[id])
+    for(const [name,key] of Object.entries({velocity:'speed',gravity:'gravity',drag:'drag',cooling:'heat'})){
+      def[name]=value=>component(type,{...options,[key]:value},relation,refs)
+    }
+  }
   return def
 }
 export const components=Object.fromEntries(
-  ['orb','chain','crystal','growth','surface','volume','shatter','filaments','path'].map(type=>[type,(options)=>component(type,options)]))
+  ['lens','ferrofluid','supernova','lightning','ice','fire','gravity','tracers','volcano','plume','horizon','disk','stream','trail','particles','earth','discharge','planet','star','plasma','ribbon','bell','streamers','orb','chain','crystal','growth','surface','volume','shatter','filaments','path','frostField','frostVeil'].map(type=>[type,(options)=>component(type,options)]))
+
+components.mesh=(geometry,options={})=>component('mesh',{...options,geometry})
+components.text=(text,options={})=>component('text',{...options,text})
 
 // References are resolved before mounting. Components may be declared in any order.
+// Named layers share the same local clock as their parent composition.
+for(const part of novaParts){
+  const name={star:'collapsingStar',shock:'shockwave',jets:'polarJets',debris:'ejecta'}[part]
+  components[name]=(options={})=>component('supernova',{
+    ...options,...Object.fromEntries(novaParts.map(key=>[key,key===part]))
+  })
+}
+
 export function orderComponents(parts,anchors){
   const byId=new Map(),seen=new Set(),busy=new Set(),out=[]
   for(const p of parts){
     const {id,count}=p.options
+    if(p.options.material?.kind==='forma.material.v1'&&!['text','mesh'].includes(p.type))throw TypeError('Custom materials require fx.text or fx.mesh')
+    if(p.type==='mesh'){
+      if(p.options.geometry?.kind!=='forma.geometry.v1'||typeof p.options.geometry.create!=='function')throw TypeError('Expected a defined geometry')
+      resolveMaterial(p.options.material)
+      if(p.options.field!==undefined)compileField(p.options.field)
+      if(p.options.amount!==undefined&&typeof p.options.amount!=='function'&&!Number.isFinite(p.options.amount))throw RangeError('Invalid deformation amount')
+    }
+    if(p.type==='text'){
+      if(typeof p.options.text!=='string'||!p.options.text.trim()||p.options.text.length>64)throw RangeError('Expected 1–64 characters')
+      resolveMaterial(p.options.material)
+    }
+    if(p.type==='lens'){
+      if(p.options.surface&&p.options.surface.type!=='ferrofluid')throw TypeError('Expected a ferrofluid surface')
+      if(!p.options.source?.isTexture)throw TypeError('Lens needs a source texture')
+      for(const key of ['dispersion','bend']){
+        const value=p.options[key]
+        if(value!==undefined&&(!Number.isFinite(value)||value<0))throw RangeError('Invalid '+key)
+      }
+    }
+    if(p.type==='fire')checkFire(p.options)
+    if(p.type==='supernova'){
+      for(const key of ['energy','heat']){
+        const v=p.options[key]
+        if(v!==undefined&&(!Number.isFinite(v)||v<=0||v>3))throw RangeError('Invalid '+key)
+      }
+      for(const key of novaParts)if(p.options[key]!==undefined&&typeof p.options[key]!=='boolean')throw TypeError('Invalid '+key)
+    }
+    if(['ice','lightning'].includes(p.type)){
+      const o=p.options
+      for(const key of ['radius','duration','size','thickness','rate']){
+        if(o[key]!==undefined&&(!Number.isFinite(o[key])||o[key]<=0))throw RangeError('Invalid '+key)
+      }
+      if(o.branches!=null&&(!Number.isInteger(o.branches)||o.branches<0||o.branches>48))throw RangeError('branches must be 0–48')
+      if(o.shatter!=null){
+        if(!Number.isFinite(o.shatter.at)||o.shatter.at<0)throw RangeError('Expected a shatter time')
+        for(const key of ['drag','gravity','speed']){
+          const value=o.shatter[key]
+          if(value!==undefined&&(!Number.isFinite(value)||value<0))throw RangeError('Invalid shatter '+key)
+        }
+      }
+    }
+    if(['particles','discharge','lightning'].includes(p.type)){
+      for(const key of ['speed','gravity','drag','heat','lifetime','trail','cone']){
+        const v=p.options[key]
+        if(v!==undefined&&(!Number.isFinite(v)||(key!=='gravity'&&v<0)||
+           (key==='lifetime'&&v===0)||(key==='drag'&&v>20)||(key==='cone'&&v>1)))throw RangeError('Invalid '+key)
+      }
+    }
+    if(p.type==='gravity' || p.type==='tracers'){
+      for(const key of ['spin','shear','fadeAt','exposure','width','strength']){
+        const value=p.options[key]
+        if(value!==undefined&&(!Number.isFinite(value)||(key==='width'&&value<=0)||
+          (['exposure','strength'].includes(key)&&value<0)))throw RangeError('Invalid '+key)
+      }
+      const {mu=12,drag=0,radius=1,velocity=[0,0,0],position=[0,0,0]}=p.options
+      if(![mu,drag,radius].every(Number.isFinite)||mu<=0||drag<0||radius<=0||
+        ![velocity,position].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)))
+        throw RangeError('Invalid gravity or tracer parameters')
+    }
+    if(p.options.material?.kind==='field'&&p.type!=='orb')throw Error('Field materials currently require fx.orb')
     if(id!==undefined){
       if(!id||typeof id!=='string'||byId.has(id)||anchors.has(id))throw Error('Invalid or duplicate id '+id)
       byId.set(id,p)
     }
-    if(count!=null&&(!Number.isInteger(count)||count<1||count>2048))throw RangeError('count must be 1–2048')
+    const max=p.type==='tracers'?40000:2048
+    if(count!=null&&(!Number.isInteger(count)||count<1||count>max))throw RangeError('count must be 1–'+max)
+    if(p.relation==='growInside'&&(p.type!=='crystal'||p.refs.length!==1))throw Error('growInside requires a crystal and one anchor')
+    if(p.type==='stream'&&p.relation!=='connect')throw Error('Stream requires two anchors')
     if(p.relation==='connect'&&p.refs.length!==2)throw Error('connect requires two anchors')
     if(p.relation!=='connect'&&p.refs.length>1)throw Error('Expected one anchor')
   }
   function visit(p){
     if(busy.has(p))throw Error('Circular reference '+p.options.id)
     if(seen.has(p))return
+    if(p.type==='tracers'&&byId.get(p.refs[0])?.type!=='gravity')throw Error('Tracers require a gravity field')
+    if(p.type==='trail'&&(p.relation!=='follow'||typeof byId.get(p.refs[0])?.options.motion!=='function'))
+      throw Error('Trail requires a moving component via follow')
     busy.add(p)
     for(const ref of p.refs){
       if(anchors.has(ref))continue
@@ -54,29 +161,59 @@ export function graph(parts,base){
     const object=new T.Group(),targets=new Map()
     for(const name of [base.id,base.id+'.origin',base.id+'.impact'])targets.set(name,{center:point(),radius:1})
     const nodes=[]
-    for(const part of parts){
-      const refs=part.refs.map(id=>targets.get(id))
-      const node=makeNode(part,refs,ctx)
-      if(part.options.id)targets.set(part.options.id,node)
-      object.add(node.object)
-      nodes.push(node)
-    }
-    return {object,update({time,fade,cast}){
+    try{
+      for(const part of parts){
+        const refs=part.refs.map(id=>targets.get(id))
+        const node=part.createField ? part.createField(ctx) : makeNode(part,refs,ctx)
+        if(part.options.id)targets.set(part.options.id,node)
+        object.add(node.object)
+        nodes.push(node)
+      }
+    }catch(error){nodes.forEach(node=>node.dispose());throw error}
+    return {object,update({time,fade,cast,delta}){
       targets.get(base.id+'.origin').center.subVectors(cast.origin,cast.position)
       cast.pointAt(1,targets.get(base.id+'.impact').center).sub(cast.position)
-      for(const node of nodes)node.update(time,fade)
+      for(const node of nodes)node.update(time,fade,delta)
     },dispose(){nodes.forEach(n=>n.dispose())}}
   }}
 }
 
-function makeNode({type,options:o,relation},refs,ctx){
+function customNode(part,anchor,ctx){
+  const object=new T.Group()
+  const result=part.createCustom({renderer:ctx.renderer})
+  if(!result?.object?.isObject3D||result.object.parent||
+     (result.update!==undefined&&typeof result.update!=='function')||
+     (result.dispose!==undefined&&typeof result.dispose!=='function')){
+    if(typeof result?.dispose==='function'&&!result.object?.parent)result.dispose()
+    throw TypeError('Custom build must return a fresh Object3D in {object, update?, dispose?}')
+  }
+  object.add(result.object)
+  const center=object.position
+  const frame={time:0,delta:0,radius:1,fade:1}
+  return {object,center,get radius(){return frame.radius},get effectiveFade(){return frame.fade},
+    update(time,fade,delta){
+      center.copy(anchor?.center??pointZero)
+      frame.time=time
+      frame.delta=delta
+      frame.radius=anchor?.radius??1
+      frame.fade=anchor?.effectiveFade??fade
+      object.visible=frame.fade>0
+      result.update?.(frame)
+    },
+    dispose(){result.dispose?.()}
+  }
+}
+
+function makeNode(part,refs,ctx){
+  if(part.type==='custom')return customNode(part,refs[0],ctx)
+  const {type,options:o,relation}=part
   const [a,b]=refs,center=point(),offset=new T.Vector3(...(o.position??[0,0,0]))
   const obj=new T.Group(), count=o.count??(type==='chain'?54:72)
-  const radius=o.radius??a?.radius??1.5
+  const radius=o.radius??({fire:.96,ice:2.5,lightning:3}[type]??a?.radius??1.5)
   const hue=new T.Color(o.color??'#74faff')
   const helper=new T.Object3D(),p=point(),q=point(),axis=point(),xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0)
   const effects=[]
-  let t=0,fade=1
+  let t=0,fade=1,pulse=0
   function sample(u,out){
     if(o.sample)return o.sample(u,t,out)
     if(relation==='connect'){
@@ -94,7 +231,100 @@ function makeNode({type,options:o,relation},refs,ctx){
   }
   function add(mesh){mesh.frustumCulled=false;obj.add(mesh);return mesh}
   function animate(callback){effects.push(callback)}
-  if(type==='orb'||type==='volume'){
+  if(type==='text'||type==='mesh'){
+    const layer=type==='text'?typeLayer(o):meshLayer(o)
+    add(layer.mesh)
+    animate(()=>{
+      layer.mesh.position.copy(center)
+      layer.mesh.scale.setScalar((o.radius??1)*fade)
+      layer.update(t)
+    })
+  }else if(type==='ferrofluid'||type==='lens'){
+    const layer=type==='lens'?lens(o):ferrofluid(o)
+    add(layer.mesh)
+    animate(()=>{
+      layer.mesh.position.copy(center)
+      layer.mesh.scale.setScalar(radius*fade)
+      layer.update(t)
+    })
+  }else if(type==='supernova'){
+    const layer=supernova(o)
+    add(layer.object)
+    animate(()=>{layer.object.position.copy(center);layer.update(t)})
+  }else if(type==='ice'){
+    // Private anchor keeps the subordinate layers out of the public ID space.
+    const anchor={center,radius}
+    const duration=o.duration??1.3
+    const layers=[]
+    function attach(type,options){
+      const node=makeNode({type,options,relation:'follow'},[anchor],ctx)
+      add(node.object)
+      layers.push(node)
+    }
+    if(o.frost!==false)attach('frostField',{radius:radius*1.34,opacity:.93,duration:duration*.68})
+    attach('growth',{material:'glacial',radius:radius*.66,count:o.count??47,
+      size:o.size??radius*.86,width:.32,glow:.56,color:o.color??0x258aff,core:o.core??0x129def,
+      duration:duration*.7,rise:duration*.3,shatter:o.shatter})
+    if(o.veil!==false)attach('frostVeil',{radius:radius*.88,height:radius*.65,opacity:.86,duration})
+    animate(()=>{for(const child of layers)child.update(t,fade)})
+  }else if(type==='fire'){
+    const layer=fireLayer(o)
+    add(layer.mesh)
+    animate(()=>layer.update(center,t,fade))
+  }else if(type==='gravity'){
+    // A field is a non-rendering anchor whose radius defines the capture boundary.
+  }else if(type==='tracers'){
+    const layer=tracers(o,a)
+    add(layer.mesh)
+    animate(()=>layer.update(t))
+  }else if(type==='volcano'||type==='plume'){
+    const layer=eruption(type,o,radius)
+    add(layer.mesh)
+    animate(()=>layer.update(center,t,fade))
+  }else if(['horizon','disk','stream'].includes(type)){
+    const layer=accretion(type,o,radius,a,b)
+    add(layer.group)
+    animate(()=>layer.update(center,t,fade))
+  }else if(type==='trail'){
+    const layer=trail(o,a.options)
+    add(layer.mesh)
+    animate(()=>layer.update(a.time,fade,center))
+  }else if(type==='particles'){
+    const layer=renderParticles(o,radius,a)
+    add(layer.group)
+    animate(()=>layer.update(center,t,fade))
+  }else if(['earth','discharge','lightning','planet'].includes(type)){
+    const layer=type==='lightning'?discharge({...o,element:true},radius):({earth,discharge,planet})[type](o,radius)
+    add(layer.group)
+    animate(()=>layer.update(center,t,fade))
+  }else if(type==='star'||type==='plasma'){
+    const layer=solarLayer(type,o,radius)
+    add(layer.group)
+    animate(()=>layer.update(center,t,fade))
+  }else if(['ribbon','bell','streamers'].includes(type)){
+    const layer=flowMesh(type,o,radius)
+    add(layer.mesh)
+    animate(()=>{
+      if(type==='bell'){
+        pulse=Math.sin(t*(o.speed??2.1))
+        center.y+=.17*pulse
+        layer.mesh.scale.set(1-.105*pulse,1+.13*pulse,1-.105*pulse)
+      }
+      layer.update(center,t,fade,a?.pulse)
+    })
+  }else if(type==='orb'&&o.material?.kind==='field'){
+    const layer=fieldOrb(o,radius)
+    add(layer.mesh)
+    animate(()=>layer.update(center,t,fade))
+  }else if(type==='orb'&&o.material==='membrane'){
+    const skin=membrane(o,radius)
+    add(skin.mesh)
+    animate(()=>skin.update(center,t,fade))
+  }else if(type==='orb'&&o.material==='liquidGlass'){
+    const glass=liquidGlass(o,radius)
+    add(glass.mesh)
+    animate(()=>glass.update(center,t,fade))
+  }else if(type==='orb'||type==='volume'){
     const volume=type==='volume'
     const material=new T.ShaderMaterial({
       transparent:true,depthWrite:!volume,blending:volume?T.AdditiveBlending:T.NormalBlending,
@@ -125,6 +355,10 @@ function makeNode({type,options:o,relation},refs,ctx){
     const mesh=add(new T.Mesh(new T.SphereGeometry(1,64,40),material))
     mesh.renderOrder=volume?12:1
     animate(()=>{mesh.position.copy(center);mesh.scale.setScalar(radius*fade);material.uniforms.time.value=t})
+  }else if(type==='frostField'||type==='frostVeil'){
+    const layer=frostLayer(type,o,radius)
+    add(layer.mesh)
+    animate(()=>layer.update(center,t,fade))
   }else if(type==='surface'){
     const layer=surface(o.paint??frost,{...o,radius})
     add(layer.object)
@@ -156,9 +390,11 @@ function makeNode({type,options:o,relation},refs,ctx){
   }else if(type!=='path'){
     const chain=type==='chain',burst=type==='shatter'
     const attr=fn=>new T.InstancedBufferAttribute(Float32Array.from({length:count},(_,i)=>fn(i)),1)
+    const glacial=!chain&&o.material==='glacial'
     const geometry=chain?linkGeometry({_aStation:attr(i=>i/count),_aSeed:attr(seed),_aBreak:attr(()=>-1)},
-      {linkLength:1,linkWidth:.51,linkThickness:.135}):createCrystalGeometry({bend:.1,taper:.22})
-    const mat=typeof o.material==='function'?o.material():
+      {linkLength:1,linkWidth:.51,linkThickness:.135}):createCrystalGeometry(glacial?iceGeometry(o):{bend:.1,taper:.22})
+    const ice=glacial?iceMaterial(geometry,attr,seed,o):null
+    const mat=ice?ice.material:typeof o.material==='function'?o.material():
       chain&&(!o.material||o.material==='ghostIron')?createGhostIronMaterial(ctx.environment):
       new T.MeshStandardMaterial({color:hue,metalness:.32,roughness:.2,flatShading:true,
         emissive:hue,emissiveIntensity:o.material==='glow'?1.4:.24})
@@ -186,36 +422,46 @@ function makeNode({type,options:o,relation},refs,ctx){
             helper.position.set(Math.sin(angle),0,Math.cos(angle)).multiplyScalar(radius*Math.sqrt(u)).add(center)
           }
           const delay=(o.duration??1)*(type==='growth'?Math.sqrt(u):u)
-          const size=fade*smooth((t-delay)/.32)*(o.size??.82)*(.36+v)
+          ice?.set(i,t-delay,scatter?t-scatter.at-n*.22:0)
+          let size=(ice?Math.max(.001,fade):fade*smooth((t-delay)/.32))*(o.size??.82)*(.36+v)
+          if(relation==='growInside')size=Math.min(size,radius*.94)
           axis.subVectors(helper.position,center)
-          axis.y+=type==='growth'?radius*2:.28
+          if(relation==='growInside'){
+            const angle=i*2.399963+t*(o.speed??.27),y=2*u-1,r=Math.sqrt(1-y*y)
+            axis.set(Math.cos(angle)*r,y,Math.sin(angle)*r)
+            helper.position.copy(center).addScaledVector(axis,radius*.04)
+          }else axis.y+=o.lift??(type==='growth'?radius*2:.28)
           helper.quaternion.setFromUnitVectors(yAxis,axis.normalize())
           helper.rotateY(n*tau)
-          helper.scale.set(size*.34,size,size*.34)
+          const width=size*(o.width??.34)
+          helper.scale.set(width,size,width)
         }
         if(scatter){
           const age=Math.max(0,t-scatter.at-n*.22)
           if(chain)geometry.attributes.aLinkBreak.setX(i,age>0?age:-1)
           if(age>0){
-            axis.subVectors(p,center).normalize()
-            helper.position.addScaledVector(axis,age*(2+v*4))
-            helper.position.y+=age*(2.3+n*3-4*age)
+            axis.subVectors(helper.position,center).normalize()
+            const [flight,fall]=travel(age,scatter.drag??0)
+            helper.position.addScaledVector(axis,flight*(2+v*4)*(scatter.speed??1))
+            helper.position.y+=(flight*(2.3+n*3)-(scatter.gravity??8)*fall)*(scatter.speed??1)
             helper.rotateZ(age*(3+v*7))
-            helper.scale.multiplyScalar(1-smooth(age/1.45))
+            if(!ice)helper.scale.multiplyScalar(1-smooth(age/1.45))
           }
         }
         mesh.setMatrixAt(i,helper.matrix.compose(helper.position,helper.quaternion,helper.scale))
       }
+      ice?.sync()
       if(chain&&scatter)geometry.attributes.aLinkBreak.needsUpdate=true
       mesh.instanceMatrix.needsUpdate=true
     })
   }
-  return {object:obj,center,radius,sample,update(time,amount){
+  return {type,options:o,object:obj,center,radius,sample,get effectiveFade(){return fade},get time(){return t},get pulse(){return pulse},update(time,amount){
     t=Math.max(0,time-(o.delay??0))
-    fade=amount*smooth(t/.32)
+    fade=amount*((type==='fire'||type==='lightning')&&!o.delay?1:smooth(t/.32))
     center.copy(a?.center??pointZero).add(offset)
     if(b)center.lerp(b.center,.5)
     if(o.motion)o.motion(t,center)
+    if(o.scale)fade*=Math.max(0,o.scale(t))
     obj.visible=fade>0
     for(const effect of effects)effect()
   },dispose(){

@@ -1,3 +1,4 @@
+import {trajectoryGLSL} from './ballistics';
 import {Color3, Mesh, Scene, ShaderMaterial, TransformNode, VertexData} from '@babylonjs/core';
 
 // Each face carries its own barycentric coordinates so edge highlights stay
@@ -63,13 +64,19 @@ varying vec4 bary;
 varying vec3 viewPos;
 varying vec3 local;
 varying float level;
+${trajectoryGLSL}
 void main(){
  float age=mod(clock+.8,5.)-uv.x;
  float g=smoothstep(0.,.35,age)*(1.-smoothstep(4.1,4.5,age));
+ float flight=clamp(age-3.55,0.,.95);
  float growth=.025+.975*g;
  local=position;
  local.xz*=.35+.65*growth;
  local.y=position.y*growth-1.07;
+ // All vertices of a shard share its delay, so the impulse moves it as one body.
+ ${lance?'':`float a=uv.x*74.;
+ vec3 impulse=vec3(cos(a)*1.65,2.2+uv.x*2.,sin(a)*1.65);
+ local=trajectory(local,impulse,flight,9.81,.85);`}
  level=position.y/uv.y;
  bary=color;
  viewPos=(worldView*vec4(local,1.)).xyz;

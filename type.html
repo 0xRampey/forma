@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma — Magnetic type</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:#f6f4ef;color:#1c1920;transition:background .4s,color .4s}
+body.opal{background:#e5f1ee}body.glass{background:#e4ddf9}body.onyx{background:#101d1a;color:#ffebd8}
+main{position:relative;height:100svh;min-height:460px;overflow:hidden}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between}
+header,footer{position:absolute;left:5%;right:5%;height:12%;z-index:1}
+header{top:0;border-bottom:1px solid #8885}footer{bottom:0;border-top:1px solid #8885}
+a,button{font:inherit;color:inherit;text-decoration:none;border:none;background:none;cursor:pointer;padding:0}
+a{font-size:29px;font-weight:bold;letter-spacing:-2px}a span{color:#7745ff;font-size:34px}
+small,header button,footer button{font:12px monospace;text-transform:uppercase;letter-spacing:1px}
+.row{position:absolute;left:5%;right:5%;top:19%}
+#name{color:#6a4be1}.onyx #name{color:#e2b56c}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}
+nav{gap:4px;border:1px solid #8886;border-radius:40px;padding:5px}
+nav button{border-radius:32px;padding:13px 21px}
+nav button[aria-pressed=true]{background:#201c27;color:#fff}.onyx nav button[aria-pressed=true]{background:#edc78c;color:#251304}
+aside{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+p{opacity:.75;margin:0 0 18px}
+input{font:inherit;width:125px;color:inherit;background:none;border:0;border-bottom:1px solid #8889;padding:6px}
+dialog{border:none;padding:26px;border-radius:15px;max-width:94vw}pre{overflow:auto;line-height:1.6}dialog::backdrop{background:#15152577}
+@media(max-width:650px){header small,.row small:last-child{display:none}nav button{padding:11px 9px}small,footer button{font-size:10px}input{width:94px}aside{bottom:20%}}
+</style></head><body><main>
+<canvas aria-label="Magnetic typography"></canvas>
+<header><a href="forma.html"><span>✽</span> Forma</a><small>Material study / 04</small><button id="code">View code ↗</button></header>
+<div class="row"><small id="name"></small><small>Interactive typography</small></div>
+<aside><p>Move across the letters. Hold to pull.</p><nav><button>Chrome</button><button>Glass</button><button>Onyx</button><button>Opal</button></nav></aside>
+<footer><label><small>Edit text &nbsp;</small><input value="FORMA" maxlength="14" spellcheck="false"></label><button id="play">Pause</button></footer>
+</main><dialog><button id="close">Close ×</button><pre></pre><button id="copy">Copy code</button></dialog>
+<script type="module" src="/src/type-demo.js"></script></body></html>

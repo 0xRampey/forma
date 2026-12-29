@@ -292,9 +292,10 @@ file.onchange=async()=>{
 };
 try{
   const saved=localStorage.getItem(storage);
-  const requested=query.get('preset');
+  const name=query.get('preset');
+  const requested=name==='Totality'?'Black hole':name;
   if(requested&&Object.hasOwn(presets,requested)){preset.value=requested;layers=presets[requested].toJSON();draw()}
-  else if(query.has('eclipse')){preset.value='Totality';layers=presets[preset.value].toJSON();draw()}
+  else if(query.has('eclipse')){preset.value='Black hole';layers=presets[preset.value].toJSON();draw()}
   else if(query.has('compose')){preset.value='Twin currents';layers=presets[preset.value].toJSON();draw()}
   else if(query.has('charge')){preset.value='Storm charge';layers=presets[preset.value].toJSON();draw()}
   else if(query.has('lightning')){preset.value='Arc flash';layers=presets[preset.value].toJSON();draw()}

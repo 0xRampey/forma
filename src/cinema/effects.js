@@ -1,3 +1,4 @@
+import {travel} from '../ballistics.ts'
 import {W,H,random as rnd,glow,polygon,circle} from './landscape.js'
 const tau=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-clamp(x))**3
 const white='#fffbea'
@@ -65,7 +66,22 @@ export const effects={
       c.restore()
     }
   },
-  sparks(c,t,u,{color,count=120}){
+  sparks(c,t,u,{color,count=120,physics,angle=-.31}){
+    if(physics){
+      const [flight,fall]=travel(t,physics.drag)
+      for(let i=1;i<=count;i++){
+        const s=(rnd(i+42)-.5)*1480,side=i%2?1:-1
+        const a=angle+side*1.57+(rnd(i+15)-.5)*1.25
+        const v=physics.speed*(.22+.78*rnd(i+91))
+        const vx=Math.cos(a)*v,vy=Math.sin(a)*v
+        const x=s*Math.cos(angle)+vx*flight,y=s*Math.sin(angle)+vy*flight+physics.gravity*fall
+        c.save();c.globalAlpha*=Math.pow(1-u,1.35)
+        streak(c,x,y,4+v*.075*(1-u),1+rnd(i)*2,Math.atan2(vy*Math.exp(-physics.drag*t)+physics.gravity*flight,vx*Math.exp(-physics.drag*t)),i%3?color:white)
+        if(i%5===0)glow(c,x,y,18,color,.64)
+        c.restore()
+      }
+      return
+    }
     for(let i=1;i<=count;i++){
       const a=rnd(i+300)*tau,r=(80+rnd(i+10)*790)*(1-(1-u)**2)
       const x=Math.cos(a)*r,y=Math.sin(a)*r*.8+u*u*220

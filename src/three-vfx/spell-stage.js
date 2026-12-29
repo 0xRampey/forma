@@ -142,5 +142,42 @@ export function spellStage(canvas,{zoom=1,elevation=.46,focus=1.9}={}){
     sceneHooks.apply()
     post.render()
   }
-  return {set,tick,render,replay,view(z,angle,y){distance=15/z; pitch=angle;focus=y},get elapsed(){return elapsed},get phase(){return active?.cast.phase}}
+  // Use a dedicated, paused stage. Sampling resets the timeline and advances it in order.
+  async function preview({times=[1,2,3],angles=[yaw],benchmark=0,targetFPS=60}={}){
+    if(!active||!times.length||!angles.length||!angles.every(Number.isFinite)||
+      !times.every((t,i)=>Number.isFinite(t)&&t>=0&&t<=60&&(!i||t>=times[i-1]))||
+      !Number.isFinite(benchmark)||benchmark<0||benchmark>30)throw Error('Invalid stage preview')
+    const {capture,frameWarnings}=await import('../frame-feedback.ts')
+    const frames=[],intervals=[],original=yaw
+    replay()
+    try{
+      for(const t of times){
+        while(elapsed<t)tick(Math.min(1/60,t-elapsed),false)
+        for(yaw of angles){
+          render()
+          frames.push({...capture(canvas,t),yaw})
+        }
+      }
+    }finally{yaw=original}
+    const warnings=frameWarnings(frames)
+    if(benchmark){
+      replay()
+      const next=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+      let start=await next(),now=start
+      while(now-start<benchmark*1000){
+        tick((intervals.at(-1)??16.67)/1000)
+        render()
+        const end=await next()
+        intervals.push(end-now)
+        now=end
+      }
+    }
+    intervals.sort((a,b)=>a-b)
+    const samples=intervals.length
+    const fps=samples?1000*samples/intervals.reduce((a,b)=>a+b,0):null
+    if(samples&&fps<targetFPS*.98)warnings.push('Below target frame rate')
+    return {frames,warnings,samples,fps,p95FrameMs:intervals[Math.ceil(samples*.95)-1]??null,
+      resolution:[canvas.width,canvas.height]}
+  }
+  return {preview,set,tick,render,replay,view(z,angle,y,floor=true){ground.mesh.visible=floor;distance=15/z; pitch=angle;focus=y},get elapsed(){return elapsed},get phase(){return active?.cast.phase}}
 }

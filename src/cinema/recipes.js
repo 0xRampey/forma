@@ -29,7 +29,7 @@ export const shots={
       [.7,'slash',.54],
       [.93,'split',2.4],
       [.93,'grade',.42],
-      [.94,'sparks',1.3,{count:64}],
+      [.94,'sparks',1.3,{count:144,physics:{speed:780,gravity:690,drag:1.8}}],
       [2.91,'shake',.43]
     ]}},
   punch:{name:'Supernova Punch',beat:1.68,description:'A point of light collapses and erupts.',recipe:{

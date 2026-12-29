@@ -40,9 +40,9 @@ Use x, height and z for placement in scene units. Rotation (rotation) and tilt a
 
 The SDK requires @babylonjs/core 9.32.0. The source project includes the WebGPU shader compilers in public/vendor. Babylon licensing and notices are in public. The preview API is optional and loads on demand.
 
-## Totality
+## Black hole
 
-Open `?eclipse` or choose Totality. The composition in src/vfx-presets.ts uses a depth-writing sphere surrounded by a camera-facing corona and two separate planes of orbiting material. Each layer can be mounted on its own.
+Open `?eclipse` or choose Black hole. The composition in src/vfx-presets.ts uses a depth-writing sphere surrounded by a camera-facing corona and two separate planes of orbiting material. Each layer can be mounted on its own.
 
 - `fx.corona({spread:1.2, turbulence:1.06})` controls the reach and irregularity of the glow. The dark center occludes objects behind it.
 - `fx.disk({tilt:92, rotation:17, sweep:7, dust:1.2})` controls the inclination, screen angle, winding and dust brightness. Set dust to zero to hide the particles. Negative sweep reverses the spiral winding.

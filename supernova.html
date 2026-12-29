@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supernova · VFX SDK</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f2fa;background:#020308;font:14px system-ui}
+canvas{width:100%;height:100dvh;display:block;cursor:grab;touch-action:none}
+header,footer,aside{position:fixed;left:3%;right:3%}header,.row{display:flex;align-items:center;gap:9px}
+header{top:22px;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+button,a,aside,footer{border:1px solid #fff2;background:#0a0d19cb;backdrop-filter:blur(14px);color:inherit;border-radius:10px}
+button,a{font:inherit;padding:10px 14px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:#ffa780}button[aria-pressed=true],#copy{background:#ffbd91;color:#151018}
+aside{left:auto;top:80px;padding:20px;width:min(345px,94%);max-height:calc(100dvh - 230px);overflow:auto}
+footer{bottom:20px;padding:14px 18px;max-width:850px;margin:auto}
+input{accent-color:#ffaf7a;width:100%;margin:12px 0;cursor:pointer}small{font:11px monospace;letter-spacing:2px;color:#ffbd91}
+label{display:block;margin-top:12px}output{float:right;font-family:monospace}
+h1{font-size:25px;margin:7px 0;letter-spacing:-1px}p{color:#b8bfd5;line-height:1.5}
+#clock{margin-left:auto;font:13px monospace}pre{white-space:pre-wrap;background:#030610;padding:12px;border-radius:7px;color:#aad5ff}
+#layers{display:flex;flex-wrap:wrap;gap:6px}#layers button{font-size:13px}
+#hide{font-size:13px}body.clean header>a,body.clean footer,body.clean #edit,body.clean aside{display:none}
+body.clean header{justify-content:flex-end;opacity:.25}body.clean header:hover{opacity:1}
+@media(max-width:600px){header{top:12px}button,a{padding:8px;font-size:12px}footer{bottom:10px;padding:10px}#clock{font-size:11px}#stage{letter-spacing:0;font-size:10px}}
+</style></head><body>
+<canvas aria-label="Supernova animation. Drag to orbit."></canvas>
+<header><a href="phenomena.html">← Phenomena</a><div class="row"><button id="edit" aria-pressed="false">Remix</button><button id="hide">Hide UI</button></div></header>
+<aside hidden><small>VFX SDK · 01</small><h1>Supernova</h1>
+<p>Toggle each layer or drag the timeline. All four layers use the same 15-second clock.</p>
+<div id="layers"></div>
+<label>Expansion <output>1</output><input id="energy" type="range" min=".5" max="1.5" step=".05" value="1"></label>
+<label>Gas brightness <output>1</output><input id="heat" type="range" min=".2" max="2" step=".05" value="1"></label>
+<pre></pre><button id="copy">Copy recipe</button> <button id="reset">Reset</button>
+<p>Artistic model with compressed timing. The stars in the background and camera belong to this viewer.</p></aside>
+<footer><div class="row"><button id="play">Pause</button><button id="replay">Replay</button><small id="stage"></small><span id="clock"></span></div>
+<input aria-label="Time in seconds" type="range" min="0" max="14.99" step=".01" value="0" id="scrub" style="margin-bottom:0"></footer>
+<script type="module" src="./src/nova-demo.js"></script></body></html>

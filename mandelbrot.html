@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandelbrot · VFX SDK</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#010207;color:white;font:14px system-ui}
+canvas{display:block;width:100%;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer,aside,.row{display:flex;align-items:center;gap:10px}
+header,footer,aside{position:fixed;left:24px;right:24px}
+header{top:22px;justify-content:space-between}
+header,footer{pointer-events:none}header>*,footer>*{pointer-events:auto}
+aside,details,button,a,select,.readout{border:1px solid #ffffff28;background:#080d18dc;border-radius:10px;color:#f5f6fa;font:inherit;backdrop-filter:blur(15px)}
+button,a,select,summary{cursor:pointer;padding:11px 15px;text-decoration:none}button:hover,a:hover,select:hover{border-color:#8be8ef}
+#tour{background:#a4f4f1;color:#061218;font-weight:650}
+aside{top:90px;right:auto;width:280px;display:block;background:#060b16c9;padding:19px}
+h1{font-size:28px;font-weight:550;letter-spacing:-1.2px;margin:7px 0 12px}
+small{font:11px monospace;letter-spacing:1.8px;color:#8ee9ee}
+p{line-height:1.6;color:#d0d6e0;margin:12px 0}
+label{display:block;margin-top:17px}input,aside select{width:100%}input{accent-color:#9af3f6;margin:10px 0 0}
+output{float:right;color:#a4f4f1;font:14px monospace}
+footer{bottom:22px;justify-content:space-between}.readout{padding:12px 16px;font:13px monospace;line-height:1.7}
+#zoom{font-size:18px}#coords{color:#bdc9dc}#code{display:none}#status{color:#ffca95}
+body.clean aside,body.clean footer,body.clean header>*:first-child,body.clean #share,body.clean #copy{display:none}
+body.clean header{justify-content:flex-end}
+@media(max-width:760px){header,footer,aside{left:10px;right:10px}header{top:10px}button,a,select{padding:9px;font-size:12px}.row{gap:5px}
+aside{top:auto;bottom:74px;width:calc(100% - 20px);padding:12px}aside p,aside small,#coords{display:none}h1{font-size:18px;margin:0 0 8px}label{margin-top:8px}footer{bottom:10px}.readout{padding:7px}#zoom{font-size:13px}
+canvas{height:calc(100dvh - 295px)}body.clean canvas{height:100dvh}#copy{display:none}}
+</style></head>
+<body>
+<canvas aria-label="Mandelbrot set. Drag to pan, scroll or pinch to zoom."></canvas>
+<header><a href="mandelbulb.html">Explore in 3D ↗</a><div class="row"><button id="copy">Copy code</button><button id="share">Share view</button><button id="hide">Hide UI</button></div></header>
+<aside><small>COMPLEX DYNAMICS</small><h1>Mandelbrot</h1>
+<select aria-label="Destination" id="place"></select>
+<p>Drag to pan. Scroll or pinch to zoom. Double-click a detail to dive into it.</p>
+<label>Detail <output id="steps"></output><input id="limit" type="range" min="32" max="1024" step="1"></label>
+<label>Palette <output id="color"></output><input id="hue" type="range" min="0" max="1" step=".01"></label>
+<p><b>zₙ₊₁ = zₙ² + c</b><br>Each pixel starts at zero. Its color tracks how fast it escapes. Dark regions include orbits still undecided at the current detail.</p>
+<div id="status"></div></aside>
+<footer><div class="readout"><div id="zoom"></div><div id="coords"></div></div><div class="row"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="home">Reset</button><button id="tour">Start dive</button></div></footer>
+<script type="module" src="./src/mandelbrot-demo.js"></script></body></html>

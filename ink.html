@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The weight of words — Margin</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--blue:#2148ea;--ink:#1e1c19}
+*{box-sizing:border-box}
+body{background:#f8f6ef;color:var(--ink);margin:0;font-family:Georgia,'Times New Roman',serif}
+::selection{background:#c5d4ff}
+header,footer,.meta,.byline{display:flex;align-items:center;justify-content:space-between}
+header,main,footer{width:min(88vw,1320px);margin:auto}
+header{height:94px;border-bottom:1px solid #26241f}
+a,button{color:inherit;text-decoration:none}
+button{border:0;background:transparent;cursor:pointer;padding:6px 0}
+a:hover,button:hover{color:var(--blue)}
+.logo{font:bold 36px Georgia;letter-spacing:-2.3px;display:flex;align-items:center;gap:12px}
+.logo svg{width:35px;color:var(--blue)}
+nav{display:flex;align-items:center;gap:32px}
+nav a,button,footer{font:15px Arial,sans-serif}
+#toggle{display:flex;align-items:center;gap:8px}
+#toggle::before{content:'';background:var(--blue);border:1px solid var(--blue);width:8px;height:8px;border-radius:50%}
+#toggle[aria-pressed=false]::before{background:transparent}
+.meta,.detail{font:12px/1.4 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.meta{margin-top:clamp(42px,6vh,88px);position:relative;z-index:1;pointer-events:none}
+.meta b{font-weight:500;color:var(--blue)}
+.hero{position:relative;margin:3.8vw auto 4.3vw}
+h1{font:normal min(17.3vw,260px)/.84 'Times New Roman',serif;letter-spacing:-.063em;margin:0;text-align:center;position:relative;cursor:crosshair;touch-action:pan-y}
+h1 div{white-space:nowrap}
+h1 i{font-weight:400;letter-spacing:-.062em}
+h1 span{display:inline-block;transform-origin:50% 85%}
+h1 i span:last-child{color:var(--blue)}
+canvas{position:absolute;pointer-events:none;top:-24%;left:-6%;width:112%;height:148%;max-width:100vw}
+.byline{border-top:1px solid #25231e50;padding:20px 0;font:14px Arial}
+.byline i{font:italic 19px Georgia;color:var(--blue)}
+article{width:min(100%,680px);margin:clamp(28px,5vw,88px) auto 110px}
+article p{font-size:clamp(21px,2vw,27px);line-height:1.5;letter-spacing:-.02em}
+article p:first-child:first-letter{float:left;font:italic 4.2em/.76 Georgia;padding:7px 14px 3px 0;color:var(--blue)}
+article blockquote{font:italic clamp(32px,4vw,54px)/1.11 Georgia;letter-spacing:-.05em;margin:1.3em auto;color:var(--blue)}
+footer{border-top:1px solid;padding:26px 0 50px}
+@media(max-width:700px){header{height:76px}.logo{font-size:29px;gap:7px}.logo svg{width:26px}nav{gap:16px}nav a,button,footer,.byline{font-size:13px}.meta,.detail{font-size:10px;letter-spacing:.6px}.hero{margin:14vw auto}h1{font-size:18vw;line-height:.95}.byline i{font-size:15px}.byline{padding:15px 0}article{margin-top:46px}}
+</style></head>
+<body id="top">
+<header><a class="logo" href="#top"><svg viewBox="-20 -20 40 40" fill="currentColor" aria-hidden="true"><path id="stroke" d="M-18 7L-14 -10L-10 10L-6 -16L-2 15L2 -19L6 16L10 -12L14 11L18 -6" stroke="currentColor" stroke-width="3.2" fill="none"/></svg>Margin</a>
+<nav><a href="#essay">Read ↓</a><button id="toggle" aria-pressed="false">Motion off</button></nav></header>
+<main>
+<div class="meta"><b>Essay N° 01 &nbsp; / &nbsp; Design</b><span>1 min read</span></div>
+<div class="hero"><canvas aria-hidden="true"></canvas>
+<h1 aria-label="The weight of words."><div>The weight</div><div>of <i>words.</i></div></h1></div>
+<div class="byline"><span>By the editor</span><i id="hint">Sweep across the headline ↗</i></div>
+<article id="essay">
+<p>I once spent an afternoon moving a full stop. It sat at the end of a very large sentence, where the small gap between the last letter and the dot looked wide enough to park a bicycle.</p>
+<p>At twelve points, the gap was invisible. At two hundred, it was the only thing I could see.</p>
+<p>I nudged the dot to the left. The sentence tightened. Another few pixels and the dot seemed to belong to the last letter, like a small wheel attached to its foot.</p>
+<blockquote>How close can two things get before they start to mean something else?</blockquote>
+<p>There’s a moment when you’re setting type that the words stop making sense. An <em>o</em> becomes a hole. A pair of <em>l</em>s becomes a narrow doorway. You have to get up and make coffee before you can read again.</p>
+<p>When I came back, I moved the dot halfway to where it started. Then I sent the page to print.</p>
+<p>It looked fine.</p>
+</article></main>
+<footer><span>Margin &nbsp; / &nbsp; Essays on design</span><a href="#top">Back to top ↑</a></footer>
+<script type="module" src="/src/ink-demo.js"></script></body></html>

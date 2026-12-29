@@ -1,7 +1,7 @@
 import { fx, type Composition } from './fx';
 
 export const presets:Record<string,Composition>={
-  'Totality':fx.compose(
+  'Black hole':fx.compose(
     fx.corona({color:'#ff4108',spread:1.2,turbulence:1.06}),
     fx.disk({color:'#ff873b',tilt:92,rotation:17,dust:1.2,spread:.95,sweep:7,strength:.79}),
     fx.disk({color:'#9861ff',tilt:94,rotation:17,dust:.48,spread:1.26,sweep:-5,strength:.32,size:1.12}),

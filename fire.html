@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFX SDK · Fire</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c12;color:#f8f6ff;font:14px system-ui;min-height:100dvh}header,nav,footer{display:flex;align-items:center;gap:16px}header{padding:16px 24px;border-bottom:1px solid #292938}strong{font-size:18px;letter-spacing:-.5px}a{color:#c6bddf;text-decoration:none}a:hover{color:white}nav{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,490px);height:calc(100dvh - 58px)}section{position:relative;min-height:0}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}aside{background:#12131b;border-left:1px solid #292938;padding:24px;overflow:auto}h1{font-size:28px;margin:12px 0;letter-spacing:-1px}p{line-height:1.6;color:#b7b6ca}small{color:#bc9bff;letter-spacing:1.6px;font-size:11px;font-weight:600}button{border-radius:8px;border:1px solid #38384a;background:#20212f;color:#eeedff;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}button:hover{border-color:#b297fc}button[aria-pressed=true],#copy{color:#1b132a;background:#c4acff}footer{position:absolute;bottom:20px;left:18px;right:18px;gap:8px;flex-wrap:wrap}#time{margin-left:auto;font:12px monospace}pre{font:12px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid #303145;border-radius:10px;color:#c7e4ff;background:#090a10}#titles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px}b{color:#bb9aff}#error{position:absolute;top:20px;color:#ffab87}#source{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+@media(max-width:800px){main{display:block;height:auto}section{height:52dvh}header{flex-wrap:wrap;padding:14px;gap:10px}nav{font-size:12px}aside{padding:16px}}
+
+section{display:grid;place-items:center;background:#03040a}
+canvas{max-height:100%;max-width:100%;cursor:grab;width:auto;height:auto}
+#controls{display:flex;gap:8px;flex-wrap:wrap}
+</style></head>
+<style>label{display:grid;grid-template-columns:84px 1fr 42px;align-items:center;margin:18px 0}input{accent-color:#ff8649}output{text-align:right;font-variant-numeric:tabular-nums}#controls{margin:22px 0}button[aria-pressed=true],#copy{background:#ffad73}small{color:#ffad73}</style>
+<body><header><strong>VFX SDK</strong><nav><a href="elements.html">Lightning</a><a href="elements.html#ice">Ice</a><a href="index.html">Gallery</a><a href="vfx-lab.html?anime">Original Anime Fire</a></nav></header>
+<main><section><canvas width="960" height="640" aria-label="Drag to orbit fire"></canvas><footer><button id="play">Pause</button><button id="spin" aria-pressed="false">Auto orbit</button></footer></section>
+<aside><small>ELEMENTS &nbsp; / &nbsp; 01</small><h1>Fire</h1>
+<div id="controls"><button id="volume" aria-pressed="true">Volumetric</button><button id="anime" aria-pressed="false">Anime</button><button id="pair" aria-pressed="false">Compare</button></div>
+<p id="desc"></p>
+<button id="sparks" aria-pressed="false">Add embers</button>
+<label>Wind<input id="wind" type="range" min="-1" max="1" step=".05" value="0"><output></output></label>
+<label>Speed<input id="speed" type="range" min=".1" max="2" step=".1" value="1"><output></output></label>
+<label>Intensity<input id="strength" type="range" min=".2" max="1.6" step=".1" value="1"><output></output></label>
+<div id="source"><small>THREE.JS · WEBGL</small><button id="copy">Copy code</button></div><pre></pre>
+<p>Drag to orbit. Scroll to zoom. <a href="https://github.com/typeWolffo/THREE.Fire">Volumetric shader credits ↗</a></p></aside></main>
+<script type="module" src="./src/fire-demo.js"></script></body></html>

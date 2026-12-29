@@ -1,0 +1,8 @@
+{
+  "name": "forma-example-silk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "peerDependencies": {"forma-vfx":"^0.1.0","three":"0.186.1"}
+}
